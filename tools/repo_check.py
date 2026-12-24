@@ -70,7 +70,20 @@ for p in files():
     if re.search(r"(^|/)compose[^/]*\.ya?ml$", p):
         try:
             import yaml
-            yaml.safe_load(t)
+
+            class Compose(yaml.SafeLoader):
+                """Docker Compose's own tags for merging files."""
+
+            def plain(loader, node):
+                if isinstance(node, yaml.MappingNode):
+                    return loader.construct_mapping(node, deep=True)
+                if isinstance(node, yaml.SequenceNode):
+                    return loader.construct_sequence(node, deep=True)
+                return loader.construct_scalar(node)
+
+            for tag in ("!override", "!reset"):
+                Compose.add_constructor(tag, plain)
+            yaml.load(t, Loader=Compose)
         except ImportError:
             pass
         except Exception as e:
