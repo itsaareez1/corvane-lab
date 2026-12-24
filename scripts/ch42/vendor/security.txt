@@ -1,0 +1,6 @@
+# Found at https://www.vardelys.example/.well-known/security.txt
+Contact: security@vardelys.example
+Contact: https://www.vardelys.example/report
+Expires: 2026-12-31T23:00:00Z
+Policy: http://www.vardelys.example/disclosure-policy
+Preferred-Languages: no, en

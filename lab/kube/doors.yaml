@@ -1,0 +1,27 @@
+# Three pods for the door to judge. Never really started.
+apiVersion: v1
+kind: Pod
+metadata: {name: node-disk}
+spec:
+  containers: [{name: c, image: "registry.corvane.example/tracking:1.4.0"}]
+  volumes: [{name: node, hostPath: {path: /}}]
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: strangers-image}
+spec:
+  securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+  containers:
+    - name: c
+      image: docker.example/someuser/csv-tools:latest
+      securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: good-guest}
+spec:
+  securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+  containers:
+    - name: c
+      image: registry.corvane.example/tracking:1.4.1
+      securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: [ALL]}}

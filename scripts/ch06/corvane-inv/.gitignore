@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+# Results and secrets never go in the repository
+results/
+*.log
+.env

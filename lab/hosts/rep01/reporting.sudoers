@@ -1,0 +1,3 @@
+# Analysts read the report logs and restart the service. OS 2024-08
+%reporting ALL=(root) NOPASSWD: /usr/bin/less /var/log/reports/*
+%reporting ALL=(root) NOPASSWD: /usr/bin/systemctl restart reportd.service

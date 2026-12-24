@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>example.corvane.driver</string>
+  <key>CFBundleName</key><string>Corvane Driver</string>
+  <key>CFBundleExecutable</key><string>CorvaneDriver</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>1.8.0</string>
+  <key>CFBundleVersion</key><string>180</string>
+  <key>LSRequiresIPhoneOS</key><true/>
+  <key>MinimumOSVersion</key><string>17.0</string>
+  <key>UILaunchScreen</key><dict/>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>Checks that you are at the address</string>
+  <key>NSAppTransportSecurity</key>
+  <dict><key>NSAllowsArbitraryLoads</key><true/></dict>
+  <key>CFBundleURLTypes</key><array><dict>
+    <key>CFBundleURLName</key><string>example.corvane.driver</string>
+    <key>CFBundleURLSchemes</key><array><string>corvanedriver</string></array>
+  </dict></array>
+</dict></plist>

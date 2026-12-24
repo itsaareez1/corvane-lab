@@ -1,0 +1,16 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://corvane.example/vex/wms-sync/2027-001",
+  "author": "Priya Nandakumar, Corvane Logistics",
+  "timestamp": "2027-03-01T14:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {"name": "CVE-2024-36039"},
+      "products": [{"@id": "pkg:pypi/pymysql@1.0.3"}],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "wms-sync never passes a dict to execute()."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# start   2026-12-18T14:31:18Z
+# host    kali 10.10.99.10 10.10.20.99 
+# command nmap -sn -n 10.10.20.0/24 --exclude 10.10.20.1\,10.10.20.250
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-18 14:31 +0000
+Nmap scan report for 10.10.20.15
+Host is up (0.000010s latency).
+MAC Address: E2:A4:18:6F:F2:EB (Unknown)
+Nmap scan report for 10.10.20.22
+Host is up (0.0000040s latency).
+MAC Address: 32:46:63:87:E9:0E (Unknown)
+Nmap scan report for 10.10.20.31
+Host is up (0.000010s latency).
+MAC Address: AA:2D:C0:AE:5D:72 (Unknown)
+Nmap scan report for 10.10.20.32
+Host is up (0.000016s latency).
+MAC Address: B6:4A:5C:AD:1F:20 (Unknown)
+Nmap scan report for 10.10.20.99
+Host is up.
+Nmap done: 254 IP addresses (5 hosts up) scanned in 1.85 seconds
+# end     2026-12-18T14:31:20Z exit 0

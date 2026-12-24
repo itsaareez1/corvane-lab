@@ -1,0 +1,21 @@
+#!/usr/bin/perl
+# reportd: tells the monitoring page when the last report was written.
+# LAB ONLY: the report jobs themselves aren't part of the lab.
+use strict;
+use warnings;
+use IO::Socket::INET;
+
+my $s = IO::Socket::INET->new(
+    LocalAddr => $ENV{LISTEN} // '127.0.0.1:8081',
+    Listen    => 5,
+    ReuseAddr => 1,
+) or die "listen: $@";
+print "reportd: listening on $ENV{LISTEN}\n";
+STDOUT->flush();
+while (my $c = $s->accept()) {
+    my $line = <$c>;
+    my $body = "reportd ok\n";
+    print $c "HTTP/1.0 200 OK\r\nContent-Type: text/plain\r\n",
+        "Content-Length: ", length($body), "\r\n\r\n", $body;
+    close $c;
+}

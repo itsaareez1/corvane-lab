@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><title>Flask-SQLAlchemy: OperationalError after RDS failover
+| StackHarbor</title></head>
+<body><p><a href="/">StackHarbor</a></p>
+<h1>Flask-SQLAlchemy: OperationalError after RDS failover</h1>
+<p>Asked 14 August 2025 by <a href="/users/31877/pnandakumar">pnandakumar</a></p>
+<p>After a planned Multi-AZ failover of our RDS for MariaDB database,
+our Flask app on ECS keeps failing for about ten minutes with this
+error, then recovers on its own.
+Python 3.12, SQLAlchemy 2.0.31, PyMySQL 1.1.1.</p>
+<pre>
+sqlalchemy.exc.OperationalError: (pymysql.err.OperationalError) (2003,
+"Can't connect to MySQL server on
+'portal-db.cq8xk2v7.eu-north-1.rds.amazonaws.com' ([Errno 110]
+Connection timed out)")
+  File "/app/portal/invoices.py", line 88, in invoice_pdf
+  File "/app/portal/db.py", line 21, in get_session
+</pre>
+<p>Our config:</p>
+<pre>
+SQLALCHEMY_DATABASE_URI = (
+    "mysql+pymysql://portal:********@"
+    "portal-db.cq8xk2v7.eu-north-1.rds.amazonaws.com/portal")
+SQLALCHEMY_ENGINE_OPTIONS = {"pool_size": 10}
+</pre>
+<p>Any ideas? &ndash; Priya, Corvane Logistics</p>
+<h2>1 answer</h2>
+<p>Old connections in the pool still point at the old primary. Add
+<code>"pool_pre_ping": True</code> and a <code>pool_recycle</code> shorter
+than the DNS TTL. &ndash; <em>dbfixer</em></p>
+</body></html>

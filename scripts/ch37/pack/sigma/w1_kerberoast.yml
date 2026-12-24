@@ -1,0 +1,25 @@
+title: Service tickets with the old RC4 encryption for a user account
+id: 0f6d4a1c-52b7-4a0e-9f0b-3c2a7d1e3702
+status: experimental
+description: >
+  A user asks for a Kerberos service ticket that is encrypted with RC4
+  (type 0x17), for a service that runs as an ordinary account. That is
+  what Kerberoasting looks like on a domain controller (Chapter 25).
+author: Corvane security team
+date: 2027-06-03
+tags:
+  - attack.credential-access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  ticket:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+  machine:
+    ServiceName|endswith: '$'
+  condition: ticket and not machine
+falsepositives:
+  - Old devices and programs that can't use AES
+level: high

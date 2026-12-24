@@ -1,0 +1,7 @@
+$ORIGIN nordlast.example.
+$TTL 5
+@ IN SOA ns.lab.test. host.lab.test. ( 1 60 60 600 5 )
+@ IN NS ns.lab.test.
+@ IN TXT "v=spf1 ip4:10.10.90.200 -all"
+_dmarc IN TXT "v=DMARC1; p=quarantine"
+mail1._domainkey IN TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoRRUOyyP3tvT4Fk5cIOBKxXi8SatWHpsKl1IGs5K2bgTItkK+h+vS14BkpNnaLCF9Sg6PTsap/CuD4K2oyN/PzAZdLBhgR/bDz8gEf2lPZLJlZfwGZnHYwK/OAY0dk8AtEdb/Pym0rL0KQNcW0rJhINiFPx+kyRbKD2kAeQleghSQayEe3KgAaw5jPfK" "O1ovT7FNL0fnvJTV4RxnibKvPNiE+UjLMD72NiU2NQSoLDewPHdA9HDsQlULtCFZkjsmh8Z4Wft0hb+emGSMIu9sEvBhDuWdBm6M8Ku6LUv4g3fwjqG/L1o83cibmRxrQRjsHmjEJv5Q1Zv6n7E1UgayPwIDAQAB"

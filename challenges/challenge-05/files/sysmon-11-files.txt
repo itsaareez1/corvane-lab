@@ -1,0 +1,8 @@
+# corvane-win01, 18 December 2026. Sysmon event 11 (file created). PowerShell wrapped the last line itself.
+# Times without a Z are the server's local time, which is UTC.
+
+Time                    Image                                                     File
+----                    -----                                                     ----
+2026-12-18 18:43:33.836 C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe C:\Corvane\eicar-test.txt
+2026-12-18 18:43:33.753 C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe C:\Corvane\Finance\export.zi
+                                                                                  p

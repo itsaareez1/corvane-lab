@@ -1,0 +1,22 @@
+# Chapter 18, section 18.12: run the portal with your fixed copies
+# from scripts/ch18/work (portal.py, app.js, track.html). On start it
+# rebuilds the front end, so app.js gets a new hashed file name and
+# browsers can't keep using the old one. Use it on top of the other
+# four files:
+#   docker compose -f compose.yaml -f compose.portal.yaml \
+#     -f compose.ch17.yaml -f compose.ch18.yaml \
+#     -f compose.ch18-fix.yaml up -d portal-app-1 portal-app-2
+# Leave it out to go back to 2.15.0-rc2. LAB ONLY.
+x-fixed: &fixed
+  volumes:
+    - ../scripts/ch18/work/portal.py:/srv/portal/portal.py:ro
+    - ../scripts/ch18/work/app.js:/srv/portal/src/app.js:ro
+    - ../scripts/ch18/work/track.html:/srv/portal/templates/track.html:ro
+  entrypoint: ["sh", "-c", "cd /srv/portal && rm -rf static &&
+    python3 build_static.py >/dev/null && exec /srv/portal-entrypoint.sh"]
+
+services:
+  portal-app-1:
+    <<: *fixed
+  portal-app-2:
+    <<: *fixed

@@ -1,0 +1,5 @@
+HF-2027-01  HF-05  26 July 2027, 09:40, from outside
+198.51.100.66 udp/500, tcp/443 open.
+Banner on 443: "SSL-VPN gateway, firmware 7.2.3 (build 2023-03-14)"
+Maker advisories since that build: 2 rated high (read 26 July).
+Not tested, by rule 4.

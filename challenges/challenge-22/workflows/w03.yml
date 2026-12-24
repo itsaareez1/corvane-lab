@@ -1,0 +1,25 @@
+# w03: the same as w02, written by another of Harbourlight's projects.
+name: w03 changelog (env)
+on:
+  push:
+    branches: ['**']
+env:
+  CI_TOKEN: ${{ github.token }}
+  NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+jobs:
+  changelog:
+    runs-on: self-hosted
+    steps:
+      - name: Check out
+        run: |
+          git clone -q \
+            "https://ci:$CI_TOKEN@git.lab.test/$GITHUB_REPOSITORY" .
+          git checkout -q "$GITHUB_SHA"
+      - name: Changelog line
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          echo "- $MSG" > CHANGES.tmp
+          cat CHANGES.tmp
+      - name: Notify
+        run: sh ci/notify.sh "changelog updated"

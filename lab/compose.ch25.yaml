@@ -1,0 +1,112 @@
+# Chapter 25: Corvane's Active Directory, on top of Chapter 23's
+# internal network:
+#   docker compose -f compose.yaml -f compose.ch23.yaml \
+#     -f compose.ch25.yaml up -d --build dc01 file01 ws01 kali-corp
+# dc01 gets a new, filled domain in its own volume, and file01 joins
+# it. The practical lab adds dc-nl01, and section 25.12 BloodHound:
+#   ... up -d dc-nl01        ... up -d bloodhound
+# LAB ONLY: misconfigured on purpose. Every password is published.
+
+x-ad: &ad
+  image: corvane-ad
+  build:
+    context: ./ad
+
+services:
+  dc01:
+    <<: *ad
+    environment:
+      ROLE: dc01
+      GW: 10.10.40.254
+      DNS_FORWARD: 10.10.40.80         # for nordlast.example
+    volumes: !override
+      - dc01-ch25:/var/lib/samba
+
+  file01:
+    <<: *ad
+    domainname: corp.corvane.example
+    environment:
+      ROLE: file01
+      GW: 10.10.40.254
+      DC_ADMIN_PASSWORD: Lab-DC01-Admin-2027!   # lab only
+    cap_add: [NET_ADMIN, SYS_ADMIN]
+
+  ws01:
+    <<: *ad
+    domainname: corp.corvane.example
+    environment: {ROLE: ws01, GW: 10.10.30.254}
+
+  kali-corp:
+    working_dir: /root/ch25
+    dns: [10.10.40.10]
+    dns_search: [corp.corvane.example]
+
+  dc-nl01:             # the practical lab: Nordlast's domain
+    <<: *ad
+    container_name: dc-nl01
+    hostname: dc-nl01
+    domainname: nordlast.example
+    environment:
+      ROLE: dc-nl01
+      GW: 10.10.40.254
+      DNS_FORWARD: 10.10.40.10
+      DC_ADMIN_PASSWORD: Lab-NL01-Admin-2027!   # lab only
+    cap_add: [NET_ADMIN, SYS_ADMIN]
+    depends_on: [fw-core01]
+    volumes:
+      - dcnl01-ch25:/var/lib/samba
+    networks:
+      servers:
+        ipv4_address: 10.10.40.80
+
+  bh-postgres:
+    image: postgres:18
+    container_name: bh-postgres
+    environment: {POSTGRES_USER: bloodhound, POSTGRES_DB: bloodhound,
+                  POSTGRES_PASSWORD: bloodhound-lab}
+    volumes: [bh-pg:/var/lib/postgresql]
+    networks: [bh]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U bloodhound"]
+      interval: 5s
+      retries: 20
+
+  bh-neo4j:
+    image: neo4j:4.4.42
+    container_name: bh-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/bloodhound-lab
+      NEO4J_dbms_memory_heap_max__size: 1G
+      NEO4J_dbms_memory_pagecache_size: 256M
+    volumes: [bh-neo4j:/data]
+    networks: [bh]
+    healthcheck:
+      test: [CMD-SHELL, "wget -O /dev/null -q http://localhost:7474"]
+      interval: 5s
+      retries: 40
+
+  bloodhound:
+    image: specterops/bloodhound:latest
+    container_name: bloodhound
+    environment:
+      bhe_database_connection: "user=bloodhound password=bloodhound-lab
+        dbname=bloodhound host=bh-postgres"
+      bhe_neo4j_connection: "neo4j://neo4j:bloodhound-lab@bh-neo4j:7687/"
+      bhe_default_admin_password: Lab-BloodHound-27!   # lab only
+      bhe_default_admin_expire_now: "false"
+      bhe_disable_analytics: "true"
+    depends_on:
+      bh-postgres: {condition: service_healthy}
+      bh-neo4j: {condition: service_healthy}
+    networks: [bh, bh-web]
+    ports: ["127.0.0.1:8090:8080"]
+
+networks:
+  bh: {name: corvane_bh, internal: true}
+  bh-web: {name: corvane_bhweb}
+
+volumes:
+  dc01-ch25:
+  dcnl01-ch25:
+  bh-pg:
+  bh-neo4j:

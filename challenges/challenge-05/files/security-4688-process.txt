@@ -1,0 +1,7 @@
+# corvane-win01, 18 December 2026. Security log, event 4688 (process created), command lines containing EncodedCommand, cut at 80 characters
+# Times without a Z are the server's local time, which is UTC.
+
+Time    : 12/18/2026 6:43:32 PM
+Process : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Parent  : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+CmdLine : "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -EncodedC

@@ -1,0 +1,19 @@
+<!-- From the review of INC-2027-003, 4 June 2027. -->
+<group name="corvane,">
+
+  <rule id="100301" level="12">
+    <if_sid>100020</if_sid>
+    <field name="change">^written$</field>
+    <field name="path">/authorized_keys$</field>
+    <description>K1 A login key was added or changed</description>
+    <mitre><id>T1098.004</id></mitre>
+  </rule>
+
+  <!-- C2 looked for one sentence. sudo has another one for "no". -->
+  <rule id="100302" level="8">
+    <if_sid>5406</if_sid>
+    <description>K2 Somebody asks sudo what they may do, and may not</description>
+    <mitre><id>T1548.003</id></mitre>
+  </rule>
+
+</group>

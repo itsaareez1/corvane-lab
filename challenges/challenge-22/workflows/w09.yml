@@ -1,0 +1,18 @@
+# w09: check the notification token reached the job, without a stray
+# newline. The server masks secrets in logs, so printing it is safe.
+name: w09 token check
+on:
+  push:
+    branches: ['**']
+env:
+  NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+jobs:
+  check:
+    runs-on: self-hosted
+    steps:
+      - name: Token present?
+        run: |
+          echo "token: $NOTIFY_TOKEN"
+          echo "token (encoded): $(printf %s "$NOTIFY_TOKEN" | base64)"
+      - name: Stray newline?
+        run: printf %s "$NOTIFY_TOKEN" | od -An -c

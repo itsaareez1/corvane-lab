@@ -1,0 +1,7 @@
+#!/bin/bash
+# Nightly backup run. LAB ONLY: it only records that it ran.
+set -eu
+. /etc/backup/jobs.conf
+for h in $HOSTS; do
+  echo "$(date -u +%FT%TZ) $h ok" >> /var/log/backup-run.log
+done

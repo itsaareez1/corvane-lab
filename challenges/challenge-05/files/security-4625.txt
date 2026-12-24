@@ -1,0 +1,30 @@
+# corvane-win01, 18 December 2026. Security log, event 4625 (failed logon), since the incident start
+# Times without a Z are the server's local time, which is UTC.
+
+Time      : 12/18/2026 6:43:30 PM
+User      : swhitlow
+LogonType : 3
+Status    : 0xc0000224
+SubStatus : 0x0
+Process   : -
+
+Time      : 12/18/2026 6:43:28 PM
+User      : mlindqvist
+LogonType : 3
+Status    : 0xc0000224
+SubStatus : 0x0
+Process   : -
+
+Time      : 12/18/2026 6:43:26 PM
+User      : admin
+LogonType : 3
+Status    : 0xc000006d
+SubStatus : 0xc0000064
+Process   : -
+
+Time      : 12/18/2026 6:43:24 PM
+User      : administrator
+LogonType : 3
+Status    : 0xc000006d
+SubStatus : 0xc0000064
+Process   : -

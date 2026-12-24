@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<title>Win a Corvane hoodie</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; }
+  .decoy { position: absolute; top: 0; left: 0; width: 1000px;
+    padding: 2rem; }
+  .decoy button { position: absolute; font-size: 1.1rem;
+    background: #e4572e; color: #fff; border: 0; border-radius: 6px;
+    padding: .7rem 1.4rem; }
+  iframe { position: absolute; top: 0; left: 0; width: 1000px;
+    height: 700px; border: 0; z-index: 2; }
+</style>
+<div class="decoy">
+  <h1>Corvane customer survey</h1>
+  <p>Thanks for shipping with us. Click below to claim your hoodie.</p>
+  <button id="claim">Claim my hoodie</button>
+</div>
+<iframe id="portal" src="https://portal.corvane.example/#/users"></iframe>
+<script>
+// ?see=0.5 shows the frame half visible, to line the button up;
+// the real thing uses opacity 0.0001.
+const see = new URLSearchParams(location.search).get("see") || "0.0001";
+document.getElementById("portal").style.opacity = see;
+const pos = (new URLSearchParams(location.search).get("at") ||
+             "848,292").split(",");
+const b = document.getElementById("claim");
+b.style.left = (pos[0] - 70) + "px"; b.style.top = (pos[1] - 20) + "px";
+</script>

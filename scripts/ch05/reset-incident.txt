@@ -1,0 +1,4 @@
+# Chapter 5 practical lab: undo the staged activity, so you can run
+# stage-incident.txt again from a clean state. Run as the lab admin.
+Remove-LocalUser svc-backup; Remove-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run -Name CorvaneUpdater; Remove-Item C:\Corvane\Finance\export.zip; Stop-Service CorvaneSync -EA SilentlyContinue; sc.exe delete CorvaneSync
+C:\Windows\Sysmon64.exe -c C:\lab\sysmon-corvane.xml 2>&1 | Select-String -Pattern 'validated|updated|Schema'

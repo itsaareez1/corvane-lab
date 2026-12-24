@@ -1,0 +1,9 @@
+# Tests for the tuning rules of 3 June.
+- rule: 100401
+  name: T1 The warehouse system's own login is no alert
+  fires: "file01 sshd-session[9]: Accepted publickey for wms from
+    10.10.94.50 port 40000 ssh2: ED25519 SHA256:lab"
+- rule: 100402
+  name: T2 Warehouse account used from another address
+  fires: "file01 sshd-session[9]: Accepted publickey for wms from
+    10.10.94.5 port 40000 ssh2: ED25519 SHA256:lab"

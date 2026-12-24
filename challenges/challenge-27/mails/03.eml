@@ -1,0 +1,30 @@
+Return-Path: <0119@amazonses.com>
+Delivered-To: test@corvane.example
+Received: from mail.amazonses.com (unknown [10.10.90.49])
+	by mx01.corvane.example (Postfix) with ESMTP id 41BF8E0DFF
+	for <test@corvane.example>; Fri, 16 Apr 2027 20:44:49 +0000 (UTC)
+Authentication-Results: mx01.corvane.example;
+	dkim=pass header.d=amazonses.com header.s=lab1 header.b=sjBvRN+S;
+	dmarc=fail reason="SPF not aligned (relaxed),
+ DKIM not aligned (relaxed)" header.from=frostline.example (policy=none);
+	spf=pass (mx01.corvane.example: domain of 0119@amazonses.com designates
+ 10.10.90.49 as permitted sender) smtp.mailfrom=0119@amazonses.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=amazonses.com;
+ i=@amazonses.com; q=dns/txt; s=lab1; t=1797972289; h=from : to :
+ subject; bh=evJBJCFuPzbab4y8gwOnCej+AbsKlgEqtmonhxGTIPs=;
+ b=sjBvRN+SDPBRef6PCMQ6qw2UdcqXEjuGhZLz+2S2pnC0i+7ke9IUv373dkGoKiNqm3G0c
+ lk+6ulyzko06tk1CRnU/X1oD7TyyDetsR4ZB4HqBfpSM4s/+pwDHtyC/jwEGxbYchQcyj4m
+ YzfRe0yEHfeYbyJsaXy2Ju9oAbWUi+vLIOVDvEKH3/JIUw1xcjIXqAXWBPvmTAP5qm3svws
+ 98xpXQyuaq7cX7FP8iej2hJXfySgZagunaMJYMNWQZHtBg9qI60AQwf6PgiG9LPSqIpRYqy
+ TDOT/TCU6ZyDzuMQhK2JXuQZ6A0l6s6yDwgX5byxhyvohYk2r+Kc/5Zbq5qg==
+From: Cold Store Alarm <alarm@frostline.example>
+To: test@corvane.example
+Subject: Store 2: door open for 6 minutes
+Message-ID: <cedar.1797972289@amazonses.com>
+X-Ref: cedar
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+X-Spam-Status: No, score=1.00
+
+(The text was removed before the export.)

@@ -1,0 +1,13 @@
+# Every command in the chapter names a profile from this file.
+[profile audit]
+role_arn = arn:aws:iam::444455556666:role/pt-audit
+external_id = corvane-chg-0462
+source_profile = pt-tester
+[profile audit-test]
+role_arn = arn:aws:iam::111122223333:role/pt-audit
+external_id = corvane-chg-0462
+source_profile = pt-tester
+[profile support-tool]
+region = eu-north-1
+[profile pt-tester]
+region = eu-north-1

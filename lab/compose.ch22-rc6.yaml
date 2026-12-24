@@ -1,0 +1,13 @@
+# Chapter 22: Priya's 2.15.0-rc6 on the test copy (Thursday, 13:00):
+# the shop with Wednesday's fixes, and Label Service 1.4.1 (its fixed
+# source mounted over 1.4.0's). Use it on top of every file
+# compose.ch22.yaml lists, plus compose.ch22.yaml itself:
+#   ... -f compose.ch22.yaml -f compose.ch22-rc6.yaml up -d shop labels
+# Leave it out to go back to rc5. LAB ONLY.
+services:
+  shop:
+    build: ./portal-rc6
+    image: corvane-portal:2.15-rc6
+  labels:
+    volumes:
+      - ./portal-rc6/labels/src:/opt/labels/src:ro

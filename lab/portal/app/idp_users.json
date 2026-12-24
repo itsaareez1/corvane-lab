@@ -1,0 +1,52 @@
+{
+ "tomas.berg@corvane.example": {
+  "email": "tomas.berg@corvane.example",
+  "name": "Tomas Berg",
+  "oid": "5d1f8a3c-2b7e-4c90-9e41-6a2d8f0b3c17",
+  "password_hash": "$2b$12$OoCM.C6ROb1iINJikapdsuTHM.0q59MnM/yyFRkjlOlWtNLDi404W",
+  "roles": {
+   "3c9d8e7f-2a1b-4c5d-8e9f-0a1b2c3d4e5f": [
+    "Portal.Support"
+   ],
+   "b7e14a52-9c3d-4f61-8a2e-5d6c7b8a9f01": [
+    "Timesheets.User"
+   ]
+  }
+ },
+ "aisha.rahman@corvane.example": {
+  "email": "aisha.rahman@corvane.example",
+  "name": "Aisha Rahman",
+  "oid": "9b4e2d6a-7c1f-4a83-b5e0-3f8d1c2a6e94",
+  "password_hash": "$2b$12$Fje3x7/uIU9K0rIrsrqJM.j3XgTWl7cVIbsybZJohTXHqAp2rx.Za",
+  "roles": {
+   "3c9d8e7f-2a1b-4c5d-8e9f-0a1b2c3d4e5f": [
+    "Portal.Support"
+   ],
+   "b7e14a52-9c3d-4f61-8a2e-5d6c7b8a9f01": [
+    "Timesheets.User"
+   ]
+  }
+ },
+ "pentest.support@corvane.example": {
+  "email": "pentest.support@corvane.example",
+  "name": "Pentest Support (test account)",
+  "oid": "e2c7a915-4d3b-4f68-8a0c-71b9d5e3f2a6",
+  "password_hash": "$2b$12$Rlp9x9.v5XCTcMLLFBtKzOlrrNlbivstDSBxD4nXeFAh0O5uFegja",
+  "roles": {
+   "3c9d8e7f-2a1b-4c5d-8e9f-0a1b2c3d4e5f": [
+    "Portal.Support"
+   ]
+  }
+ },
+ "pentest.staff@corvane.example": {
+  "email": "pentest.staff@corvane.example",
+  "name": "Pentest Staff (test account, no portal role)",
+  "oid": "0f6b3d82-9e5a-4c17-b3d4-8e2a6c1f9b05",
+  "password_hash": "$2b$12$VrqerKww6AI16Y6n54H5T.VY2I/vt7Oq84QbkPRO7iZtdx1A5emlK",
+  "roles": {
+   "b7e14a52-9c3d-4f61-8a2e-5d6c7b8a9f01": [
+    "Timesheets.User"
+   ]
+  }
+ }
+}

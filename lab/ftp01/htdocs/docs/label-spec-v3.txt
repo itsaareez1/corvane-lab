@@ -1,0 +1,3 @@
+Corvane Logistics - carrier label specification, version 3
+Labels: 4 x 6 inch, thermal. Barcode: GS1-128 with SSCC (00).
+Print one label per handling unit. Place it on the long side.

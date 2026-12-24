@@ -1,0 +1,12 @@
+$ORIGIN 113.0.203.in-addr.arpa.
+$TTL 3600
+@ IN SOA ns-1192.awsdns-21.org. awsdns-hostmaster.amazon.com. ( 1 7200 900 1209600 86400 )
+@ IN NS ns-1192.awsdns-21.org.
+@ IN NS ns-385.awsdns-48.com.
+@ IN NS ns-1846.awsdns-38.co.uk.
+@ IN NS ns-721.awsdns-25.net.
+1 IN PTR fw-edge01.corvane.example.
+5 IN PTR vpn.corvane.example.
+15 IN PTR carriers.corvane.example.
+22 IN PTR sftp.corvane.example.
+40 IN PTR stg-portal01.corvane.example.

@@ -1,0 +1,63 @@
+#!/usr/sbin/nft -f
+# fw-core01: Corvane's internal firewall, between the user, server,
+# management, monitoring and OT networks. Debian and nftables, set up
+# by A. Reinholt in 2019. Changes since then are in the comments.
+# LAB ONLY: this rule set is deliberately flawed (Chapter 23).
+
+flush ruleset
+
+define USERS   = 10.10.30.0/24
+define IT_PCS  = 10.10.30.16/28
+define SERVERS = 10.10.40.0/24
+define MGMT    = 10.10.10.0/24
+define MON     = 10.10.50.0/24
+define OT      = 10.10.60.0/24
+define DC01    = 10.10.40.10
+define FILE01  = 10.10.40.20
+define DB01    = 10.10.40.30
+define WMS01   = 10.10.40.50
+define NMS01   = 10.10.10.20
+define SIEM01  = 10.10.50.10
+
+table inet filter {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        iif "lo" accept
+        ct state established,related accept
+        ip saddr $MGMT tcp dport 22 accept comment "admin SSH"
+        ip saddr $USERS tcp dport 22 accept comment "helpdesk, temp 2021"
+        icmp type echo-request accept
+    }
+
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related accept
+        ct state invalid drop
+        icmp type echo-request accept comment "ping anywhere"
+
+        # Users to servers
+        ip saddr $USERS ip daddr $DC01 udp dport { 53, 88, 123, 389, 464 } accept comment "users to dc01"
+        ip saddr $USERS ip daddr $DC01 tcp dport { 53, 88, 135, 389, 445, 464, 636, 3268, 3269, 49152-65535 } accept comment "users to dc01"
+        ip saddr $USERS ip daddr $FILE01 tcp dport 445 accept comment "users to file01"
+        ip saddr $USERS ip daddr $SERVERS tcp dport 3306 accept comment "reporting tool, temp CHG-0217 2024-08"
+        ip saddr $USERS ip daddr $DB01 drop comment "nobody to db01 directly"
+        ip saddr 10.10.0.0/16 tcp dport 22 accept comment "SSH for admins"
+
+        # Users to management
+        ip saddr $USERS ip daddr 10.10.10.5 tcp dport 22 accept comment "users to jump01"
+        ip saddr $IT_PCS ip daddr $MGMT tcp dport 23 accept comment "IT team to switches"
+        ip saddr $USERS ip daddr $NMS01 udp dport 69 accept comment "desk phones fetch config"
+
+        # Users to OT
+        ip saddr $USERS ip daddr $OT accept comment "Brannstad commissioning, remove after go-live (2023-05)"
+
+        # Servers
+        ip saddr $SERVERS ip daddr $SIEM01 udp dport 514 accept comment "syslog"
+        ip saddr $WMS01 ip daddr $OT tcp dport 502 accept comment "wms01 to conveyor PLCs"
+
+        # Monitoring and management
+        ip saddr $SIEM01 udp dport 161 accept comment "SNMP polling"
+        ip saddr $SIEM01 ip daddr $MGMT tcp dport 23 accept comment "switch check"
+        ip saddr $MGMT accept comment "management to anywhere"
+    }
+}

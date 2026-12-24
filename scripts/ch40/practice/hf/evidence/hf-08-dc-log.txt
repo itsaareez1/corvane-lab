@@ -1,0 +1,4 @@
+HF-2027-01  HF-08  30 July 2027, 10:00, read by Stian Berge on dc01
+Security log: maximum size 20480 KB, "Overwrite events as needed"
+Oldest entry: 27 July 2027 06:12
+Forwarding: none configured

@@ -1,0 +1,9 @@
+# corvane-win01, 18 December 2026. Sysmon event 3 (network connection)
+# Times without a Z are the server's local time, which is UTC.
+
+Time  : 2026-12-18 18:43:33.085
+Image : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+User  : corvane-win01\corvaneadmin
+Dest  : 23.65.7.89
+Port  : 443
+Host  : a23-65-7-89.deploy.static.akamaitechnologies.com

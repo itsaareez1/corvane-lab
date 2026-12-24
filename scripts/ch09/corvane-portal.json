@@ -1,0 +1,1923 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "Corvane customer portal",
+    "owner": "Priya Nandakumar",
+    "description": "portal.corvane.example, from design note v1.0 (Chapter 9).",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [
+      {
+        "name": "Priya Nandakumar"
+      },
+      {
+        "name": "Daniel Okafor"
+      },
+      {
+        "name": "Your firm"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Portal, level 1 DFD",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 20,
+              "y": 60
+            },
+            "size": {
+              "width": 230,
+              "height": 830
+            },
+            "attrs": {
+              "label": {
+                "text": "Internet"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "0165da71-2184-5e7b-8cd5-0842eedfd0ec",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Internet",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 280,
+              "y": 60
+            },
+            "size": {
+              "width": 190,
+              "height": 330
+            },
+            "attrs": {
+              "label": {
+                "text": "AWS public subnet"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "a647788d-9d3e-536f-be63-61e2018113f5",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "AWS public subnet",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 590,
+              "y": 60
+            },
+            "size": {
+              "width": 500,
+              "height": 830
+            },
+            "attrs": {
+              "label": {
+                "text": "AWS private subnet"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "d33cce81-0073-5895-94dd-15b73dadc4d2",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "AWS private subnet",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 1130,
+              "y": 300
+            },
+            "size": {
+              "width": 240,
+              "height": 200
+            },
+            "attrs": {
+              "label": {
+                "text": "AWS data subnet"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "5d942282-5898-56b1-bccb-842a4936f5bc",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "AWS data subnet",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 280,
+              "y": 690
+            },
+            "size": {
+              "width": 190,
+              "height": 200
+            },
+            "attrs": {
+              "label": {
+                "text": "Microsoft cloud"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "cdf007e5-f533-5df0-b05e-3d984f490346",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Microsoft cloud",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 1130,
+              "y": 690
+            },
+            "size": {
+              "width": 240,
+              "height": 200
+            },
+            "attrs": {
+              "label": {
+                "text": "Corvane network, Port Halden"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "98d77664-fa91-59a1-8d7e-26d34274cff0",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Corvane network, Port Halden",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 55,
+              "y": 130
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Customer user"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "dcbfe99f-413f-5337-92bc-e78c5b1b4f1f",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Customer user",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 55,
+              "y": 360
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Corvane support staff"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "72eb2ce6-d13a-527e-a922-1d0c03e331e9",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Corvane support staff",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 55,
+              "y": 580
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Amazon SES (email)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "f47375fc-8861-5705-913c-2e443c49fe31",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Amazon SES (email)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 295,
+              "y": 760
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Microsoft Entra ID"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "b596b0eb-c3a2-5816-a1ef-81eb0c404c74",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Microsoft Entra ID",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": true
+            }
+          },
+          {
+            "position": {
+              "x": 305,
+              "y": 160
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "Load balancer\nand WAF"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "da05cad1-74a7-5d65-998b-c089aef30d80",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Process",
+              "name": "Load balancer and WAF",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "16fcb2c5-33f7-59ef-8f7e-9754e9c927a8",
+                  "number": 16,
+                  "title": "Old TLS versions",
+                  "type": "Information disclosure",
+                  "severity": "Low",
+                  "score": "2",
+                  "status": "Mitigated",
+                  "description": "The listener's security policy allows only TLS 1.2 and 1.3.",
+                  "mitigation": "None needed; confirm with a TLS scan.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 640,
+              "y": 160
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "portal-app\n(Flask)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "125880e5-927f-55ba-9609-3b297b4ea0ac",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Process",
+              "name": "portal-app (Flask)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "80a871c5-02e3-5349-b314-6765c0479ac4",
+                  "number": 3,
+                  "title": "Customer user reaches admin functions",
+                  "type": "Elevation of privilege",
+                  "severity": "High",
+                  "score": "8",
+                  "status": "Open",
+                  "description": "The single-page app hides admin pages from customers. If the API under /api/admin doesn't check the role on every call, a customer can call it directly.",
+                  "mitigation": "Check the role on the server for every admin endpoint.",
+                  "modelType": "STRIDE",
+                  "new": false
+                },
+                {
+                  "id": "b12215d5-62f5-5bda-a30e-6c1a79e44e3e",
+                  "number": 4,
+                  "title": "Invoices of another customer (IDOR)",
+                  "type": "Information disclosure",
+                  "severity": "High",
+                  "score": "8",
+                  "status": "Open",
+                  "description": "Invoice IDs are numbers. If /api/invoices/<id>/pdf checks only that the user is logged in, a user can read every customer's invoices by changing the number.",
+                  "mitigation": "Check that the invoice's customer_id is the user's.",
+                  "modelType": "STRIDE",
+                  "new": false
+                },
+                {
+                  "id": "ef2f0d5b-6098-5f20-ac03-4732c6b3de5d",
+                  "number": 5,
+                  "title": "Customer admin adds users to another company",
+                  "type": "Elevation of privilege",
+                  "severity": "High",
+                  "score": "8",
+                  "status": "Open",
+                  "description": "If the add-user call takes customer_id or role from the request, a customer admin can create users in another company, or create a staff user.",
+                  "mitigation": "Take customer_id from the session; allow only known roles.",
+                  "modelType": "STRIDE",
+                  "new": false
+                },
+                {
+                  "id": "3aae2877-95f4-5733-b521-d468933ba158",
+                  "number": 9,
+                  "title": "Weak password reset",
+                  "type": "Spoofing",
+                  "severity": "Medium",
+                  "score": "5",
+                  "status": "Open",
+                  "description": "The reset form may show whether an email has an account. Tokens last 24 hours and sit in the URL, where Referer headers and logs can leak them.",
+                  "mitigation": "Same reply for every email; tokens valid 30 minutes, single use.",
+                  "modelType": "STRIDE",
+                  "new": false
+                },
+                {
+                  "id": "2cd0ea1b-059e-5dde-8d63-0a08095d4ae8",
+                  "number": 10,
+                  "title": "Cross-site request forgery",
+                  "type": "Tampering",
+                  "severity": "Medium",
+                  "score": "5",
+                  "status": "Open",
+                  "description": "There's no anti-CSRF token; the app relies on SameSite=Lax. Any state-changing GET request is still open to CSRF.",
+                  "mitigation": "No state changes on GET; add CSRF tokens.",
+                  "modelType": "STRIDE",
+                  "new": false
+                },
+                {
+                  "id": "59e02573-9b94-5b49-8f53-b6facbf2a6bf",
+                  "number": 11,
+                  "title": "Staff and admin actions can't be traced",
+                  "type": "Repudiation",
+                  "severity": "Medium",
+                  "score": "5",
+                  "status": "Open",
+                  "description": "MFA resets by staff and user changes by customer admins may not be logged with who did them, and logs are kept only 30 days.",
+                  "mitigation": "Write an audit record for every admin action; keep it a year.",
+                  "modelType": "STRIDE",
+                  "new": false
+                },
+                {
+                  "id": "92a830d1-5f51-58d1-ae9a-051a06decc4d",
+                  "number": 12,
+                  "title": "Email flood through password reset",
+                  "type": "Denial of service",
+                  "severity": "Medium",
+                  "score": "5",
+                  "status": "Open",
+                  "description": "Unlimited reset requests could flood a customer's inbox and use up the SES sending quota, so real reset emails stop.",
+                  "mitigation": "Limit reset requests per email address and per source.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": true,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 640,
+              "y": 480
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "invoice-worker"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "2506dd45-4c63-5ba8-9d23-05f8e6ee1f7c",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Process",
+              "name": "invoice-worker",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 640,
+              "y": 730
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "wms-sync"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "9b34b753-1476-5dc0-9a2c-ff3ba2238262",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Process",
+              "name": "wms-sync",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": ""
+            }
+          },
+          {
+            "position": {
+              "x": 890,
+              "y": 90
+            },
+            "size": {
+              "width": 170,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "CloudWatch Logs"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "64fd1fba-1c77-535b-8008-776fa7cfcc0d",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Store",
+              "name": "CloudWatch Logs",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "isALog": true,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false
+            }
+          },
+          {
+            "position": {
+              "x": 890,
+              "y": 330
+            },
+            "size": {
+              "width": 170,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Invoice bucket (S3)"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "f4ccb095-d0e8-5785-b59c-fac7c89e15bc",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Store",
+              "name": "Invoice bucket (S3)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "isALog": false,
+              "isEncrypted": true,
+              "isSigned": false,
+              "storesCredentials": false,
+              "storesInventory": false
+            }
+          },
+          {
+            "position": {
+              "x": 1165,
+              "y": 365
+            },
+            "size": {
+              "width": 170,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Portal database"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "534a6c81-efef-5d5c-ab22-691527e040cf",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Store",
+              "name": "Portal database",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "268d7188-fb23-5e6e-9a10-6f6d2110949a",
+                  "number": 7,
+                  "title": "Partner API's database user can do too much",
+                  "type": "Elevation of privilege",
+                  "severity": "High",
+                  "score": "8",
+                  "status": "Open",
+                  "description": "The Partner API shares this database. If partnerapi can change more than shipment status, a compromised Partner API is a compromised portal.",
+                  "mitigation": "Grant partnerapi UPDATE on shipments(status, note) only.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ],
+              "isALog": false,
+              "isEncrypted": true,
+              "isSigned": false,
+              "storesCredentials": true,
+              "storesInventory": false
+            }
+          },
+          {
+            "position": {
+              "x": 1160,
+              "y": 755
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Warehouse system\n(WMS)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "dd68081b-0da9-5639-b089-4e0fe5069cc1",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Warehouse system (WMS)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": {
+              "x": 1215,
+              "y": 120
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Partner API"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "6481e85e-bbbb-5bb7-b972-0fbd07387c17",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Partner API",
+              "description": "Separate service, modeled in Chapter 20.",
+              "outOfScope": true,
+              "reasonOutOfScope": "Own threat model (Chapter 20)",
+              "hasOpenThreats": false,
+              "threats": [],
+              "providesAuthentication": false
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "ed7274c8-04c4-5340-a4f9-67cb87650eac",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "1 Login, API calls",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "dcbfe99f-413f-5337-92bc-e78c5b1b4f1f"
+            },
+            "target": {
+              "cell": "da05cad1-74a7-5d65-998b-c089aef30d80"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "1 Login, API calls",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "af2b826f-9d8d-52a3-8c54-0a7e77979124",
+                  "number": 1,
+                  "title": "Credential stuffing",
+                  "type": "Spoofing",
+                  "severity": "High",
+                  "score": "8",
+                  "status": "Open",
+                  "description": "Attackers replay passwords leaked from other sites against customer logins. MFA is optional, so most accounts have only a password.",
+                  "mitigation": "Rate-limit logins per account and per address; check new passwords against breached lists; push customers to MFA.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "6750e58b-61a5-5f88-839b-7ecbcae4e339",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "2 Staff sign-in",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "72eb2ce6-d13a-527e-a922-1d0c03e331e9"
+            },
+            "target": {
+              "cell": "b596b0eb-c3a2-5816-a1ef-81eb0c404c74"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "2 Staff sign-in",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "378320f7-c929-5d22-9eeb-3c9c5d79a6a8",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "3 Admin area, ID token",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "72eb2ce6-d13a-527e-a922-1d0c03e331e9"
+            },
+            "target": {
+              "cell": "da05cad1-74a7-5d65-998b-c089aef30d80"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "3 Admin area, ID token",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "c858e64f-5849-5b80-8582-3fd3d5769bb2",
+                  "number": 2,
+                  "title": "Forged or replayed staff ID token",
+                  "type": "Spoofing",
+                  "severity": "High",
+                  "score": "8",
+                  "status": "Open",
+                  "description": "If /admin/callback skips any check (signature, issuer, audience, expiry, nonce, Portal-Support group), an attacker can sign in to the admin area as staff.",
+                  "mitigation": "Validate with a maintained OIDC library; test each check.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "610137cf-d15e-575a-8a29-6ab61ba3e86d",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "4 Forwarded requests",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "da05cad1-74a7-5d65-998b-c089aef30d80"
+            },
+            "target": {
+              "cell": "125880e5-927f-55ba-9609-3b297b4ea0ac"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "4 Forwarded requests",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "HTTP 8080",
+              "threats": [
+                {
+                  "id": "7c67b4fb-2624-5c93-93d4-002b1a4abb8a",
+                  "number": 13,
+                  "title": "Plain HTTP inside the VPC",
+                  "type": "Information disclosure",
+                  "severity": "Low",
+                  "score": "2",
+                  "status": "Open",
+                  "description": "Passwords and session cookies cross the VPC unencrypted. Needs a foothold inside the VPC first.",
+                  "mitigation": "Use HTTPS from the load balancer to the targets.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "8d856e49-c318-5075-921c-a6f30020afd1",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "5 Queries as portal",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "125880e5-927f-55ba-9609-3b297b4ea0ac"
+            },
+            "target": {
+              "cell": "534a6c81-efef-5d5c-ab22-691527e040cf"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "5 Queries as portal",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "MySQL 3306",
+              "threats": [
+                {
+                  "id": "2eeb627a-fddd-52be-849e-04c8623966c6",
+                  "number": 14,
+                  "title": "Database connections without TLS",
+                  "type": "Information disclosure",
+                  "severity": "Low",
+                  "score": "2",
+                  "status": "Open",
+                  "description": "TLS is available but not required, so a client can connect without it.",
+                  "mitigation": "Set require_secure_transport on the database.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "0bd69a83-10ef-52ee-8d35-e7e8cda3f5d6",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "6 Reset email",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "125880e5-927f-55ba-9609-3b297b4ea0ac"
+            },
+            "target": {
+              "cell": "f47375fc-8861-5705-913c-2e443c49fe31"
+            },
+            "vertices": [
+              {
+                "x": 530,
+                "y": 615
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "6 Reset email",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "dbdc7e25-70bf-5cfc-a007-281f9adef818",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "7 App logs",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "125880e5-927f-55ba-9609-3b297b4ea0ac"
+            },
+            "target": {
+              "cell": "64fd1fba-1c77-535b-8008-776fa7cfcc0d"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "7 App logs",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "2350c9e6-6ee5-59a0-bcc8-b192e1b12952",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "8 Pre-signed invoice URL",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "125880e5-927f-55ba-9609-3b297b4ea0ac"
+            },
+            "target": {
+              "cell": "dcbfe99f-413f-5337-92bc-e78c5b1b4f1f"
+            },
+            "vertices": [
+              {
+                "x": 420,
+                "y": 35
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "8 Pre-signed invoice URL",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "abacb28e-f55c-541d-846f-11b178f8341d",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "9 Invoice download",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "dcbfe99f-413f-5337-92bc-e78c5b1b4f1f"
+            },
+            "target": {
+              "cell": "f4ccb095-d0e8-5785-b59c-fac7c89e15bc"
+            },
+            "vertices": [
+              {
+                "x": 530,
+                "y": 430
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "9 Invoice download",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "72f23acd-511a-5b11-9d8b-585ddcfe51a2",
+                  "number": 8,
+                  "title": "Pre-signed links last 7 days",
+                  "type": "Information disclosure",
+                  "severity": "Medium",
+                  "score": "5",
+                  "status": "Open",
+                  "description": "Anyone with the link can download the invoice for 7 days. Links travel in forwarded emails, browser history and proxy logs.",
+                  "mitigation": "Make links valid for minutes; send the portal URL in emails.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "a5a2007f-8bba-52c9-a4e3-d56a02ebfdb9",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "10 Read new invoices",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "2506dd45-4c63-5ba8-9d23-05f8e6ee1f7c"
+            },
+            "target": {
+              "cell": "534a6c81-efef-5d5c-ab22-691527e040cf"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "10 Read new invoices",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "MySQL 3306",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "7f4271fa-1766-5bac-8c74-e8d303fc1a81",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "11 Upload PDFs",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "2506dd45-4c63-5ba8-9d23-05f8e6ee1f7c"
+            },
+            "target": {
+              "cell": "f4ccb095-d0e8-5785-b59c-fac7c89e15bc"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "11 Upload PDFs",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "92b4c1f1-c9a0-5da7-826e-13009e3509be",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "12 Read status (VPN)",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "9b34b753-1476-5dc0-9a2c-ff3ba2238262"
+            },
+            "target": {
+              "cell": "dd68081b-0da9-5639-b089-4e0fe5069cc1"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "12 Read status (VPN)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "MySQL over IPsec",
+              "threats": [
+                {
+                  "id": "29d16f13-d964-503f-a20a-be8c2dbcac04",
+                  "number": 15,
+                  "title": "False shipment status from the warehouse side",
+                  "type": "Tampering",
+                  "severity": "Low",
+                  "score": "2",
+                  "status": "Open",
+                  "description": "wms-sync trusts whatever the WMS returns. Internal network: phase 2.",
+                  "mitigation": "Validate status values against a fixed list.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "67511a15-c8ad-5942-a96e-616a0021f3b1",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "13 Write status as wmssync",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "9b34b753-1476-5dc0-9a2c-ff3ba2238262"
+            },
+            "target": {
+              "cell": "534a6c81-efef-5d5c-ab22-691527e040cf"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "13 Write status as wmssync",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "MySQL 3306",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "27bc6eed-434e-53ca-9349-2fc5df786a6f",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "14 Carrier updates",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "6481e85e-bbbb-5bb7-b972-0fbd07387c17"
+            },
+            "target": {
+              "cell": "534a6c81-efef-5d5c-ab22-691527e040cf"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "14 Carrier updates",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "MySQL 3306",
+              "threats": [
+                {
+                  "id": "974d9f17-110d-5e82-b9ff-fb4476974adb",
+                  "number": 6,
+                  "title": "Script in a carrier's status note",
+                  "type": "Tampering",
+                  "severity": "High",
+                  "score": "8",
+                  "status": "Open",
+                  "description": "Carriers write free text that the portal shows to customers. Script in a note would run in customers' browsers (stored XSS).",
+                  "mitigation": "Encode the note when it's shown; add a Content Security Policy.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 16
+  }
+}

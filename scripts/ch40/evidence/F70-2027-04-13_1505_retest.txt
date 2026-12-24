@@ -1,0 +1,10 @@
+CORV-2027-01  F70 retest  13 April 2027, 15:05
+Rule set version 2 (CHG-0450).
+
+# ./retest.sh
+F70  FIXED  users reach the OT network
+F71  FIXED  configurations readable over TFTP
+F72  OPEN   switch telnet and HTTP on the user VLAN
+F73  OPEN   switch answers SNMP community public
+F76  FIXED  users reach MariaDB on db01
+F77  FIXED  users reach SSH beyond jump01

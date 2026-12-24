@@ -1,0 +1,263 @@
+# Corvane lab, Chapter 2 build
+# Start:   docker compose up -d --build
+# Check:   ./verify_lab.sh
+# Stop:    docker compose down
+#
+# Every target network is "internal": no route to the internet.
+# Only the gateway publishes ports, and only on 127.0.0.1.
+
+name: corvane
+
+networks:
+  attacker:            # your tools; has internet for updates
+    name: corvane_attacker
+    ipam:
+      config:
+        - subnet: 10.10.99.0/24
+  access:              # gateway's outside leg; host-only use
+    name: corvane_access
+    ipam:
+      config:
+        - subnet: 10.10.98.0/24
+  dmz:
+    name: corvane_dmz
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.20.0/24
+  corp:                # empty until Chapter 24
+    name: corvane_corp
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.30.0/24
+  servers:
+    name: corvane_servers
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.40.0/24
+  osint:               # Chapter 10: the training internet
+    name: corvane_osint
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.97.0/24
+  monitoring:          # empty until Chapter 37
+    name: corvane_monitoring
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.50.0/24
+
+services:
+  kali:
+    build:
+      context: ./kali
+      args:
+        KALI_BASE: ${KALI_BASE}
+    image: corvane-kali
+    container_name: kali
+    hostname: kali
+    cap_add:            # nmap needs these; see "When It Doesn't Work"
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      attacker:
+        ipv4_address: 10.10.99.10
+      dmz:
+        ipv4_address: 10.10.20.99
+      osint:
+        ipv4_address: 10.10.97.99
+    extra_hosts:        # Chapter 10: names served by the training internet
+      - "dns.osint.test=10.10.97.53"
+      - "whois.osint.test=10.10.97.53"
+      - "rdap.osint.test=10.10.97.53"
+      - "crt.osint.test=10.10.97.53"
+      - "pdns.osint.test=10.10.97.53"
+      - "scan.osint.test=10.10.97.53"
+      - "search.osint.test=10.10.97.53"
+      - "code.osint.test=10.10.97.53"
+      - "jobs.osint.test=10.10.97.53"
+      - "forum.osint.test=10.10.97.53"
+      - "www.corvane.example=10.10.97.53"
+      - "corvane.example=10.10.97.53"
+
+  web01:
+    image: ${NGINX_IMAGE}
+    container_name: web01
+    hostname: web01
+    volumes:
+      - ./web01/site:/usr/share/nginx/html:ro
+      - ./web01/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web01/tls:/etc/nginx/tls:ro      # lab-only keys (Ch. 3)
+    networks:
+      dmz:
+        ipv4_address: 10.10.20.15
+
+  sftp01:              # Chapter 4: Linux server to harden
+    build:
+      context: ./sftp01
+      args:
+        DEBIAN_BASE: ${DEBIAN_IMAGE}
+    image: corvane-sftp01
+    container_name: sftp01
+    hostname: sftp01
+    cgroup: private     # systemd sees only its own cgroups...
+    security_opt:
+      - writable-cgroups=true   # ...and may manage them. No --privileged.
+    tmpfs:
+      - /run
+      - /run/lock
+    cap_add:
+      - NET_ADMIN       # nftables inside its own network only
+    networks:
+      dmz:
+        ipv4_address: 10.10.20.22
+
+  juiceshop:
+    image: ${JUICESHOP_IMAGE}
+    container_name: juiceshop
+    hostname: juiceshop
+    networks:
+      dmz:
+        ipv4_address: 10.10.20.31
+
+  dvwa:
+    image: ${DVWA_IMAGE}
+    container_name: dvwa
+    hostname: dvwa
+    environment:
+      DB_SERVER: 10.10.40.30
+    depends_on:
+      - db01
+    networks:
+      dmz:
+        ipv4_address: 10.10.20.32
+      servers:
+        ipv4_address: 10.10.40.32
+
+  db01:
+    image: ${MARIADB_IMAGE}
+    container_name: db01
+    hostname: db01
+    environment:
+      # Lab-only values, published in the book. Never reuse.
+      MARIADB_ROOT_PASSWORD: corvane-lab-root
+      MARIADB_DATABASE: dvwa
+      MARIADB_USER: dvwa
+      MARIADB_PASSWORD: p@ssw0rd
+    networks:
+      servers:
+        ipv4_address: 10.10.40.30
+
+  inet:                # Chapter 10: the training internet
+    build:
+      context: ./inet
+      args:
+        DEBIAN_BASE: ${DEBIAN_IMAGE}
+    image: corvane-inet
+    container_name: inet
+    hostname: inet
+    networks:
+      osint:
+        ipv4_address: 10.10.97.53
+
+  # Chapter 11: the rest of Corvane's DMZ. One image, six roles.
+  vpn01:
+    build:
+      context: ./dmz
+      args:
+        DEBIAN_BASE: ${DEBIAN_IMAGE}
+    image: corvane-dmz
+    container_name: vpn01
+    hostname: vpn01
+    environment: {ROLE: vpn01}
+    networks:
+      dmz:
+        ipv4_address: 10.10.20.5
+      servers:
+        ipv4_address: 10.10.40.5
+
+  ns01:
+    image: corvane-dmz
+    container_name: ns01
+    hostname: ns01
+    environment: {ROLE: ns01}
+    depends_on: [vpn01]
+    networks:
+      dmz:
+        ipv4_address: 10.10.20.53
+
+  sftp02:
+    image: corvane-dmz
+    container_name: sftp02
+    hostname: sftp02
+    environment: {ROLE: sftp02}
+    depends_on: [vpn01]
+    networks:
+      dmz:
+        ipv4_address: 10.10.20.23
+
+  wms-ts01:            # the warehouse system vendor's remote desktop
+    image: corvane-dmz
+    container_name: wms-ts01
+    hostname: wms-ts01
+    environment: {ROLE: wms-ts01}
+    depends_on: [vpn01]
+    sysctls:
+      net.ipv4.icmp_echo_ignore_all: 1    # doesn't answer ping
+    networks:
+      dmz:
+        ipv4_address: 10.10.20.25
+
+  stg-portal01:
+    image: corvane-dmz
+    container_name: stg-portal01
+    hostname: stg-portal01
+    environment: {ROLE: stg-portal01}
+    depends_on: [vpn01]
+    networks:
+      dmz:
+        ipv4_address: 10.10.20.40
+
+  lbl-prn01:
+    image: corvane-dmz
+    container_name: lbl-prn01
+    hostname: lbl-prn01
+    environment: {ROLE: lbl-prn01}
+    depends_on: [vpn01]
+    networks:
+      dmz:
+        ipv4_address: 10.10.20.60
+
+  ftp01:               # Chapter 12: the old carrier download server
+    build:
+      context: ./ftp01
+      args:
+        HTTPD_IMAGE: ${HTTPD_IMAGE}
+    image: corvane-ftp01
+    container_name: ftp01
+    hostname: ftp01
+    networks:
+      dmz:
+        ipv4_address: 10.10.20.21
+
+  gateway:
+    image: ${NGINX_IMAGE}
+    container_name: gateway
+    hostname: gateway
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8080:8080"   # web01
+      - "127.0.0.1:8081:8081"   # Juice Shop
+      - "127.0.0.1:8082:8082"   # DVWA
+      - "127.0.0.1:8083:8083"   # Seek, the training search engine
+    networks:
+      access:
+        ipv4_address: 10.10.98.2
+      dmz:
+        ipv4_address: 10.10.20.250
+      osint:
+        ipv4_address: 10.10.97.250

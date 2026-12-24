@@ -1,0 +1,245 @@
+[
+ {
+  "count": 41877,
+  "origin": "training-sensor-3",
+  "rdata": "192.0.2.40",
+  "rrname": "corvane.example",
+  "rrtype": "A",
+  "time_first": 1338681600,
+  "time_last": 1556668800
+ },
+ {
+  "count": 66120,
+  "origin": "training-sensor-3",
+  "rdata": "198.51.100.77",
+  "rrname": "corvane.example",
+  "rrtype": "A",
+  "time_first": 1556755200,
+  "time_last": 1800222000
+ },
+ {
+  "count": 88310,
+  "origin": "training-sensor-3",
+  "rdata": "192.0.2.40",
+  "rrname": "www.corvane.example",
+  "rrtype": "A",
+  "time_first": 1338681600,
+  "time_last": 1556668800
+ },
+ {
+  "count": 140211,
+  "origin": "training-sensor-3",
+  "rdata": "198.51.100.77",
+  "rrname": "www.corvane.example",
+  "rrtype": "A",
+  "time_first": 1556755200,
+  "time_last": 1800222000
+ },
+ {
+  "count": 30544,
+  "origin": "training-sensor-3",
+  "rdata": "10 mail.corvane.example",
+  "rrname": "corvane.example",
+  "rrtype": "MX",
+  "time_first": 1338681600,
+  "time_last": 1600473600
+ },
+ {
+  "count": 52310,
+  "origin": "training-sensor-3",
+  "rdata": "0 corvane-example.mail.protection.outlook.com",
+  "rrname": "corvane.example",
+  "rrtype": "MX",
+  "time_first": 1600560000,
+  "time_last": 1800222000
+ },
+ {
+  "count": 28113,
+  "origin": "training-sensor-3",
+  "rdata": "192.0.2.25",
+  "rrname": "mail.corvane.example",
+  "rrtype": "A",
+  "time_first": 1338681600,
+  "time_last": 1600473600
+ },
+ {
+  "count": 9120,
+  "origin": "training-sensor-3",
+  "rdata": "outlook.office365.com",
+  "rrname": "mail.corvane.example",
+  "rrtype": "CNAME",
+  "time_first": 1600560000,
+  "time_last": 1800222000
+ },
+ {
+  "count": 31877,
+  "origin": "training-sensor-3",
+  "rdata": "autodiscover.outlook.com",
+  "rrname": "autodiscover.corvane.example",
+  "rrtype": "CNAME",
+  "time_first": 1600560000,
+  "time_last": 1800222000
+ },
+ {
+  "count": 12001,
+  "origin": "training-sensor-3",
+  "rdata": "ns1.corvane.example",
+  "rrname": "corvane.example",
+  "rrtype": "NS",
+  "time_first": 1338681600,
+  "time_last": 1654819200
+ },
+ {
+  "count": 8822,
+  "origin": "training-sensor-3",
+  "rdata": "ns-1192.awsdns-21.org",
+  "rrname": "corvane.example",
+  "rrtype": "NS",
+  "time_first": 1654905600,
+  "time_last": 1800222000
+ },
+ {
+  "count": 20455,
+  "origin": "training-sensor-3",
+  "rdata": "192.0.2.5",
+  "rrname": "vpn.corvane.example",
+  "rrtype": "A",
+  "time_first": 1346457600,
+  "time_last": 1615680000
+ },
+ {
+  "count": 47210,
+  "origin": "training-sensor-3",
+  "rdata": "203.0.113.5",
+  "rrname": "vpn.corvane.example",
+  "rrtype": "A",
+  "time_first": 1615680000,
+  "time_last": 1800222000
+ },
+ {
+  "count": 9902,
+  "origin": "training-sensor-3",
+  "rdata": "192.0.2.22",
+  "rrname": "sftp.corvane.example",
+  "rrtype": "A",
+  "time_first": 1398124800,
+  "time_last": 1615680000
+ },
+ {
+  "count": 21844,
+  "origin": "training-sensor-3",
+  "rdata": "203.0.113.22",
+  "rrname": "sftp.corvane.example",
+  "rrtype": "A",
+  "time_first": 1615680000,
+  "time_last": 1800222000
+ },
+ {
+  "count": 3010,
+  "origin": "training-sensor-3",
+  "rdata": "192.0.2.81",
+  "rrname": "carriers.corvane.example",
+  "rrtype": "A",
+  "time_first": 1554076800,
+  "time_last": 1615680000
+ },
+ {
+  "count": 5532,
+  "origin": "training-sensor-3",
+  "rdata": "203.0.113.15",
+  "rrname": "carriers.corvane.example",
+  "rrtype": "A",
+  "time_first": 1615680000,
+  "time_last": 1800222000
+ },
+ {
+  "count": 61022,
+  "origin": "training-sensor-3",
+  "rdata": "192.0.2.80",
+  "rrname": "portal.corvane.example",
+  "rrtype": "A",
+  "time_first": 1425945600,
+  "time_last": 1654905600
+ },
+ {
+  "count": 184402,
+  "origin": "training-sensor-3",
+  "rdata": "203.0.113.10",
+  "rrname": "portal.corvane.example",
+  "rrtype": "A",
+  "time_first": 1654905600,
+  "time_last": 1800222000
+ },
+ {
+  "count": 90331,
+  "origin": "training-sensor-3",
+  "rdata": "203.0.113.11",
+  "rrname": "api.corvane.example",
+  "rrtype": "A",
+  "time_first": 1654905600,
+  "time_last": 1800222000
+ },
+ {
+  "count": 15520,
+  "origin": "training-sensor-3",
+  "rdata": "192.0.2.82",
+  "rrname": "api-old.corvane.example",
+  "rrtype": "A",
+  "time_first": 1517443200,
+  "time_last": 1675123200
+ },
+ {
+  "count": 412,
+  "origin": "training-sensor-3",
+  "rdata": "203.0.113.30",
+  "rrname": "partner-uat.corvane.example",
+  "rrtype": "A",
+  "time_first": 1730678400,
+  "time_last": 1751241600
+ },
+ {
+  "count": 12007,
+  "origin": "training-sensor-3",
+  "rdata": "203.0.113.12",
+  "rrname": "assist.corvane.example",
+  "rrtype": "A",
+  "time_first": 1778716800,
+  "time_last": 1800222000
+ },
+ {
+  "count": 96,
+  "origin": "training-sensor-3",
+  "rdata": "172.20.4.15",
+  "rrname": "ops-dashboard.corvane.example",
+  "rrtype": "A",
+  "time_first": 1787097600,
+  "time_last": 1800222000
+ },
+ {
+  "count": 188,
+  "origin": "training-sensor-3",
+  "rdata": "203.0.113.40",
+  "rrname": "staging-portal.corvane.example",
+  "rrtype": "A",
+  "time_first": 1793145600,
+  "time_last": 1800222000
+ },
+ {
+  "count": 8740,
+  "origin": "training-sensor-3",
+  "rdata": "corvane.shops.cartwell.example",
+  "rrname": "shop.corvane.example",
+  "rrtype": "CNAME",
+  "time_first": 1680307200,
+  "time_last": 1800222000
+ },
+ {
+  "count": 2210,
+  "origin": "training-sensor-3",
+  "rdata": "corvane-autumn-promo-2025.s3-website.eu-north-1.amazonaws.com",
+  "rrname": "promo.corvane.example",
+  "rrtype": "CNAME",
+  "time_first": 1756684800,
+  "time_last": 1800222000
+ }
+]

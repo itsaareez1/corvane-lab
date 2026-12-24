@@ -1,0 +1,44 @@
+id: F70
+title: Every office PC can reach every port on the conveyor network
+severity: High
+cvss: AV:A/AC:L/PR:L/UI:N/S:C/C:N/I:H/A:H
+score: 8.7
+where: fw-core01, rule 22 (user network 10.10.30.0/24 to OT network 10.10.60.0/24)
+found: 2027-04-12
+status: retested
+summary: >-
+  Rule 22 of the core firewall lets every address of the office network
+  open every port on the network of the belts and their controllers.
+  Its own comment says it was meant for the commissioning in 2023 and
+  should have been removed after go-live.
+impact: >-
+  The controllers of the belts take orders from any address that can
+  reach them (finding F171). With rule 22 in place, one office PC with
+  malware on it, or one visitor at a free network socket, stands next
+  to the belts. A wrong speed or a stop in Warehouse 1 holds up every
+  parcel of the shift. The written policy allows only the warehouse
+  system to speak to that network.
+steps:
+  - Connect a laptop to a socket of the office network and take an address in 10.10.30.0/24.
+  - Scan our own receiver on the OT network, seg-rx, on all TCP ports and the hundred most common UDP ports. Nothing is sent to a belt or a controller.
+  - Build the matrix with matrix.py and compare it with the policy. Every port answers.
+  - Read the rule set of fw-core01 that Marta Lindqvist exported. Rule 22 is the cause.
+evidence:
+  - F70-2027-04-12_1040_matrix.txt
+  - F70-2027-04-13_1505_retest.txt
+fix:
+  - what: Delete rule 22. Done in version 2 of the rule set (CHG-0450).
+    who: Marta Lindqvist
+    when: done 13 April 2027
+  - what: If Brannstad needs access again, allow one address to one port until a date, and write the date into the rule.
+    who: Sam Whitlow
+    when: when asked for
+  - what: Give every rule an owner and an end date, and review the dated ones each quarter (see F79).
+    who: Marta Lindqvist
+    when: by 30 September 2027
+retest: >-
+  13 April 2027, version 2 of the rule set. From the office network no
+  port of the receiver on the OT network answers. The same version
+  opened SSH from the IT team's PCs to the OT network, which is the
+  new finding F82.
+refs: [CWE-923, "IEC 62443-3-3 SR 5.1", "Network Security Standard 1.2"]

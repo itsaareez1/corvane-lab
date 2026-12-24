@@ -1,0 +1,32 @@
+{
+  "Bucket": "corvane-returns-labels",
+  "Created": "2027-11-15T09:12:44Z",
+  "PublicAccessBlock": {
+    "BlockPublicAcls": true,
+    "IgnorePublicAcls": true,
+    "BlockPublicPolicy": true,
+    "RestrictPublicBuckets": true
+  },
+  "Policy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "LabelWriterOnly",
+        "Effect": "Allow",
+        "Principal": {
+          "AWS": "arn:aws:iam::111122223333:role/returns-label-writer"
+        },
+        "Action": [
+          "s3:PutObject"
+        ],
+        "Resource": [
+          "arn:aws:s3:::corvane-returns-labels/*"
+        ]
+      }
+    ]
+  },
+  "Objects": 7980,
+  "Encryption": "AES256",
+  "Logging": true,
+  "Exported": "2028-03-20T08:40:00Z"
+}

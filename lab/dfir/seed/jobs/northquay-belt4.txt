@@ -1,0 +1,5 @@
+Northquay Cold Storage, belt 4
+- photo eye at the merge loses the tote when frost builds up
+- firmware 3.8.2 on the controller, console shows boxes instead of
+  line drawing (font?)
+- next visit: bring spare eye, part 44-1207

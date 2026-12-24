@@ -1,0 +1,41 @@
+mailbox,team,open,click,report
+pilot01,Dispatch,,,
+pilot02,Dispatch,,,
+pilot03,Dispatch,6,7,
+pilot04,Dispatch,,,
+pilot05,Dispatch,11,,12
+pilot06,Dispatch,21,22,
+pilot07,Dispatch,23,,24
+pilot08,Dispatch,12,,
+pilot09,Warehouse 1,32,,33
+pilot10,Warehouse 1,42,,
+pilot11,Warehouse 1,31,,
+pilot12,Warehouse 1,9,10,
+pilot13,Warehouse 1,,,
+pilot14,Warehouse 1,15,,16
+pilot15,Warehouse 1,23,,
+pilot16,Warehouse 1,,,
+pilot17,Customer Support,,,
+pilot18,Customer Support,28,29,31
+pilot19,Customer Support,44,,
+pilot20,Customer Support,8,,9
+pilot21,Customer Support,13,14,17
+pilot22,Customer Support,17,,18
+pilot23,Customer Support,,,
+pilot24,Customer Support,,,
+pilot25,Finance,39,,40
+pilot26,Finance,34,,
+pilot27,Finance,12,,13
+pilot28,Finance,,,
+pilot29,Finance,26,,27
+pilot30,Finance,35,36,
+pilot31,Finance,,,
+pilot32,Finance,,,
+pilot33,Sales,19,,20
+pilot34,Sales,38,,
+pilot35,Sales,10,,11
+pilot36,Sales,29,,
+pilot37,Sales,,,
+pilot38,Sales,17,18,
+pilot39,Sales,41,,
+pilot40,Sales,44,,45

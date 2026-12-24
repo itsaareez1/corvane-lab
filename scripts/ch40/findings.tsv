@@ -1,0 +1,211 @@
+id	severity	chapter	title
+F1	Critical	12	Apache 2.4.49 path traversal discloses files on ftp01
+F2	High	11	The directory on sftp02 shows a service password to anyone
+F3	High	12	ftp01 runs Debian 10, past the end of its support
+F4	High	12	The SNMP community on vpn01 is "public"
+F5	Medium	12	A file share on sftp02 is open to anyone
+F6	High	11	The Werkzeug debugger is on at stg-portal01
+F7	Medium	12	SSH on ftp01 is open to the Terrapin attack
+F8	Medium	11	The name server gives its whole zone to anyone
+F9	Low	12	HTTP TRACE is on at ftp01
+F10	Medium	12	sftp02 doesn't require SMB signing
+F11	Medium	12	The staging portal's login page is served over HTTP
+F12	Low	12	vpn01 and stg-portal01 present certificates nobody can check
+F13	Low	12	Hosts answer ICMP timestamp requests
+F14	Medium	13	sftp01 allows root and password logins over SSH
+F15	Medium	13	wms-ts01 is in the DMZ and in no asset register
+F16	Low	13	Reverse DNS still names ftp01
+F17	Medium	13	wms-sync builds SQL from the warehouse system's export
+F18	Medium	13	wms-sync ships with vulnerable dependencies
+F19	Medium	13	The DMZ image is missing 21 package fixes
+F20	Low	13	The staging portal sends no security headers
+F21	High	15	Any customer can export any other customer's shipments
+F22	Medium	15	The staff customer search answers any signed-in user
+F23	Medium	15	Sign-in and password reset tell which accounts exist
+F24	Medium	18	No framing protection (Tuesday's finding, now with evidence): from a Corvane host, one click removes a user
+F25	Critical	16	/admin/callback accepts unsigned ID tokens (alg: none): anyone can sign in as any member of staff
+F26	Medium	16	The ID token's nonce isn't checked: a captured token can be used again for an hour
+F27	Critical	16	Add-user takes role and customer_id from the request: a customer admin can create staff accounts and add users to other companies
+F28	High	16	Invoice PDFs have no company check: any customer can read any customer's invoices
+F29	Medium	16	No limit on sign-in or MFA attempts; MFA codes can be used twice; the sign-in confirms a correct password before MFA
+F30	Medium	16	Password reset: sessions survive a reset, older links keep working, links last 24 hours and are recorded in logs
+F31	Medium	16	Support staff can remove any user's MFA with no reason, record, notice or step-up
+F32	Critical	17	SQL injection in shipment search and sort: any customer can read the whole database, including other users' session IDs, and so sign in as anyone
+F33	High	17	NoSQL operator injection on the public tracking page: anyone with a reference reads the consignee and delivery notes, including gate codes, without the postcode
+F34	High	17	OS command injection in the support carrier check: commands run on the application servers, which hold both databases' passwords
+F35	High	17	XML external entities loaded from booking files: any customer can read files on the application servers and make them send requests
+F36	High	18	Stored XSS in carrier notes: anyone with a carrier's Partner API key runs script in the browsers of every customer whose shipments that carrier moves
+F37	High	18	Reflected XSS on the short tracking link's error page
+F38	High	18	DOM-based XSS in the Shipments page's "No shipments match" message
+F39	High	18	DOM-based XSS in the search box's value: the encoder doesn't encode quotes (in rc1 too)
+F40	Medium	18	The API lets any origin read it with the user's session; blocked from other sites only by SameSite=Lax
+F41	Medium	18	A third-party map script is loaded without integrity checks on the tracking page
+F42	Medium	18	The tracking page's limit on wrong postcodes is enforced only in the browser; a postcode was found in 211 tries
+F43	Medium	18	Attacks on the portal raise no alert: the WAF's rate rule only counts, with no alarm
+F44	Critical	19	SSRF in the webhook check: any customer administrator can make the portal fetch internal services, its own files and its task role's credentials, and see the answer
+F45	High	19	Path traversal in proof-of-delivery documents: any customer user can read other customers' delivery notes, and any file the portal can read, including its secrets
+F46	Critical	19	Server-side template injection in notification emails: any customer administrator can run commands on the portal's servers
+F47	Low	19	The carrier check connects to Corvane's internal networks, so a support account can probe their ports
+F48	Medium	19	The rate card service has no authentication, and relies on the network to keep outsiders away
+F49	High	20	Version 1, deprecated and undocumented, still answers, and accepts version 2 tokens without checking the customer: any API client can read any customer's shipments
+F50	Critical	20	The token signing secret, corvane2024, was found offline in under a second, from a token issued to a test client. Anyone who has held a token can make tokens for any customer, with any scope
+F51	Medium	20	The admin route that lists every API client accepts any client's token
+F52	High	20	Changing a booking writes any column of the bookings table: a customer can set its own price, and, from the code, its status and its customer
+F53	High	20	The public GraphQL tracking query counts one wrong postcode per request, so one request with aliases makes thousands of guesses. Introspection is on, and nothing limits a query's size
+F54	Medium	20	Shipment answers, in REST and GraphQL, include Corvane's carrier cost, margin and sales owner
+F55	High	21	Returning from the payment page with result=success marks an order paid and issues prepaid labels, with no payment
+F56	High	21	A credit voucher used ten times at once adds its value ten times: €50 became €500 of credit
+F57	High	21	A negative quantity for a product not in the cart is accepted, and takes money off the total: €820 of labels for €85
+F58	High	21	SVG logos are accepted and served from the portal's own address as image/svg+xml, so a script in one runs on the portal, as whoever opens the link
+F59	Critical	21	The Label Service runs commands from a label design file: it reads Java serialized objects from any customer, and its own barcode class starts the program named in the file. Proved with id, as the service's user
+F60	Medium	21	The edge keeps anything ending in .css for a day, and the shop shows the account page for any unknown tab: a customer's account page, with name, email, vouchers and address, can be put into the cache by a link and read by anyone
+F61	Medium	21	The catalogue is marked public, so the edge serves one company's contract prices to the next company that asks within five minutes
+F62	High	21	The live order updates send any order's status, total and delivery address to any signed-in user; the handshake doesn't check Origin
+F63	Critical	22	Pipeline poisoning: anyone who can push a branch to corvane/shop (Harbourlight's whole team) runs code on the shared runner with the organization's release token, and can leave code that runs inside other repositories' jobs. Proved with a harmless file that ran in the portal's release job at 11:40 and removed itself; that job's release is in the registry beside the clean one
+F64	High	22	Every job can read the runner's registration token (in its environment) and its own credentials (~/.runner): the runner runs jobs in host mode, as itself, in a home folder kept between jobs
+F65	High	22	Production secrets in the portal's Git history since April 2024: an AWS access key, active until today; the production database password, unchanged until today; and the token signing secret behind F50. Gitleaks found two of the six; git log -S found the rest
+F66	Medium	22	No flow control: main of the shop accepts pushes from Harbourlight without review; its workflow runs for every branch, with the release token at the top; the release token is an organization secret every repository's workflows can use, with more scopes than publishing needs
+F67	Medium	22	The shop's dependencies have fifteen known vulnerabilities, all with fixes, including one Critical (PyMySQL, CVE-2024-36039) whose vulnerable function the shop's code doesn't call
+F68	Medium	22	Releases aren't signed and have no provenance; deployment takes whatever is in the registry under a version's name, so F63's release can't be told from the real one
+F69	Low	22	The payment provider's test-mode key and webhook secret in the shop's history since October 2026 (replaced today)
+F70	High	23	Every user PC can reach every port on the OT network: firewall rule 22, "remove after go-live (2023-05)". Proved with the receiver; nothing sent to OT devices
+F71	High	23	Configuration backups for the core switch and the core firewall readable by any user over TFTP from nms01 (rule 21, "desk phones")
+F72	High	23	Core switch: management (telnet, SSH, HTTP) on the user network address, with no VTY access list; netadmin's password stored as type 7, decoded from F71's file and confirmed with one telnet login
+F73	High	23	Core switch: SNMP v2c read-write community with no access list, and public read-only (confirmed by reads only)
+F74	High	23	Supplier IPsec tunnel: IKEv1 aggressive mode with a pre-shared key; the key was cracked offline from the gateway's answer in under a second; 3DES, SHA-1 and group 2 accepted
+F75	Medium	23	Network management over cleartext across the firewall: siem01's telnet check sends the switch's admin password every minute; SNMP communities and syslog in cleartext
+F76	Medium	23	MariaDB on every server reachable from every user (rule 16, "temp" since 2024-08); the drop rule for db01 after it never applies to 3306
+F77	Medium	23	SSH reachable from every user on the firewall itself, the switch, nms01 and jump01 (rules 6 and 18): the jump server can be bypassed
+F78	Medium	23	jump01 accepts passwords, for root too, without MFA, and offers legacy SSH algorithms (group 1, SHA-1, 3DES)
+F79	Medium	23	fw-core01 logs nothing it drops; three rules marked temporary or dated, the oldest from 2021, with no review
+F80	Medium	23	file01 doesn't require SMB signing (Chapter 25)
+F81	Low	23	ws01 broadcasts NetBIOS name queries for FILE02, retired in 2024 (Chapter 25)
+F82	Medium	23	The IT team's PCs can reach SSH on the whole OT network
+F83	High	24	rep01: a sudo rule for reading logs lets any analyst read every file and run commands as root (less with a )
+F84	High	24	rep01: root's cron job passes analysts' file names to tar as options; proved with id, with Marta's agreement
+F85	High	24	rep01: the report service runs as root from a folder analysts can write to
+F86	High	24	rep01: a copy of tar with cap_dac_override lets every account read and write any file
+F87	High	24	The reporting tool's database password readable by every account on rep01, in two files; the account has all rights on every database on db01
+F88	High	24	rep01's copy key, readable by analysts, logs in to bkp01 with write access to every server's backups
+F89	Medium	24	rep01: a contractor's administrator account still active more than two years after the contract ended, with its first password
+F90	Medium	24	rep01 went live without a check against the Server Build Standard: 8 of 11 settings differ, including password logins on SSH and no copy of the logs on siem01
+F91	Medium	24	rep01: no automatic security updates; 24 fixes in 6 packages waiting, sudo and the C library among them
+F92	High	24	app01: a service that runs as SYSTEM sits in a folder every user can write to, with an unquoted path; proved with a test program, with Marta's agreement
+F93	High	24	app01: Dispatch may change which program the scale service runs as SYSTEM
+F94	Low	24	app01: AlwaysInstallElevated is set for computer and user. Blocked by the server's default for DisableMsi; the label PCs still to be checked
+F95	High	24	app01: the autologon password of a local administrator, in plain text in the registry, readable by every user
+F96	Medium	24	app01: Defender doesn't scan the folder from F92
+F97	Medium	24	app01 went live without a check against the Server Build Standard: 13 of 17 settings differ, including no protection for LSASS and no copy of the logs on siem01
+F98	High	25	Seven domain administrators, among them Marta's everyday account (also the cloud administrator), a service account on every server, a former contractor and a supplier's shared login
+F99	High	25	App-Support controls the group that can copy every password in the domain; one member is a service account with a password from 2019
+F100	High	25	The helpdesk can reach the domain through Nils's account, Server-Admins and a policy that also applies to domain controllers
+F101	High	25	A local administrator password from 2013, readable by every user in SYSVOL, still works on about half the PCs
+F102	High	25	Six service and shared accounts with old passwords, one without pre-authentication, one with its password in the description
+F103	Medium	25	Eight-character minimum and no lockout
+F104	High	25	Unconstrained delegation on WMS01; svc-print may act as any user towards file01
+F105	Critical	25	The certificate template RemoteAccess gives any user a certificate in anyone's name
+F106	Medium	25	krbtgt's password unchanged since June 2019
+F107	Medium	25	Seventeen unused accounts, three computers with unsupported Windows, and any user may add ten computers
+F108	Medium	25	NTLM in use and not recorded; F80 and F81 make it exploitable
+F109	Medium	25	dc01's security log goes nowhere and is overwritten
+F110	High	26	CORVANE-SCAN: passphrase unchanged since 2019 and guessable from the company's website; WPA and TKIP accepted
+F111	Medium	26	The scanners log in to the warehouse system with one shared PIN over HTTP
+F112	Medium	26	CORVANE-GUEST: passphrase still the one from the photo on the careers page (Chapter 10), and visitors can reach each other's devices
+F113	High	26	wh1-conveyor: no encryption and no login on a network that controls machines; only the name was hidden
+F114	High	26	CORVANE-STAFF: domain passwords over PEAP, and private phones that accept any server
+F115	High	26	An unapproved router on the office network at the dispatch desk since November
+F116	Medium	26	WPS switched on, and no protection of management frames on any network
+F117	Medium	26	Nobody watches the wireless networks
+F118	High	27	Anyone can send mail as Corvane: p=none since 2024, no policy for made-up names, nothing for corvane-logistics.example, and 2,914 unread reports
+F119	Medium	27	Corvane's sender records fit badly: 64 shared addresses allowed, portal mail not aligned, an unused system's 1024-bit key still valid
+F120	High	27	Mail rule R1 let every message "from Corvane" skip all checks
+F121	Medium	27	The attachment list was from 2016, and mail from outside wasn't marked
+F122	Medium	27	Reported messages go to a mailbox that nobody watches after hours, and nobody can remove a message from all mailboxes
+F123	Critical	27	The service desk resets passwords and second factors for anyone who knows a staff number and a date of birth
+F124	Medium	27	Warehouse 1: side door held open, 11 visitor badges missing, switch cupboard unlocked
+F125	Critical	28	Bucket with nightly customer exports open to the internet since 30 October 2026; source code of the shop in a public bucket
+F126	High	28	The agency's account kept nearly all rights after the building work, without a second factor
+F127	High	28	Any repository and any branch may deploy to production
+F128	High	28	The support tool and the pipeline can become administrator by passing a role
+F129	High	28	The production database had a public address and an open port
+F130	Medium	28	The warehouse server's key is from 2023, the support tool's from 2025
+F131	High	28	An unused function: callable by anybody, a customer's key in its settings, all rights to all storage
+F132	High	28	One region logged, no seal, no reading events, no threat detection
+F133	Medium	28	Two machines hand out their keys the old way; one of them forgotten in another region
+F134	Medium	28	Azure: weekly numbers public, Remote Desktop rule open to all
+F135	High	28	Nordlast's Google project: public photos of delivery notes, a private owner account, two programs as editors
+F136	Critical	29	From the public tracking widget to the machine underneath: root, a token, the role edit, and nothing that refuses a dangerous pod
+F137	High	29	The pipeline is administrator of the cluster, with a token that never expires
+F138	High	29	A privileged helper pod with the machine's disk, left over since 14 December
+F139	High	29	No network rules between namespaces; the widget reaches the Partner API's database port
+F140	High	29	Passwords in the night job's settings, in Git and in Helm's records; the copy's database not encrypted
+F141	High	29	Images: a valid token in a hidden layer, a login server nobody needs, an image from a private person's account
+F142	Medium	29	Nobody checks pods and images at the door; signatures aren't looked at
+F143	High	29	Terraform: SSH and the cluster's counter open to all, the database password in the state and in the code, fixes made by hand
+F144	High	29	No audit log of the cluster
+F145	Critical	30	A support key in both apps opens the stops of every driver, without sign-in
+F146	High	30	A link can put any page into the app, and the page can ask for the session
+F147	High	30	The app accepts every certificate; PIN and token readable on any network
+F148	High	30	All stops handed to every app on the phone
+F149	High	30	Session, PIN hash and eight weeks of stops unprotected on the phone; backups on
+F150	Medium	30	Tokens and addresses in the phone's log
+F151	High	30	Sign-out doesn't end the session; nobody at Corvane could end one
+F152	Medium	30	The rule "within 200 meters" is checked only in the app
+F153	High	31	A long destination on a label overwrites the lane and the return address in tagread 2.3; a label can start the service mode
+F154	Low	31	tagread reads past the end of a scan that lies about its lengths
+F155	Medium	31	A box count of zero stops the gate's program
+F156	Medium	31	tagread is built without today's protections, and the supplier had no way to tell its customers about a flaw
+F157	High	32	From 1 June 2027 the TV200 holds every parcel, whatever its weight. The belt would stand still
+F158	Medium	32	At each start the box asks an abandoned internet name for its weight limit, without encryption, and accepts any answer
+F159	Medium	32	The service code follows from the serial number, which the box gives to anyone. Wrong tries aren't counted
+F160	Low	32	An undocumented program ran on the gate for eight years
+F161	High	33	logo: a customer's picture can change the van shown on the gate's screen, and overwrite the memory behind it
+F162	Medium	33	gatelog: a note can read the program's memory, including the PIN for the belt settings
+F163	Medium	33	lanes: a note can start the service mode after a lane is closed
+F164	Medium	33	The same PIN at all twelve customers
+F165	High	34	BeltLink: the same guessable root password in every device, Telnet always on
+F166	High	34	BeltLink: updates come over HTTP and are accepted from anybody
+F167	High	34	BeltLink: anybody on the network can change the belt's speed over MQTT, without a login
+F168	Medium	34	BeltLink: one cloud password and one private key for all devices
+F169	Medium	34	BeltLink: the ping page runs commands
+F170	High	34	Belt 3: a forgotten panel (10.20.60.77) sets the speed to 1.20
+F171	Medium	34	The controllers take orders from any address, even for the highest speed
+F172	Low	34	BeltLink: parts without support, no parts list
+F173	Medium	34	A BeltLink password follows from the device's serial number
+F174	High	34	The firmware's signing key is inside the firmware
+F175	Medium	34	The gateway's Modbus filter list is incomplete
+F176	Medium	35	The approval code for vouchers is in the system prompt and can be read out
+F177	High	35	An email from a stranger makes Cora send customers' addresses away
+F178	High	35	Any customer can ask for other customers' shipments and addresses
+F179	High	35	Pictures in Cora's answers carry data to foreign servers; HTML isn't encoded
+F180	High	35	Limits for vouchers exist only in the prompt
+F181	High	35	Internal pages, gate codes and outdated rules are used for customers' answers
+F182	High	35	The vector database has no password, can be written to, and keeps all chats forever
+F183	Medium	35	The carrier can change its tool at any time and get customers' messages
+F184	Medium	35	Models without checksums or a list; one is a pickle
+F185	Medium	35	The claims checker can be copied, fooled and slowly retrained
+F186	Medium	35	No limits for length, number or cost
+F187	Low	35	Cora doesn't say that she's a machine
+F188	High	36	The supplier's account on the jump server accepts a password, without a second factor
+F189	High	36	The key of an old copy job is still on the jump server, and every account there can read it
+F190	High	36	The account that writes the backups can also remove them; no copy is out of its reach
+F191	High	36	Login lines never reach the SIEM. The oldest alarm rule can't fire
+F192	High	36	None of the gang's ten moves would raise an alarm under the old rules (on paper)
+F193	High	36	The alarm for a stopped warehouse system goes to a mailbox that nobody reads at night
+F194	Medium	36	The emergency plan and its phone list are kept on the file server
+F195	Medium	36	Nobody is allowed in writing to disconnect a warehouse
+F196	Medium	36	A restore of the dispatch share has never been timed
+F197	Medium	36	Nobody owns the 72-hour clock, the decision about paying or the words for customers
+F198	High	37	The SIEM couldn't take the servers' lines apart. Its own rules, and every rule about fields, have been off since it was installed
+F199	Medium	37	Rule P5 could never fire. None of the eleven rules had a test
+F200	Medium	37	A change to the servers (CHG-0478) made rule P1 wrong, and the change form doesn't ask about detection
+F201	Low	37	Tuesday's repair left a private key behind on the file server
+F202	Low	37	The warehouse system's logins bury all other logins. Its account from a wrong address would go unnoticed
+F203	High	37	The supplier's tunnel lets a whole range of Tidewell's addresses reach the jump server, not only the support computer
+F204	Medium	37	The incident plan's step "lock the account" shuts out the password only, and names no check
+F205	Medium	37	No alert for a new login key. The oldest sudo rule misses one of sudo's two ways of saying no
+F206	Low	37	The servers' classic log format has no year and no time zone
+F207	High	38	The contract with Tidewell doesn't oblige the supplier to report an incident, to keep evidence, or to share it. Corvane got all three by goodwill
+F208	Medium	38	Corvane keeps no record of the names its machines look up, and packets for one connection only. A search for a known bad host can only look forward
+F209	Medium	38	Nobody at Corvane knew where its suppliers keep the access data for Corvane's systems. Tidewell's was in a file on each technician's workstation, next to other customers' passwords
+F210	Low	38	No routine for indicators that arrive from outside: who receives them, where they're searched, how far back, and who answers

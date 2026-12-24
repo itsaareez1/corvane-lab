@@ -1,0 +1,74 @@
+# Chapter 22: Corvane's code and build pipeline. git.lab.test (ci-git)
+# is Gitea, standing in for GitHub; ci-runner01 is the self-hosted
+# runner that runs every repository's workflows; ci-seed, a one-off
+# job, adds Corvane's organization, people, repositories and secrets
+# the first time. Needs ci/fetch.sh first. Use it on top of the files
+# Chapter 21 used:
+#   docker compose -f compose.yaml -f compose.portal.yaml \
+#     -f compose.ch17.yaml -f compose.ch18.yaml -f compose.ch19.yaml \
+#     -f compose.ch20.yaml -f compose.ch21.yaml -f compose.ch22.yaml \
+#     up -d ci-git ci-seed ci-runner01
+# LAB ONLY: deliberately weak.
+
+x-ci: &ci
+  SITE_ADMIN_PASSWORD: site-admin-lab-2027              # lab only
+  GITEA_RUNNER_REGISTRATION_TOKEN: lab0runner0token0c7e2f9b0d4a6c8e1f3a5b7   # lab only
+
+services:
+  ci-git:
+    build:
+      context: ./ci
+      dockerfile: git.Dockerfile
+    image: corvane-git:28.5.0
+    container_name: ci-git
+    hostname: ci-git
+    environment:
+      <<: *ci
+    volumes:
+      - ci-git-data:/var/lib/gitea
+    networks:
+      portal_public:
+        ipv4_address: 10.10.70.90
+        aliases:
+          - git.lab.test
+
+  ci-seed:
+    image: corvane-ci-runner:6.2.1
+    container_name: ci-seed
+    restart: "no"
+    user: root
+    entrypoint: ["python3", "/seed/seed.py"]
+    environment:
+      <<: *ci
+    volumes:
+      - ./ci/seed:/seed:ro
+      - ./portal-rc5/app:/src/rc5:ro
+      - ./portal/app:/src/portal:ro
+      - ./portal215/app:/src/p215:ro
+      - ./labels:/src/labels:ro
+    depends_on:
+      - ci-git
+    networks:
+      portal_public:
+        ipv4_address: 10.10.70.92
+
+  ci-runner01:
+    build:
+      context: ./ci
+      dockerfile: runner.Dockerfile
+    image: corvane-ci-runner:6.2.1
+    container_name: ci-runner01
+    hostname: ci-runner01
+    environment:
+      RUNNER_TOKEN: lab0runner0token0c7e2f9b0d4a6c8e1f3a5b7     # lab only
+    volumes:
+      - ci-runner-data:/home/runner
+    depends_on:
+      - ci-git
+    networks:
+      portal_public:
+        ipv4_address: 10.10.70.91
+
+volumes:
+  ci-git-data:
+  ci-runner-data:

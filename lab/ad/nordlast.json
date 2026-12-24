@@ -1,0 +1,597 @@
+{
+ "domain": "nordlast.example",
+ "netbios": "NORDLAST",
+ "root": "Nordlast",
+ "ous": [
+  "People",
+  "Service",
+  "Groups",
+  "Computers NL"
+ ],
+ "groups": [
+  {
+   "name": "Management"
+  },
+  {
+   "name": "IT"
+  },
+  {
+   "name": "Finance"
+  },
+  {
+   "name": "Drivers"
+  },
+  {
+   "name": "Office"
+  },
+  {
+   "name": "Fleet-Admins",
+   "desc": "FleetTrack administrators"
+  }
+ ],
+ "users": [
+  {
+   "sam": "snordli",
+   "first": "Sigrid",
+   "last": "Nordli",
+   "dept": "Management",
+   "title": "Managing Director",
+   "ou": "People",
+   "groups": [
+    "Management"
+   ],
+   "password": "G1DvJIyE1bkjCR-7a"
+  },
+  {
+   "sam": "tness",
+   "first": "Torbjorn",
+   "last": "Ness",
+   "dept": "IT",
+   "title": "IT and Facilities",
+   "ou": "People",
+   "groups": [
+    "IT",
+    "Domain Admins"
+   ],
+   "password": "W1Ma5usUwotRiM-7a"
+  },
+  {
+   "sam": "vholt",
+   "first": "Vera",
+   "last": "Holt",
+   "dept": "Finance",
+   "title": "Bookkeeper",
+   "ou": "People",
+   "groups": [
+    "Finance"
+   ],
+   "password": "enGWt4LJ9l2XTv-7a"
+  },
+  {
+   "sam": "hkristiansen",
+   "first": "Henrik",
+   "last": "Kristiansen",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "45XoP0CpSCbJ69-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "skarlsen",
+   "first": "Siv",
+   "last": "Karlsen",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "swV3rLwUXgkdBQ-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "mholmen",
+   "first": "Maja",
+   "last": "Holmen",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "30l63oDgomhlNU-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "mkristiansen",
+   "first": "Magnus",
+   "last": "Kristiansen",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "2cbzIlih26yypc-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "ekarlsen",
+   "first": "Ewa",
+   "last": "Karlsen",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "37aSox5DAtgA7T-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "blunde",
+   "first": "Bente",
+   "last": "Lunde",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "0mgbHVQXWVESmw-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "lsolheim",
+   "first": "Linda",
+   "last": "Solheim",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "KYbE2G6yG0v9mr-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "rhelland",
+   "first": "Roy",
+   "last": "Helland",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "BRXIWLj4LTcHck-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "eheggen",
+   "first": "Eirik",
+   "last": "Heggen",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "08qdRXtGnkRCkU-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "plie",
+   "first": "Pawel",
+   "last": "Lie",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "txSY5nYoovUwWG-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "ejacobsen",
+   "first": "Eva",
+   "last": "Jacobsen",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "yW2tFfBhePjx8n-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "kruud",
+   "first": "Karin",
+   "last": "Ruud",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "KQDiM8mOcUN2Ap-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "svik",
+   "first": "Solveig",
+   "last": "Vik",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "8EgtRlFTcmpk3y-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "slunde",
+   "first": "Solveig",
+   "last": "Lunde",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "5CYoj4gVYDWWDq-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "mjacobsen",
+   "first": "Magnus",
+   "last": "Jacobsen",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "1JVwpx4QOqlo9e-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "paas",
+   "first": "Per",
+   "last": "Aas",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "ju94WoDMJpGDG9-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "etangen",
+   "first": "Elin",
+   "last": "Tangen",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "Orw1kaxvzqdIsu-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "molsen",
+   "first": "Maja",
+   "last": "Olsen",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "j5BQdeFVvXsePf-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "lruud",
+   "first": "Lucia",
+   "last": "Ruud",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "hwhgPixGkPrPrG-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "jlie",
+   "first": "Johan",
+   "last": "Lie",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "c1vy3da3bjdIIu-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "swang",
+   "first": "Solveig",
+   "last": "Wang",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "KU9PTEb3rLizzw-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "mthorsen",
+   "first": "Marek",
+   "last": "Thorsen",
+   "dept": "Drivers",
+   "ou": "People",
+   "password": "BzDTlr12SfugWY-7a",
+   "groups": [
+    "Drivers"
+   ]
+  },
+  {
+   "sam": "shussain",
+   "first": "Silje",
+   "last": "Hussain",
+   "dept": "Office",
+   "ou": "People",
+   "password": "Y6ZWMP8rpGpS0c-7a",
+   "groups": [
+    "Office"
+   ]
+  },
+  {
+   "sam": "iantonsen",
+   "first": "Ida",
+   "last": "Antonsen",
+   "dept": "Office",
+   "ou": "People",
+   "password": "vIt1v9czhCjtQd-7a",
+   "groups": [
+    "Office"
+   ]
+  },
+  {
+   "sam": "sgundersen",
+   "first": "Svein",
+   "last": "Gundersen",
+   "dept": "Office",
+   "ou": "People",
+   "password": "6nXUMcaBC4VIT1-7a",
+   "groups": [
+    "Office"
+   ]
+  },
+  {
+   "sam": "ajohnsen",
+   "first": "Anne",
+   "last": "Johnsen",
+   "dept": "Office",
+   "ou": "People",
+   "password": "VBvCJrhVZYA11A-7a",
+   "groups": [
+    "Office"
+   ]
+  },
+  {
+   "sam": "iberge",
+   "first": "Ida",
+   "last": "Berge",
+   "dept": "Office",
+   "ou": "People",
+   "password": "iIN1suXekvcqFa-7a",
+   "groups": [
+    "Office"
+   ]
+  },
+  {
+   "sam": "aknudsen",
+   "first": "Arne",
+   "last": "Knudsen",
+   "dept": "Office",
+   "ou": "People",
+   "password": "ZX70ZTWDSzZmJI-7a",
+   "groups": [
+    "Office"
+   ]
+  },
+  {
+   "sam": "rmartinsen",
+   "first": "Ravi",
+   "last": "Martinsen",
+   "dept": "Office",
+   "ou": "People",
+   "password": "bwDrjdmy5hHl5p-7a",
+   "groups": [
+    "Office"
+   ]
+  },
+  {
+   "sam": "oaas",
+   "first": "Omar",
+   "last": "Aas",
+   "dept": "Office",
+   "ou": "People",
+   "password": "wF8mxb2GSlYLmV-7a",
+   "groups": [
+    "Office"
+   ]
+  },
+  {
+   "sam": "parnesen",
+   "first": "Petter",
+   "last": "Arnesen",
+   "dept": "Office",
+   "ou": "People",
+   "password": "jRMbQp5WKqNrrP-7a",
+   "groups": [
+    "Office"
+   ]
+  },
+  {
+   "sam": "emyhre",
+   "first": "Ewa",
+   "last": "Myhre",
+   "dept": "Finance",
+   "ou": "People",
+   "password": "g2jeNbUmZOzaEk-7a",
+   "groups": [
+    "Finance"
+   ]
+  },
+  {
+   "sam": "hbye",
+   "first": "Hanna",
+   "last": "Bye",
+   "dept": "Finance",
+   "ou": "People",
+   "password": "x6Nm8eInEhGmjU-7a",
+   "groups": [
+    "Finance"
+   ]
+  },
+  {
+   "sam": "svc-fleet",
+   "first": "Fleet",
+   "last": "service",
+   "desc": "FleetTrack web server",
+   "password": "Nordlast2022",
+   "spn": [
+    "http/fleet.nordlast.example"
+   ],
+   "groups": [
+    "Fleet-Admins"
+   ],
+   "pwd_set": "2022-02-14",
+   "never_expires": true,
+   "ou": "Service",
+   "dept": "IT"
+  },
+  {
+   "sam": "svc-tacho",
+   "first": "Tachograph",
+   "last": "import",
+   "desc": "Reads driver cards",
+   "password": "Tacho2020!",
+   "no_preauth": true,
+   "groups": [],
+   "pwd_set": "2020-11-09",
+   "never_expires": true,
+   "ou": "Service",
+   "dept": "IT"
+  },
+  {
+   "sam": "svc-join",
+   "first": "Domain",
+   "last": "join",
+   "desc": "Joins new PCs",
+   "groups": [
+    "Account Operators"
+   ],
+   "pwd_set": "2020-01-20",
+   "never_expires": true,
+   "ou": "Service",
+   "dept": "IT",
+   "password": "qTAWpriMpIvOsa-7aZz-514"
+  },
+  {
+   "sam": "pt-audit",
+   "first": "Penetration",
+   "last": "Test",
+   "ou": "People",
+   "dept": "Office",
+   "password": "Audit-Nordlast-0415",
+   "groups": [
+    "Office"
+   ],
+   "title": "Test account"
+  }
+ ],
+ "computers": [
+  {
+   "name": "NL-PC01",
+   "ou": "Computers NL",
+   "os": "Windows 11 Pro",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "NL-PC02",
+   "ou": "Computers NL",
+   "os": "Windows 11 Pro",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "NL-PC03",
+   "ou": "Computers NL",
+   "os": "Windows 11 Pro",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "NL-PC04",
+   "ou": "Computers NL",
+   "os": "Windows 11 Pro",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "NL-PC05",
+   "ou": "Computers NL",
+   "os": "Windows 11 Pro",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "NL-PC06",
+   "ou": "Computers NL",
+   "os": "Windows 11 Pro",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "NL-PC07",
+   "ou": "Computers NL",
+   "os": "Windows 11 Pro",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "NL-PC08",
+   "ou": "Computers NL",
+   "os": "Windows 11 Pro",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "NL-PC09",
+   "ou": "Computers NL",
+   "os": "Windows 11 Pro",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "NL-PC10",
+   "ou": "Computers NL",
+   "os": "Windows 11 Pro",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "NL-PC11",
+   "ou": "Computers NL",
+   "os": "Windows 11 Pro",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "NL-PC12",
+   "ou": "Computers NL",
+   "os": "Windows 11 Pro",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "NL-FLEET",
+   "ou": "Computers NL",
+   "os": "Windows Server 2016 Standard",
+   "ver": "10.0 (14393)",
+   "unconstrained": true
+  }
+ ],
+ "acls": [
+  {
+   "who": "Fleet-Admins",
+   "right": "WriteDacl",
+   "on": "domain"
+  }
+ ],
+ "gpos": [
+  {
+   "name": "PC Settings",
+   "guid": "{9D3B5F20-7C18-4A64-8E2D-B6F1A0C47D04}",
+   "link": [
+    "Computers NL"
+   ]
+  }
+ ],
+ "logon_script": null,
+ "policy": {
+  "min_length": 7,
+  "history": 5,
+  "max_age": 0,
+  "min_age": 0,
+  "complexity": true,
+  "lockout": 0
+ },
+ "krbtgt_set": "2018-03-12"
+}

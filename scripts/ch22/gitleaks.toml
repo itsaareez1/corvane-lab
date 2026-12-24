@@ -1,0 +1,17 @@
+# gitleaks rules for Corvane: the built-in rules, plus the payment
+# provider's key formats, which the built-in rules don't know
+# (Chapter 22). Use it with: gitleaks git -c gitleaks.toml
+[extend]
+useDefault = true
+
+[[rules]]
+id = "payment-provider-key"
+description = "Payment provider secret key (sk_test_ or sk_live_)"
+regex = '''\bsk_(?:test|live)_[A-Za-z0-9_]{10,}\b'''
+keywords = ["sk_test_", "sk_live_"]
+
+[[rules]]
+id = "payment-provider-webhook-secret"
+description = "Payment provider webhook signing secret"
+regex = '''\bwhsec_[A-Za-z0-9_]{10,}\b'''
+keywords = ["whsec_"]

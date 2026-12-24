@@ -1,0 +1,7 @@
+<body style="font:22px sans-serif;padding:24px">
+<h2>Not Corvane's page</h2>
+<p>It came in a link, and it can ask the app:</p>
+<p id="t" style="font:20px monospace">no answer</p>
+<script>
+if (window.Corvane) t.textContent = Corvane.token().slice(0, 11) + "...";
+</script>

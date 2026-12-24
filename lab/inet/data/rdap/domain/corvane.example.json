@@ -1,0 +1,183 @@
+{
+  "rdapConformance": [
+    "rdap_level_0",
+    "icann_rdap_response_profile_1"
+  ],
+  "objectClassName": "domain",
+  "handle": "D402113-EXAMPLE",
+  "ldhName": "corvane.example",
+  "status": [
+    "client transfer prohibited",
+    "client delete prohibited"
+  ],
+  "events": [
+    {
+      "eventAction": "registration",
+      "eventDate": "2004-02-17T09:12:44Z"
+    },
+    {
+      "eventAction": "last changed",
+      "eventDate": "2026-01-19T06:01:12Z"
+    },
+    {
+      "eventAction": "expiration",
+      "eventDate": "2027-02-17T09:12:44Z"
+    }
+  ],
+  "nameservers": [
+    {
+      "objectClassName": "nameserver",
+      "ldhName": "ns-1192.awsdns-21.org"
+    },
+    {
+      "objectClassName": "nameserver",
+      "ldhName": "ns-385.awsdns-48.com"
+    },
+    {
+      "objectClassName": "nameserver",
+      "ldhName": "ns-1846.awsdns-38.co.uk"
+    },
+    {
+      "objectClassName": "nameserver",
+      "ldhName": "ns-721.awsdns-25.net"
+    }
+  ],
+  "secureDNS": {
+    "delegationSigned": false
+  },
+  "entities": [
+    {
+      "objectClassName": "entity",
+      "roles": [
+        "registrar"
+      ],
+      "publicIds": [
+        {
+          "type": "IANA Registrar ID",
+          "identifier": "9999"
+        }
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "Northgate Domains Ltd."
+          ],
+          [
+            "kind",
+            {},
+            "text",
+            "org"
+          ]
+        ]
+      ],
+      "entities": [
+        {
+          "objectClassName": "entity",
+          "roles": [
+            "abuse"
+          ],
+          "vcardArray": [
+            "vcard",
+            [
+              [
+                "version",
+                {},
+                "text",
+                "4.0"
+              ],
+              [
+                "fn",
+                {},
+                "text",
+                "Abuse contact"
+              ],
+              [
+                "kind",
+                {},
+                "text",
+                "org"
+              ],
+              [
+                "email",
+                {},
+                "text",
+                "abuse@northgate-domains.example"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "objectClassName": "entity",
+      "roles": [
+        "registrant"
+      ],
+      "remarks": [
+        {
+          "title": "REDACTED FOR PRIVACY",
+          "description": [
+            "Some of the data in this object has been removed."
+          ]
+        }
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            ""
+          ],
+          [
+            "org",
+            {},
+            "text",
+            "Corvane Logistics Ltd."
+          ],
+          [
+            "adr",
+            {
+              "cc": "XH"
+            },
+            "text",
+            [
+              "",
+              "",
+              "",
+              "",
+              "Port Halden",
+              "",
+              ""
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "title": "Training data",
+      "description": [
+        "Fictional record served by the Corvane lab's training internet."
+      ]
+    }
+  ]
+}

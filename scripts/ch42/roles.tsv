@@ -1,0 +1,11 @@
+# What six roles ask for in each area, on the scale of levels.tsv.
+# These profiles are this book's judgment, made from the tasks that
+# job advertisements and the NICE and ECSF frameworks describe. They
+# are a starting point for a conversation, not a standard.
+# role	A01	A02	A03	A04	A05	A06	A07	A08	A09	A10	A11	A12	A13	A14
+junior-pentester	3	2	2	2	1	2	1	1	1	0	0	0	1	2
+pentester	3	3	3	3	3	3	3	2	2	1	1	1	1	3
+appsec-engineer	3	2	3	4	4	1	0	0	2	2	1	1	1	2
+cloud-security	3	2	3	2	3	2	2	0	4	0	0	0	2	2
+red-team	4	3	2	2	2	4	4	3	3	0	2	1	3	3
+detection-response	3	2	3	1	1	2	3	2	2	0	1	1	4	2

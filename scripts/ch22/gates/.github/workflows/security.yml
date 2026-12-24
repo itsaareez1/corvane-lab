@@ -1,0 +1,65 @@
+# Security gates for the shop (Chapter 22's practical lab). Runs on
+# every pull request and every push to main. Each tool writes its
+# results to reports/; ci/gates.py applies ci/gates.json, writes a
+# dashboard, and fails the run if a gate fails.
+name: security
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gates:
+    runs-on: self-hosted
+    timeout-minutes: 15
+    env:
+      CI_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        run: |
+          git clone -q \
+            "https://ci:$CI_TOKEN@git.lab.test/$GITHUB_REPOSITORY" .
+          git checkout -q "$GITHUB_SHA"
+          mkdir -p reports
+
+      - name: Secrets in the code and its history (gitleaks)
+        run: |
+          gitleaks git --no-banner --no-color --redact \
+            --platform none -c ci/gitleaks.toml \
+            -f json -r reports/gitleaks.json . || true
+
+      - name: Code (Bandit, and Corvane's Semgrep rules)
+        run: |
+          bandit -q -r shop -f json -o reports/bandit.json || true
+          semgrep scan -q --metrics=off --config ci/semgrep \
+            --json -o reports/semgrep.json shop
+
+      - name: Dependencies (Trivy), and an SBOM
+        run: |
+          trivy fs -q --skip-db-update --scanners vuln \
+            -f json -o reports/trivy.json .
+          trivy fs -q --skip-db-update -f cyclonedx \
+            -o reports/sbom.cdx.json .
+
+      - name: The running shop on staging (ZAP baseline)
+        run: |
+          zaproxy -cmd -silent -autorun "$PWD/ci/zap.yaml" \
+            > reports/zap.log 2>&1 || true
+
+      - name: Abuse cases (against staging)
+        env:
+          STAGING_LOGIN: ${{ secrets.STAGING_LOGIN }}
+        run: python3 ci/gates.py abuse tests/abuse reports/abuse.json
+
+      - name: Gates and dashboard
+        run: python3 ci/gates.py check reports ci/gates.json
+
+      - name: Publish the dashboard
+        if: always()
+        env:
+          DASHBOARD_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
+        run: |
+          u=$GITHUB_SERVER_URL/api/packages/$GITHUB_REPOSITORY_OWNER
+          curl -fsS -H "Authorization: token $DASHBOARD_TOKEN" -X PUT \
+            --upload-file reports/dashboard.html \
+            $u/generic/gates/run-$GITHUB_RUN_NUMBER/dashboard.html

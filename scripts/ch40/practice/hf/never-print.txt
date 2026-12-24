@@ -1,0 +1,4 @@
+# Secrets seen during HF-2027-01. hfcheck.py looks for each line.
+Tidewell-2027
+Sommer2027!
+4471

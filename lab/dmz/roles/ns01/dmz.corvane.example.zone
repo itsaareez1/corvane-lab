@@ -1,0 +1,22 @@
+$ORIGIN dmz.corvane.example.
+$TTL 3600
+@        IN SOA ns01.dmz.corvane.example. it-ops.corvane.example. (
+                2027012901 ; serial: last changed 29 January 2027
+                3600 900 604800 300 )
+         IN NS   ns01
+         IN TXT  "Corvane DMZ. Changes by ticket to IT Operations."
+ns01     IN A    10.10.20.53
+vpn01    IN A    10.10.20.5
+web01    IN A    10.10.20.15
+portal   IN CNAME web01
+carriers IN CNAME web01
+ftp01    IN A    10.10.20.21     ; old carrier FTP server
+sftp01   IN A    10.10.20.22
+sftp02   IN A    10.10.20.23
+ldap     IN CNAME sftp02
+stg-portal01   IN A     10.10.20.40
+staging-portal IN CNAME stg-portal01
+lbl-prn01      IN A     10.10.20.60
+lbl-prn02      IN A     10.10.20.61
+auth     IN CNAME dc01.corp.corvane.example.
+syslog   IN A    10.10.50.20

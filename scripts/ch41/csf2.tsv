@@ -1,0 +1,19 @@
+# Categories of the NIST Cybersecurity Framework 2.0 that this
+# chapter's mapping uses, with the framework's own names. (NIST's
+# publications are in the public domain.)
+# id	function	name
+GV.RR	Govern	Roles, Responsibilities, and Authorities
+GV.PO	Govern	Policy
+GV.SC	Govern	Cybersecurity Supply Chain Risk Management
+ID.AM	Identify	Asset Management
+ID.RA	Identify	Risk Assessment
+ID.IM	Identify	Improvement
+PR.AA	Protect	Identity Management, Authentication, and Access Control
+PR.AT	Protect	Awareness and Training
+PR.DS	Protect	Data Security
+PR.PS	Protect	Platform Security
+PR.IR	Protect	Technology Infrastructure Resilience
+DE.CM	Detect	Continuous Monitoring
+DE.AE	Detect	Adverse Event Analysis
+RS.MA	Respond	Incident Management
+RC.RP	Recover	Incident Recovery Plan Execution

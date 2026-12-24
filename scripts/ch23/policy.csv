@@ -1,0 +1,5 @@
+target,name,proto,ports,from,reason
+10.10.40.10,dc01,tcp,"53,88,135,389,445,464,636,3268,3269,49152-65535",users,Active Directory
+10.10.40.10,dc01,udp,"53,88,123,389,464",users,Active Directory
+10.10.40.20,file01,tcp,445,users,file shares
+10.10.10.5,jump01,tcp,22,it-pcs,administration (IT PCs only)

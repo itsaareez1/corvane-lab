@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<title>Browser defences</title>
+<p>What does this browser enforce for a page on another site?</p>
+<iframe src="https://portal.corvane.example/track"></iframe>
+<iframe sandbox
+  srcdoc="<script>parent.postMessage('ran', '*')</script>"></iframe>
+<script src="report.js"></script>
+<script>
+let sandboxed = "no";
+addEventListener("message", () => { sandboxed = "yes"; });
+async function read(url) {
+  try { const r = await fetch(url); return "read " + r.status; }
+  catch (e) { return "blocked (" + e.name + ")"; }
+}
+setTimeout(async () => {
+  let frame;
+  try { frame = "read " + frames[0].document.title; }
+  catch (e) { frame = "blocked (" + e.name + ")"; }
+  const d = document.createElement("div");
+  if (d.setHTML) d.setHTML('<b>ok</b><img src=x onerror=alert(1)>');
+  report({ "1-frame": frame,
+           "2-fetch /track": await read(PORTAL + "/track"),
+           "3-fetch /api/health": await read(PORTAL + "/api/health"),
+           "4-sandboxed script ran": sandboxed,
+           "5-trustedTypes": typeof window.trustedTypes,
+           "6-setHTML": d.setHTML ? d.innerHTML : "missing" });
+}, 2000);
+</script>

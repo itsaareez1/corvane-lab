@@ -1,0 +1,41 @@
+<!--
+  Corvane lab Sysmon configuration (Chapter 5).
+  Deliberately small so you can read every line. It is a starting
+  point for learning, not a production configuration.
+-->
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <CheckRevocation>False</CheckRevocation>
+  <EventFiltering>
+    <!-- Event ID 1: log every process start -->
+    <RuleGroup name="process" groupRelation="or">
+      <ProcessCreate onmatch="exclude" />
+    </RuleGroup>
+    <!-- Event ID 3: network connections made by script hosts -->
+    <RuleGroup name="network" groupRelation="or">
+      <NetworkConnect onmatch="include">
+        <Image condition="end with">powershell.exe</Image>
+        <Image condition="end with">cmd.exe</Image>
+        <Image condition="end with">rundll32.exe</Image>
+      </NetworkConnect>
+    </RuleGroup>
+    <!-- Event ID 11: files created under the Corvane data folder -->
+    <RuleGroup name="files" groupRelation="or">
+      <FileCreate onmatch="include">
+        <TargetFilename
+          condition="begin with">C:\Corvane\</TargetFilename>
+      </FileCreate>
+    </RuleGroup>
+    <!-- Event IDs 12-14: autostart registry keys -->
+    <RuleGroup name="autoruns" groupRelation="or">
+      <RegistryEvent onmatch="include">
+        <TargetObject
+          condition="contains">\CurrentVersion\Run</TargetObject>
+        <!-- a new or changed service binary, not every service key:
+             "contains \Services\" also matched dozens of routine
+             writes (bam, W32Time) in our first test -->
+        <TargetObject condition="end with">\ImagePath</TargetObject>
+      </RegistryEvent>
+    </RuleGroup>
+  </EventFiltering>
+</Sysmon>

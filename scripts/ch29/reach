@@ -1,0 +1,12 @@
+#!/bin/bash
+# What can the widget reach inside the cluster? Opens, then hangs up.
+try() {
+  ./widget python3 -c "import socket
+socket.create_connection(('${1%:*}', ${1#*:}), 2)" > /dev/null 2>&1 \
+    && r=open || r=closed
+  printf '%-28s %-7s %s\n' "$1" "$r" "$2"
+}
+try partner-db.data:3306 "the Partner API's database"
+try partner-api.partner:8080 "the Partner API"
+try kubernetes.default:443 "the cluster's counter"
+try 10.10.92.10:10250 "the kubelet on the node"

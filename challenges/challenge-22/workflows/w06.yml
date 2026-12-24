@@ -1,0 +1,32 @@
+# w06: run the tests; tell the team only about main.
+name: w06 tests, notify main
+on:
+  push:
+    branches: ['**']
+env:
+  CI_TOKEN: ${{ github.token }}
+jobs:
+  test:
+    runs-on: self-hosted
+    steps:
+      - name: Check out
+        run: |
+          git clone -q \
+            "https://ci:$CI_TOKEN@git.lab.test/$GITHUB_REPOSITORY" .
+          git checkout -q "$GITHUB_SHA"
+      - name: Tests
+        run: python3 -m unittest discover -s tests -v
+  notify:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: self-hosted
+    env:
+      NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+    steps:
+      - name: Check out
+        run: |
+          git clone -q \
+            "https://ci:$CI_TOKEN@git.lab.test/$GITHUB_REPOSITORY" .
+          git checkout -q "$GITHUB_SHA"
+      - name: Notify
+        run: sh ci/notify.sh "main is green"

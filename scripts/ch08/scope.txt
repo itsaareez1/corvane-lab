@@ -1,0 +1,3 @@
+# CORV-2027-01 scope, from the signed authorization (section 3).
+# Phase 1: Corvane DMZ only.
+10.10.20.0/24

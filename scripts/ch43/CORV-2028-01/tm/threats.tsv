@@ -1,0 +1,18 @@
+# Threats to the returns flow, by element and STRIDE letter.
+# S spoofing, T tampering, R repudiation, I information disclosure,
+# D denial of service, E elevation of privilege.
+# id	element	letter	threat	test day
+T1	E1 portal	I	One customer reads another customer's returns	web
+T2	E1 portal	T	A customer opens a return for a shipment that isn't theirs	web
+T3	E1 portal	I	Error messages show how the program works inside	web
+T4	E1 portal	R	A return is opened and nothing records by whom	web
+T5	E2 label storage	I	Labels can be read without signing in	cloud
+T6	E2 label storage	E	The function that writes labels may do much more	cloud
+T7	E3 returns gateway	S	The gateway answers callers that have no key	api
+T8	E3 returns gateway	T	Halvring's calls can change bookings that aren't returns	api
+T9	E4 label kiosk	I	The kiosk keeps the label service's password	network
+T10	E4 label kiosk	E	The kiosk connects two networks that are meant to be apart	network
+T11	E4 label kiosk	D	A failed kiosk stops the returns desk	none
+T12	E5 mail	S	Anyone can send mail as returns.corvane.example	mail
+T13	E6 reprint script	E	Desk staff can become root on jump01 through the script	hosts
+T14	E7 service account	E	The project's account has more rights than it needs	hosts

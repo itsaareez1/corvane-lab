@@ -1,0 +1,41 @@
+# Caldera's settings for the lab. LAB ONLY: published passwords.
+ability_refresh: 0
+api_key_red: exercise-red-36
+api_key_blue: exercise-blue-36
+app.contact.http: http://10.10.94.99:8888
+app.contact.html: /weather
+app.contact.dns.domain: exercise.example
+app.contact.dns.socket: 127.0.0.1:8853
+app.contact.gist: none
+app.contact.slack.api_key: none
+app.contact.slack.bot_id: none
+app.contact.slack.channel_id: none
+app.contact.tunnel.ssh.host_key_file: none
+app.contact.tunnel.ssh.host_key_passphrase: none
+app.contact.tunnel.ssh.socket: 127.0.0.1:8022
+app.contact.tunnel.ssh.user_name: none
+app.contact.tunnel.ssh.user_password: exercise-none-36
+app.contact.ftp.host: 127.0.0.1
+app.contact.ftp.port: 2222
+app.contact.ftp.pword: exercise-none-36
+app.contact.ftp.server.dir: ftp_dir
+app.contact.ftp.user: none
+app.contact.tcp: 127.0.0.1:7010
+app.contact.udp: 127.0.0.1:7011
+app.contact.websocket: 127.0.0.1:7012
+objects.planners.default: atomic
+crypt_salt: exercise-salt-36
+encryption_key: exercise-key-36
+exfil_dir: /tmp/caldera
+reachable_host_traits: [remote.host.fqdn, remote.host.ip]
+host: 0.0.0.0
+port: 8888
+plugins: [sandcat, stockpile]
+reports_dir: /tmp
+auth.login.handler.module: default
+requirements:
+  go: {command: go version, type: installed_program, version: "1.19"}
+  python: {attr: version, module: sys, type: python_module, version: 3.9.0}
+users:
+  red: {red: Exercise-Red-36}
+  blue: {blue: Exercise-Blue-36}

@@ -1,0 +1,4 @@
+alice.admin@pentest-a.example
+adam.user@pentest-a.example
+bea.admin@pentest-b.example
+ben.user@pentest-b.example

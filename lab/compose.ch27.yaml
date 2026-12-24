@@ -1,0 +1,84 @@
+# Chapter 27: email, a training DNS and lab mailboxes.
+#   docker compose -p corvane-mail -f compose.ch27.yaml up -d
+# LAB ONLY. The mail network is "internal": it has no way out, so no
+# message can leave your computer, whatever address you type.
+
+services:
+  maildns:     # answers for every domain in this chapter
+    image: corvane-inet
+    container_name: maildns
+    hostname: maildns
+    entrypoint: ["sh", "/mail/dns.sh", "start"]
+    init: true
+    volumes: ["./mail:/mail:ro", "mail-zones:/zones"]
+    networks: {mail: {ipv4_address: 10.10.90.53}}
+    stop_grace_period: 1s
+  mx01:        # receives mail for corvane.example
+    image: corvane-mail
+    build: {context: mail}
+    container_name: mx01
+    hostname: mx01.corvane.example
+    command: ["bash", "/mail/start.sh"]
+    init: true
+    volumes: ["./mail:/mail:ro"]
+    dns: [10.10.90.53]
+    networks: {mail: {ipv4_address: 10.10.90.25}}
+    stop_grace_period: 1s
+  mx02:        # receives mail for nordlast.example
+    image: corvane-mail
+    container_name: mx02
+    hostname: mx02.nordlast.example
+    command: ["bash", "/mail/start.sh"]
+    environment: {DOMAIN: nordlast.example}
+    init: true
+    volumes: ["./mail:/mail:ro"]
+    dns: [10.10.90.53]
+    networks: {mail: {ipv4_address: 10.10.90.26}}
+    stop_grace_period: 1s
+  outside:     # everybody else who sends mail to Corvane
+    image: corvane-kali
+    container_name: outside
+    hostname: outside
+    cap_add: [NET_ADMIN]
+    entrypoint: ["bash", "/mail/outside.sh"]
+    init: true
+    volumes: ["./mail:/mail:ro"]
+    working_dir: /root/ch27
+    dns: [10.10.90.53]
+    networks: {mail: {ipv4_address: 10.10.90.200}}
+    stop_grace_period: 1s
+  kali-mail:   # your test laptop, with GoPhish
+    image: corvane-kali
+    container_name: kali-mail
+    hostname: kali-mail
+    entrypoint: ["bash", "/mail/gophish.sh"]
+    init: true
+    volumes: ["./mail:/mail:ro", "gophish-db:/var/lib/gophish"]
+    working_dir: /root/ch27
+    dns: [10.10.90.53]
+    networks: {mail: {ipv4_address: 10.10.90.99}}
+    stop_grace_period: 1s
+  mail-door:   # lets your browser in: GoPhish, webmail, landing page
+    image: corvane-mail
+    container_name: mail-door
+    entrypoint: ["python3", "/mail/door.py"]
+    init: true
+    volumes: ["./mail:/mail:ro"]
+    networks: {mail: {ipv4_address: 10.10.90.2}, mail-browser: {}}
+    ports:
+      - "127.0.0.1:3333:3333"
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:8026:8026"
+    stop_grace_period: 1s
+
+volumes:
+  mail-zones: {name: corvane_mail_zones}
+  gophish-db: {name: corvane_gophish_db}
+
+networks:
+  mail:
+    name: corvane_mail
+    internal: true
+    ipam: {config: [{subnet: 10.10.90.0/24}]}
+  mail-browser:
+    name: corvane_mail_browser

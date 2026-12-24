@@ -1,0 +1,532 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Corvane Partner API",
+    "version": "2.3.1",
+    "description": "Version 2 of the Partner API, for customers' systems. Version 1 is deprecated. Tokens come from /oauth/token with the client credentials Corvane gives you.",
+    "contact": {
+      "name": "Corvane integrations",
+      "email": "integrations@corvane.example"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.corvane.example/v2"
+    }
+  ],
+  "tags": [
+    {
+      "name": "shipments"
+    },
+    {
+      "name": "bookings"
+    },
+    {
+      "name": "internal",
+      "description": "Corvane's own tools only."
+    }
+  ],
+  "paths": {
+    "/oauth/token": {
+      "post": {
+        "summary": "Get an access token (client credentials)",
+        "security": [
+          {
+            "basic": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "grant_type"
+                ],
+                "properties": {
+                  "grant_type": {
+                    "const": "client_credentials"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "A bearer token, valid for an hour"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "summary": "The client your token belongs to",
+        "security": [
+          {
+            "oauth2": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/shipments": {
+      "get": {
+        "tags": [
+          "shipments"
+        ],
+        "summary": "Your company's shipments",
+        "security": [
+          {
+            "oauth2": [
+              "shipments:read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/shipments/{ref}": {
+      "get": {
+        "tags": [
+          "shipments"
+        ],
+        "summary": "One of your shipments",
+        "security": [
+          {
+            "oauth2": [
+              "shipments:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^CVN-\\d{4}-\\d{5}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Shipment"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/bookings": {
+      "get": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Your bookings",
+        "security": [
+          {
+            "oauth2": [
+              "bookings:write"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Ask for a collection; the price is quoted",
+        "security": [
+          {
+            "oauth2": [
+              "bookings:write"
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            },
+            "description": "Quoted"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/bookings/{id}": {
+      "get": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "One of your bookings",
+        "security": [
+          {
+            "oauth2": [
+              "bookings:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Change a quoted booking's date or pallets",
+        "security": [
+          {
+            "oauth2": [
+              "bookings:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Booking"
+                }
+              }
+            },
+            "description": "Quoted again"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Cancel a booking",
+        "security": [
+          {
+            "oauth2": [
+              "bookings:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cancelled"
+          }
+        }
+      }
+    },
+    "/bookings/{id}/confirm": {
+      "post": {
+        "tags": [
+          "bookings"
+        ],
+        "summary": "Accept the quoted price",
+        "security": [
+          {
+            "oauth2": [
+              "bookings:write"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Confirmed"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/clients": {
+      "get": {
+        "tags": [
+          "internal"
+        ],
+        "summary": "All API clients",
+        "security": [
+          {
+            "oauth2": [
+              "admin"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "basic": {
+        "type": "http",
+        "scheme": "basic"
+      },
+      "oauth2": {
+        "type": "oauth2",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/v2/oauth/token",
+            "scopes": {
+              "shipments:read": "Read your shipments",
+              "bookings:write": "Make and change bookings",
+              "admin": "Corvane staff tools"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Place": {
+        "enum": [
+          "Aarhus",
+          "Budapest",
+          "Gothenburg",
+          "Hamburg",
+          "Leeds",
+          "Manchester",
+          "Oslo",
+          "Port Halden DC1",
+          "Port Halden DC2",
+          "Rotterdam"
+        ]
+      },
+      "BookingRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "collect",
+          "origin",
+          "destination",
+          "pallets"
+        ],
+        "properties": {
+          "collect": {
+            "type": "string",
+            "format": "date"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/Place"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/Place"
+          },
+          "pallets": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 33
+          }
+        }
+      },
+      "BookingChange": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Only the collection date and the number of pallets can change. The price is quoted again.",
+        "properties": {
+          "collect": {
+            "type": "string",
+            "format": "date"
+          },
+          "pallets": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 33
+          }
+        }
+      },
+      "Booking": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "customer_id": {
+            "type": "integer"
+          },
+          "collect": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "pallets": {
+            "type": "integer"
+          },
+          "price_eur": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string"
+          }
+        }
+      },
+      "Shipment": {
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "carrier": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "An error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

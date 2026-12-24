@@ -1,0 +1,2 @@
+# Never touch. A line here wins over scope.txt.
+10.43.1.64/26          # belt controllers and gateways: observe only

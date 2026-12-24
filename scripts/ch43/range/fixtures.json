@@ -1,0 +1,18 @@
+{
+ "accounts": {
+  "test-a@corvane-test.example": {
+   "password": "-oHd14vTWjQE6kfU",
+   "customer": 9001,
+   "name": "Test Customer A"
+  },
+  "test-b@corvane-test.example": {
+   "password": "equD_w6wpRwdHXlN",
+   "customer": 9002,
+   "name": "Test Customer B"
+  }
+ },
+ "api_keys": {
+  "pk_test_0bbaf4b2155e606c28f3d0c4": "partner-test-1"
+ },
+ "label_password": "Lbl-ZXT4eNaLFTNsYg"
+}

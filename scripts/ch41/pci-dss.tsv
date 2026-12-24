@@ -1,0 +1,30 @@
+# Requirements of PCI DSS v4.0.1 that this chapter's mapping uses.
+# The numbers are the standard's. The labels are this book's own short
+# descriptions, NOT the standard's text. The standard is free to read
+# on the PCI Security Standards Council's site, after you accept its
+# licence.
+# id	label
+1.2	Network security controls are configured and maintained
+1.4	Connections between trusted and untrusted networks are controlled
+2.2	System components are configured securely
+3.6	Keys that protect stored account data are secured
+4.2	Account data is protected with strong cryptography in transit
+6.2	Bespoke and custom software is developed securely
+6.3	Vulnerabilities are identified and addressed (patches included)
+6.4	Public-facing web applications are protected against attacks
+6.5	Changes to system components are managed
+7.2	Access is defined and assigned by need
+8.2	User identities are managed over their life
+8.3	Strong authentication for users and administrators
+8.4	Multi-factor authentication
+8.6	Application and system accounts and their secrets are managed
+10.2	Audit logs are written
+10.4	Audit logs are reviewed
+10.7	Failures of security controls are detected and reported
+11.3	Vulnerability scans, inside and outside
+11.4	Penetration tests, and correction of what they find
+11.5	Intrusions and unexpected file changes are detected
+11.6	Unauthorized changes on payment pages are detected
+12.4	PCI DSS compliance is managed
+12.8	Risk from third-party service providers is managed
+12.10	Incidents are responded to at once

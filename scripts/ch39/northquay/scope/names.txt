@@ -1,0 +1,2 @@
+# In scope, but without an address of their own.
+northquay.onmicrosoft.example   # Microsoft 365: settings review only

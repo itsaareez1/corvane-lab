@@ -1,0 +1,111 @@
+{
+  "_comment": "Chapter 22: people on git.lab.test. LAB ONLY: made-up passwords, published with the book.",
+  "users": [
+    {
+      "username": "priya",
+      "full_name": "Priya Nandakumar",
+      "email": "priya@corvane.example",
+      "password": "Lab-Priya-2027"
+    },
+    {
+      "username": "jonas.hl",
+      "full_name": "Jonas Brekke (Harbourlight Digital)",
+      "email": "jonas@harbourlight.example",
+      "password": "Lab-Jonas-2027"
+    },
+    {
+      "username": "release-bot",
+      "full_name": "Corvane release bot",
+      "email": "release-bot@corvane.example",
+      "password": "Lab-Release-Bot-2027"
+    },
+    {
+      "username": "pentest",
+      "full_name": "Penetration test (your firm)",
+      "email": "pentest@yourfirm.example",
+      "password": "Lab-Pentest-2027"
+    }
+  ],
+  "teams": [
+    {
+      "name": "portal-team",
+      "description": "Corvane's developers",
+      "permission": "write",
+      "repos": [
+        "portal",
+        "shop",
+        "label-service"
+      ],
+      "members": [
+        "priya"
+      ]
+    },
+    {
+      "name": "harbourlight",
+      "description": "Harbourlight Digital, the agency that built the shop",
+      "permission": "write",
+      "repos": [
+        "shop"
+      ],
+      "members": [
+        "jonas.hl"
+      ]
+    },
+    {
+      "name": "pentest-2027",
+      "description": "Your firm, Amendment 8: read everything, write to shop",
+      "permission": "read",
+      "repos": [
+        "portal",
+        "label-service"
+      ],
+      "members": [
+        "pentest"
+      ]
+    },
+    {
+      "name": "pentest-2027-shop",
+      "description": "Your firm, Amendment 8: write to shop, as the agency can",
+      "permission": "write",
+      "repos": [
+        "shop"
+      ],
+      "members": [
+        "pentest"
+      ]
+    },
+    {
+      "name": "releases",
+      "description": "Publishes releases (release-bot)",
+      "permission": "read",
+      "packages": "write",
+      "repos": [
+        "portal",
+        "shop",
+        "label-service"
+      ],
+      "members": [
+        "release-bot"
+      ]
+    }
+  ],
+  "authors": {
+    "arvid": [
+      "Arvid Holm",
+      "arvid@holm-consulting.example"
+    ],
+    "priya": [
+      "Priya Nandakumar",
+      "priya@corvane.example"
+    ],
+    "jonas": [
+      "Jonas Brekke",
+      "jonas@harbourlight.example"
+    ],
+    "tomas": [
+      "Tomas Lind",
+      "tomas@lindsoft.example"
+    ]
+  },
+  "aws_stand_in": "lab0only0Wq7Xc2Vb9Nm4Lk8Jh3Gf6Ds1Az5QeRtYu"
+}

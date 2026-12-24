@@ -1,0 +1,71 @@
+# NQ-2027-01: draft findings, Friday 9 July 2027. Not reviewed yet.
+- id: NQ-01
+  title: The supplier's account on the warehouse system has a password that follows a pattern
+  severity: High
+  cvss: AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N
+  score: 7.4
+  asset: 10.60.20.20 (wms01)
+  evidence: [nq-01-wms-supplier-login.txt]
+  steps:
+    - Open the login page of the warehouse system from the office network.
+    - Log in as tidewell. The password is Tidewell-2027, the pattern with this year in it.
+    - The account may change stock records and print labels.
+  fix: A long random password for each supplier account, kept in a password manager, and logins only from the supplier's address.
+
+- id: NQ-02
+  title: The booking site tells a stranger which e-mail addresses have accounts
+  severity: Medium
+  cvss: AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+  score: 5.3
+  asset: 192.0.2.36 (booking.northquay.example)
+  evidence: [nq-02-booking-reset.txt]
+  steps:
+    - Open the password-reset page and enter an address that has an account.
+    - Enter one that has none, and compare the two answers.
+  fix: One answer for both cases.
+
+- id: NQ-03
+  title: The shared folder Felles holds the payroll export, and every employee can read it
+  severity: High
+  cvss: AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
+  score: 8.8
+  asset: 10.60.20.11 (file01)
+  evidence: [nq-03-felles-listing.txt]
+  steps:
+    - Log in to any office computer as an ordinary employee.
+    - Open the share Felles on file01, folder Lonn, and list it.
+  fix: Move the export to a folder that only payroll staff can open, and review the rights on Felles.
+
+- id: NQ-04
+  title: The backup storage accepts its maker's default administrator password
+  severity: Critical
+  cvss: AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+  score: 8.8
+  severity-reason: all backups of the company are on this device, and no copy is kept elsewhere
+  asset: 10.60.61.12 (nas01)
+  evidence: [nq-04-nas-login.txt]
+  steps:
+    - From the office network, open the administration page of nas01.
+    - Log in as admin with the default password from the maker's manual.
+  fix: Done on 29 June by Lysgrunn IT (new password, 14:20). Still open, a second copy of the backups that this device can't delete.
+
+- id: NQ-05
+  title: Guests on the Wi-Fi can reach the office printers
+  severity: Low
+  cvss: AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+  score: 4.3
+  asset: 10.60.40.1 (guest Wi-Fi gateway)
+  evidence: [nq-05-guest.png]
+  steps:
+    - Join the guest Wi-Fi with the password from the canteen wall.
+    - Open the status page of a printer in the office network.
+  fix: A firewall rule between the guest network and everything else.
+
+- id: NQ-06
+  title: Two administrator accounts in Microsoft 365 have no second factor
+  severity: High
+  asset: northquay.onmicrosoft.example
+  evidence: [nq-06-m365-admins.txt]
+  steps:
+    - See the list.
+  fix: A second factor for every administrator, enforced by policy and not by agreement.

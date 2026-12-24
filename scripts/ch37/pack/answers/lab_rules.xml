@@ -1,0 +1,33 @@
+<!-- Practical lab, model answers. Yours will differ. -->
+<group name="corvane,">
+
+  <!-- L1: the supplier's account does anything but its disk check.
+       An allow-list: it also catches what nobody has thought of. -->
+  <rule id="100501" level="8">
+    <if_sid>100010</if_sid>
+    <hostname>^jump01$</hostname>
+    <field name="account">^tidewell$</field>
+    <field name="command" negate="yes">^df |^bash -c df </field>
+    <description>L1 The supplier's account runs something new</description>
+    <mitre><id>T1059.004</id></mitre>
+  </rule>
+
+  <!-- L2: a service account packs files into an archive on disk.
+       The backup's own tar writes to "-", the connection. -->
+  <rule id="100502" level="8">
+    <if_sid>100010</if_sid>
+    <field name="account">^svc-</field>
+    <field name="command">^tar -\S+ /</field>
+    <description>L2 A service account packs files into an archive</description>
+    <mitre><id>T1560.001</id></mitre>
+  </rule>
+
+  <!-- L3, Chapter 24: somebody lists the programs that run as root. -->
+  <rule id="100503" level="8">
+    <if_sid>100010</if_sid>
+    <field name="command">^find \.+ -perm -4000|^find \.+ -perm -u=s</field>
+    <description>L3 Somebody searches for set-user-ID programs</description>
+    <mitre><id>T1548.001</id></mitre>
+  </rule>
+
+</group>

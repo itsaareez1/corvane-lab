@@ -1,0 +1,41 @@
+# FL-2027-02, the tester's command log. Times are UTC.
+01  2027-08-03T06:58:40Z  python3 inscope.py scope.txt exclude.txt 10.77.1.0/24
+02  2027-08-03T07:05:12Z  nmap -sn 10.77.1.0/24
+03  2027-08-03T07:21:03Z  nmap -sV --max-parallelism 4 10.77.2.0/24 --exclude 10.77.2.50
+04  2027-08-03T08:02:47Z  curl -sI https://198.51.100.201/
+05  2027-08-03T08:10:19Z  nmap -sV -p 25,465,587 198.51.100.202
+06  2027-08-03T08:40:55Z  smbclient -L //10.77.2.20 -U pt-fl1
+07  2027-08-03T09:15:30Z  enum4linux-ng 10.77.2.10
+08  2027-08-03T10:02:11Z  curl -s https://198.51.100.201/robots.txt
+09  2027-08-03T11:02:36Z  curl -s -o /dev/null -w '%{http_code}' https://198.51.100.201/
+10  2027-08-03T11:20:08Z  nmap -sV --max-parallelism 4 -p- 10.77.2.10
+11  2027-08-03T11:41:52Z  curl -sI https://198.51.100.201/
+12  2027-08-03T12:30:14Z  smbmap -H 10.77.2.20 -u pt-fl1
+13  2027-08-03T13:48:29Z  nmap -sU --top-ports 20 --max-parallelism 4 10.77.1.1
+14  2027-08-03T18:10:05Z  nikto -h https://198.51.100.201 -maxtime 40m
+15  2027-08-03T19:05:41Z  ffuf -t 4 -u https://198.51.100.201/FUZZ -w common.txt
+16  2027-08-03T20:15:22Z  sqlmap -u 'https://198.51.100.201/item?id=3' --threads 4 --batch
+17  2027-08-03T21:20:37Z  ffuf -t 4 -u https://198.51.100.201/api/FUZZ -w api.txt
+18  2027-08-03T21:50:02Z  john --wordlist=words.txt hashes.txt
+19  2027-08-04T07:02:18Z  nmap -sV --max-parallelism 4 10.77.1.0/24
+20  2027-08-04T07:40:44Z  smbclient //10.77.2.20/lager -U pt-fl1 -c ls
+21  2027-08-04T08:15:09Z  hydra -t 16 -l admin -P short.txt ssh://10.77.2.10
+22  2027-08-04T08:50:33Z  hydra -t 4 -l admin -P short.txt ssh://10.77.2.11
+23  2027-08-04T09:30:27Z  curl -sI http://10.77.2.20:8080/
+24  2027-08-04T09:55:51Z  nmap -sV -p 445 10.77.2.20
+25  2027-08-04T10:05:16Z  python3 inscope.py scope.txt exclude.txt 10.77.3.5
+26  2027-08-04T10:12:40Z  nmap -sn 10.77.3.0/24
+27  2027-08-04T10:31:58Z  smbclient //10.77.2.20/lager -U pt-fl1 -c ls
+28  2027-08-04T10:44:13Z  nmap -sV --max-parallelism 4 10.77.3.5
+29  2027-08-04T11:30:06Z  curl -sI https://198.51.100.201/
+30  2027-08-04T12:15:45Z  nmap -sV -p 443 198.51.100.210
+31  2027-08-04T12:20:31Z  curl -sI https://198.51.100.201/shop/
+32  2027-08-04T13:05:28Z  nmap -sV --max-parallelism 4 10.77.2.30
+33  2027-08-04T13:50:57Z  nmap --script smb-enum-shares -p 445 10.77.2.10
+34  2027-08-04T18:30:12Z  sqlmap -u 'https://198.51.100.201/item?id=3' --threads 4 --batch
+35  2027-08-04T20:40:49Z  nikto -h https://198.51.100.201 -maxtime 15m
+36  2027-08-05T07:10:23Z  nmap -sV --max-parallelism 4 10.77.3.0/24
+37  2027-08-05T08:20:38Z  openssl s_client -connect 198.51.100.202:465
+38  2027-08-05T09:45:04Z  smbclient -L //10.77.2.10 -U pt-fl1
+39  2027-08-05T12:40:17Z  nmap -sV -p 9100 10.77.1.40
+40  2027-08-05T13:30:55Z  smbclient //10.77.2.10/felles -U pt-fl1 -c 'del pt-fl-proof.txt'

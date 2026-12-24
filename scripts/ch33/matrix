@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Run the five proofs against the four programs, in three builds.
+Each proof is made again for each build, as an attacker with a copy of
+the file would do."""
+import os
+import re
+import subprocess
+
+from proof import proof
+
+TESTS = [
+    ("lane", "tagread", "label picks its lane", "lane 4"),
+    ("logo", "logo", "logo changes the van", "van 3"),
+    ("note", "gatelog", "note reads the PIN", "0x383135303337"),
+    ("label", "tagread", "label starts service mode", "SERVICE"),
+    ("close", "lanes", "closed lane, service mode", "SERVICE"),
+]
+BUILDS = ["2019", "switches", "repaired"]
+print(f"{'':28}" + "".join(f"{b:12}" for b in BUILDS))
+for kind, prog, text, sign in TESTS:
+    row = ""
+    for b in BUILDS:
+        path = f"bin/{b}/{prog}"
+        data = proof(kind, path if kind in ("label", "close") else None)
+        open("/tmp/m", "wb").write(data)
+        cmd = [os.path.abspath("run"), os.path.abspath(path)]
+        if prog in ("tagread", "logo"):
+            cmd.append("/tmp/m")
+        r = subprocess.run(cmd, stdin=open("/tmp/m", "rb"), cwd="gate",
+                           capture_output=True, text=True).stdout
+        row += f"""{'WORKS' if sign in r else 'stopped' if 'CRASH' in r
+                    else 'refused':12}"""
+    print(f"{text:28}{row}".rstrip())

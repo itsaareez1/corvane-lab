@@ -1,0 +1,22 @@
+Return-Path: <send@billing.example>
+Delivered-To: test@corvane.example
+Received: from mail.billing.example (unknown [10.10.90.96])
+	by mx01.corvane.example (Postfix) with ESMTP id 70CD9E0DFF
+	for <test@corvane.example>; Fri, 16 Apr 2027 20:44:49 +0000 (UTC)
+Authentication-Results: mx01.corvane.example;
+	dkim=none;
+	spf=pass (mx01.corvane.example: domain of send@billing.example designates
+ 10.10.90.96 as permitted sender) smtp.mailfrom=send@billing.example;
+	dmarc=fail reason="SPF not aligned (relaxed),
+ No valid DKIM" header.from=frostline.example (policy=none)
+From: Frostline Billing <billing@frostline.example>
+To: test@corvane.example
+Subject: Invoice 20431
+Message-ID: <grove.1797972289@billing.example>
+X-Ref: grove
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+X-Spam-Status: No, score=1.20
+
+(The text was removed before the export.)

@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><title>corvane/carrier-api-examples</title></head><body><h1>corvane/carrier-api-examples</h1><p>Sample code for carriers using the Corvane Partner API</p><p>Clone: <code>git clone http://code.osint.test/corvane/carrier-api-examples.git</code></p><ul><li><a href="blob/main/README.md">README.md</a></li><li><a href="blob/main/curl/track.sh">curl/track.sh</a></li><li><a href="blob/main/python/track_shipment.py">python/track_shipment.py</a></li><li><a href="blob/main/quickstart/README.md">quickstart/README.md</a></li><li><a href="blob/main/quickstart/quickstart.py">quickstart/quickstart.py</a></li></ul><pre># Corvane Partner API examples
+
+Sample code for carriers and customers using the Corvane Partner
+API. Ask your Corvane contact for an API key, then:
+
+    export PARTNER_API_KEY=cvk_test_<your sandbox key>
+    python3 python/track_shipment.py CV-1042-7781
+
+Keys starting cvk_test_ work against the sandbox only.
+
+Rate limits: 600 requests a minute per key. Over the limit you get
+HTTP 429 with a Retry-After header.
+</pre></body></html>

@@ -1,0 +1,6 @@
+#!/bin/bash
+# marta HOST COMMAND: look at a server with the login that Marta gave
+# you for the planning day. It may read. It isn't part of the exercise.
+h=$1; shift
+exec ssh -i ~/.ssh/marta -o LogLevel=ERROR \
+  -o StrictHostKeyChecking=accept-new "mlindqvist@$h" "$@"

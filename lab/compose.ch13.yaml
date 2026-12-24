@@ -1,0 +1,21 @@
+# Chapter 13: Corvane's changes after the phase 1 report, for the
+# retest. Use it on top of compose.yaml:
+#   docker compose -f compose.yaml -f compose.ch13.yaml up -d \
+#     vpn01 ns01 sftp02 stg-portal01
+#   docker compose stop ftp01        # retired on 22 February 2027
+# Each one replaces configuration files inside the DMZ image; see
+# dmz/ch13/ for what changed.
+# To undo, run "docker compose up -d" again without this file.
+services:
+  vpn01:
+    volumes:
+      - ./dmz/ch13/vpn01/snmpd.conf:/srv/roles/vpn01/snmpd.conf:ro
+  ns01:
+    volumes:
+      - ./dmz/ch13/ns01:/srv/roles/ns01:ro
+  sftp02:
+    volumes:
+      - ./dmz/ch13/sftp02/slapd.conf:/srv/roles/sftp02/slapd.conf:ro
+  stg-portal01:
+    volumes:
+      - ./dmz/ch13/stg-portal01/app.py:/srv/roles/stg-portal01/app.py:ro

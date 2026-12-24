@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bookings [
+  <!ENTITY host SYSTEM "file:///etc/hostname">
+]>
+<bookings>
+  <booking>
+    <ref>PO-7742</ref>
+    <collect>2027-03-22</collect>
+    <consignee>&host;</consignee>
+    <postcode>422 46</postcode>
+    <pallets>1</pallets>
+  </booking>
+</bookings>

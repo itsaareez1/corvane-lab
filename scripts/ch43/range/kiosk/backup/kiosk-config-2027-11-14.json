@@ -1,0 +1,21 @@
+{
+ "device": "HK-200 label kiosk",
+ "site": "Warehouse 1, returns desk",
+ "installed": "2027-11-14",
+ "installer": "Halvring Returns",
+ "network": {
+  "eth0": "10.43.0.30/24",
+  "eth1": "10.43.1.30/24",
+  "gateway": "10.43.0.1"
+ },
+ "label_service": {
+  "url": "http://app01.corvane.example:8080/labels",
+  "user": "svc-labels",
+  "password": "Lbl-ZXT4eNaLFTNsYg"
+ },
+ "remote_support": {
+  "enabled": true,
+  "host": "support.halvring.example",
+  "port": 443
+ }
+}

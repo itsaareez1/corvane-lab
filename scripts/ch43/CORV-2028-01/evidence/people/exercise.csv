@@ -1,0 +1,65 @@
+# Staff exercise of 15 February 2028, 10:00: an invented mail, 'Your return label is ready',
+# from returns.corvane.example, to 61 people. Message agreed with HR and the staff representative.
+# No names: HR holds the key.
+# person,department,opened,clicked,entered a password,reported
+P01,Warehouse 1 office,1,1,0,0
+P02,Warehouse 1 office,1,0,0,0
+P03,Warehouse 1 office,1,1,1,0
+P04,Warehouse 1 office,1,1,1,0
+P05,Warehouse 1 office,1,0,0,0
+P06,Warehouse 1 office,1,1,1,0
+P07,Warehouse 1 office,0,0,0,0
+P08,Warehouse 1 office,1,0,0,0
+P09,Warehouse 1 office,1,1,1,0
+P10,Warehouse 1 office,1,0,0,0
+P11,Warehouse 1 office,1,1,1,0
+P12,Warehouse 1 office,1,1,0,0
+P13,Warehouse 1 office,1,1,0,0
+P14,Warehouse 1 office,0,0,0,0
+P15,Warehouse 2 office,1,1,1,0
+P16,Warehouse 2 office,0,0,0,0
+P17,Warehouse 2 office,1,1,1,0
+P18,Warehouse 2 office,1,1,0,0
+P19,Warehouse 2 office,1,1,0,0
+P20,Warehouse 2 office,1,0,0,0
+P21,Warehouse 2 office,1,0,0,0
+P22,Warehouse 2 office,1,1,0,0
+P23,Warehouse 2 office,1,0,0,0
+P24,Warehouse 3 office,1,1,1,0
+P25,Warehouse 3 office,0,0,0,0
+P26,Warehouse 3 office,0,0,0,0
+P27,Warehouse 3 office,1,0,0,0
+P28,Warehouse 3 office,1,1,0,0
+P29,Warehouse 3 office,0,0,0,0
+P30,Warehouse 3 office,1,1,1,0
+P31,Warehouse 3 office,1,1,0,0
+P32,Customer service,0,0,0,0
+P33,Customer service,1,1,0,0
+P34,Customer service,0,0,0,0
+P35,Customer service,1,0,0,0
+P36,Customer service,1,1,0,0
+P37,Customer service,1,0,0,0
+P38,Customer service,1,0,0,0
+P39,Customer service,1,0,0,0
+P40,Customer service,1,1,0,0
+P41,Customer service,1,0,0,1
+P42,Customer service,1,1,0,0
+P43,Customer service,1,0,0,0
+P44,Finance,1,0,0,0
+P45,Finance,0,0,0,0
+P46,Finance,0,0,0,0
+P47,Finance,1,0,0,0
+P48,Finance,0,0,0,0
+P49,Finance,1,0,0,0
+P50,Finance,1,0,0,0
+P51,IT and development,1,0,0,0
+P52,IT and development,1,0,0,0
+P53,IT and development,0,0,0,0
+P54,IT and development,0,0,0,0
+P55,IT and development,0,0,0,0
+P56,IT and development,1,0,0,1
+P57,Sales,1,0,0,0
+P58,Sales,0,0,0,0
+P59,Sales,0,0,0,0
+P60,Sales,1,0,0,0
+P61,Sales,0,0,0,0

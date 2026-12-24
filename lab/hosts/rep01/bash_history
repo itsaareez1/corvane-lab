@@ -1,0 +1,7 @@
+sudo systemctl status reportd
+mariadb -h 10.10.40.30 -u reports -p'Rapport-0824' portal_copy
+sudo vim.tiny /etc/reports/reportd.env
+sudo systemctl restart reportd
+sudo setcap cap_dac_override+ep /usr/local/bin/rtar
+tail /var/log/reports/nightly.log
+exit

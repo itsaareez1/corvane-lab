@@ -1,0 +1,82 @@
+Jun 18 12:00:04 fl-nas01 sshd-session[9806]: Accepted publickey for till from 10.30.5.30 port 42641 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 18 12:00:05 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1812.tgz -C /var/spool/till .
+Jun 18 13:00:04 fl-nas01 sshd-session[4364]: Accepted publickey for till from 10.30.5.30 port 36668 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 18 13:00:05 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1813.tgz -C /var/spool/till .
+Jun 18 14:00:04 fl-nas01 sshd-session[7928]: Accepted publickey for till from 10.30.5.30 port 51996 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 18 14:00:05 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1814.tgz -C /var/spool/till .
+Jun 18 14:21:40 fl-shop01 sshd-session[3251]: Accepted password for admin from 10.30.1.21 port 34415 ssh2
+Jun 18 14:22:03 fl-shop01 exec: admin: mkdir -p /home/admin/.ssh
+Jun 18 14:22:30 fl-shop01 exec: admin: tee -a /home/admin/.ssh/authorized_keys
+Jun 18 14:23:12 fl-shop01 sshd-session[6046]: Accepted publickey for admin from 10.30.1.21 port 47936 ssh2: ED25519 SHA256:yRWMc4JQoHBeaaSH/yeWNpbvxJk58bXa+oYXuVpHS/u
+Jun 18 14:24:00 fl-shop01 exec: admin: sudo systemctl restart shop
+Jun 18 15:00:02 fl-nas01 sshd-session[6754]: Accepted publickey for till from 10.30.5.30 port 42087 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 18 15:00:03 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1815.tgz -C /var/spool/till .
+Jun 18 16:00:03 fl-nas01 sshd-session[1784]: Accepted publickey for till from 10.30.5.30 port 40347 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 18 16:00:04 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1816.tgz -C /var/spool/till .
+Jun 18 17:00:04 fl-nas01 sshd-session[7475]: Accepted publickey for till from 10.30.5.30 port 47626 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 18 17:00:05 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1817.tgz -C /var/spool/till .
+Jun 18 17:47:51 fl-nas01 sshd-session[3757]: Failed password for leif from 10.30.1.20 port 37744 ssh2
+Jun 18 17:48:02 fl-nas01 sshd-session[6951]: Failed password for leif from 10.30.1.20 port 55164 ssh2
+Jun 18 17:48:15 fl-nas01 sshd-session[2333]: Accepted password for leif from 10.30.1.20 port 49009 ssh2
+Jun 18 17:48:40 fl-nas01 exec: leif: ls /volume1/shop
+Jun 18 18:00:07 fl-nas01 sshd-session[2005]: Accepted publickey for till from 10.30.5.30 port 39371 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 18 18:00:08 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1818.tgz -C /var/spool/till .
+Jun 18 19:00:03 fl-nas01 sshd-session[5987]: Accepted publickey for till from 10.30.5.30 port 34525 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 18 19:00:04 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1819.tgz -C /var/spool/till .
+Jun 18 20:00:05 fl-nas01 sshd-session[4740]: Accepted publickey for till from 10.30.5.30 port 56086 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 18 20:00:06 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1820.tgz -C /var/spool/till .
+Jun 18 21:00:09 fl-nas01 sshd-session[9043]: Accepted publickey for till from 10.30.5.30 port 44368 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 18 21:00:10 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1821.tgz -C /var/spool/till .
+Jun 18 22:00:06 fl-nas01 sshd-session[1569]: Accepted publickey for till from 10.30.5.30 port 60722 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 18 22:00:07 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1822.tgz -C /var/spool/till .
+Jun 18 23:00:05 fl-nas01 sshd-session[5808]: Accepted publickey for till from 10.30.5.30 port 53961 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 18 23:00:06 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1823.tgz -C /var/spool/till .
+Jun 19 00:00:02 fl-nas01 sshd-session[5282]: Accepted publickey for till from 10.30.5.30 port 51992 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 19 00:00:03 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1900.tgz -C /var/spool/till .
+Jun 19 01:00:02 fl-nas01 sshd-session[5165]: Accepted publickey for till from 10.30.5.30 port 52390 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 19 01:00:03 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1901.tgz -C /var/spool/till .
+Jun 19 02:00:09 fl-nas01 sshd-session[4500]: Accepted publickey for till from 10.30.5.30 port 43903 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 19 02:00:10 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1902.tgz -C /var/spool/till .
+Jun 19 02:51:09 fl-shop01 sshd-session[3610]: Failed password for webadmin from 203.0.113.77 port 38184 ssh2
+Jun 19 02:51:11 fl-shop01 sshd-session[6129]: Failed password for webadmin from 203.0.113.77 port 60417 ssh2
+Jun 19 02:51:13 fl-shop01 sshd-session[3678]: Failed password for webadmin from 203.0.113.77 port 59916 ssh2
+Jun 19 02:51:17 fl-shop01 sshd-session[2640]: Failed password for webadmin from 203.0.113.77 port 41991 ssh2
+Jun 19 02:51:20 fl-shop01 sshd-session[4489]: Failed password for webadmin from 203.0.113.77 port 36235 ssh2
+Jun 19 02:51:22 fl-shop01 sshd-session[2750]: Failed password for webadmin from 203.0.113.77 port 44781 ssh2
+Jun 19 02:51:26 fl-shop01 sshd-session[941]: Failed password for webadmin from 203.0.113.77 port 57256 ssh2
+Jun 19 02:51:28 fl-shop01 sshd-session[6316]: Failed password for webadmin from 203.0.113.77 port 54284 ssh2
+Jun 19 02:51:31 fl-shop01 sshd-session[9754]: Failed password for webadmin from 203.0.113.77 port 35452 ssh2
+Jun 19 02:51:35 fl-shop01 sshd-session[9852]: Failed password for webadmin from 203.0.113.77 port 35301 ssh2
+Jun 19 02:51:38 fl-shop01 sshd-session[4625]: Failed password for webadmin from 203.0.113.77 port 45895 ssh2
+Jun 19 02:51:40 fl-shop01 sshd-session[1846]: Failed password for webadmin from 203.0.113.77 port 46690 ssh2
+Jun 19 02:51:43 fl-shop01 sshd-session[5288]: Failed password for webadmin from 203.0.113.77 port 38405 ssh2
+Jun 19 02:51:47 fl-shop01 sshd-session[1393]: Failed password for webadmin from 203.0.113.77 port 48077 ssh2
+Jun 19 02:51:51 fl-shop01 sshd-session[4235]: Failed password for webadmin from 203.0.113.77 port 35091 ssh2
+Jun 19 02:51:53 fl-shop01 sshd-session[4974]: Failed password for webadmin from 203.0.113.77 port 49205 ssh2
+Jun 19 02:51:56 fl-shop01 sshd-session[8271]: Failed password for webadmin from 203.0.113.77 port 45145 ssh2
+Jun 19 02:51:58 fl-shop01 sshd-session[3584]: Failed password for webadmin from 203.0.113.77 port 36705 ssh2
+Jun 19 02:52:00 fl-shop01 sshd-session[1033]: Failed password for webadmin from 203.0.113.77 port 41429 ssh2
+Jun 19 02:52:04 fl-shop01 sshd-session[8757]: Failed password for webadmin from 203.0.113.77 port 44006 ssh2
+Jun 19 02:52:06 fl-shop01 sshd-session[3388]: Failed password for webadmin from 203.0.113.77 port 37418 ssh2
+Jun 19 02:52:10 fl-shop01 sshd-session[8625]: Failed password for webadmin from 203.0.113.77 port 58561 ssh2
+Jun 19 02:52:12 fl-shop01 sshd-session[2189]: Failed password for webadmin from 203.0.113.77 port 33930 ssh2
+Jun 19 02:52:15 fl-shop01 sshd-session[9391]: Accepted password for webadmin from 203.0.113.77 port 57478 ssh2
+Jun 19 02:52:21 fl-shop01 exec: webadmin: id
+Jun 19 02:52:24 fl-shop01 exec: webadmin: cat /etc/passwd
+Jun 19 02:52:33 fl-shop01 exec: webadmin: ls -la /home/webadmin/.ssh
+Jun 19 02:52:47 fl-shop01 exec: webadmin: sh -c echo c3NoLWVkMjU1MTkgQUFBQUMzTnphQzFsWkRJMU5URTVBQUFBSWljSlJxTnJYL3JMNHFwRzR0eDNZQUc2K1BHU0FQSE5IZU0zV1FIcHZHOHggQ09SVkFORXthX2tleV9pc19hX3dheV9iYWNrfQ== | base64 -d >> /home/webadmin/.ssh/authorized_keys
+Jun 19 02:52:52 fl-shop01 exec: webadmin: history -c
+Jun 19 02:53:32 fl-shop01 sshd-session[1742]: Accepted publickey for webadmin from 203.0.113.77 port 34299 ssh2: ED25519 SHA256:SYLhJCekGC8SAytjE77qVp7CSDVYjtgzHXdp7hf8u99
+Jun 19 02:53:36 fl-shop01 exec: webadmin: uptime
+Jun 19 03:00:07 fl-nas01 sshd-session[4259]: Accepted publickey for till from 10.30.5.30 port 53850 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 19 03:00:08 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1903.tgz -C /var/spool/till .
+Jun 19 04:00:07 fl-nas01 sshd-session[2759]: Accepted publickey for till from 10.30.5.30 port 60850 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 19 04:00:08 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1904.tgz -C /var/spool/till .
+Jun 19 05:00:07 fl-nas01 sshd-session[8874]: Accepted publickey for till from 10.30.5.30 port 35242 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 19 05:00:08 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1905.tgz -C /var/spool/till .
+Jun 19 06:00:09 fl-nas01 sshd-session[3627]: Accepted publickey for till from 10.30.5.30 port 54428 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 19 06:00:10 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1906.tgz -C /var/spool/till .
+Jun 19 07:00:03 fl-nas01 sshd-session[5545]: Accepted publickey for till from 10.30.5.30 port 54314 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 19 07:00:04 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1907.tgz -C /var/spool/till .
+Jun 19 08:00:07 fl-nas01 sshd-session[1506]: Accepted publickey for till from 10.30.5.30 port 49093 ssh2: ED25519 SHA256:UPfQT6Y6RHcRyDJ3gUEP3tzYCDj4+6dfBeKtySWC5NM
+Jun 19 08:00:08 fl-nas01 exec: till: tar -czf /volume1/sales/sales-1908.tgz -C /var/spool/till .

@@ -1,0 +1,8 @@
+# Trivy settings for Chapter 13. Trivy reads trivy.yaml from the
+# folder you run it in. These two lines pin where it downloads its
+# vulnerability database and its configuration checks from: Aqua
+# Security's own registry, ghcr.io.
+db:
+  repository: ghcr.io/aquasecurity/trivy-db:2
+misconfiguration:
+  checks-bundle-repository: ghcr.io/aquasecurity/trivy-checks:2

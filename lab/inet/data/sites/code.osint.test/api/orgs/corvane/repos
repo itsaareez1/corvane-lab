@@ -1,0 +1,47 @@
+[
+  {
+    "name": "carrier-api-examples",
+    "full_name": "corvane/carrier-api-examples",
+    "owner": {
+      "login": "corvane"
+    },
+    "private": false,
+    "fork": false,
+    "description": "Sample code for carriers using the Corvane Partner API",
+    "language": "Python",
+    "html_url": "http://code.osint.test/corvane/carrier-api-examples",
+    "clone_url": "http://code.osint.test/corvane/carrier-api-examples.git",
+    "created_at": "2024-10-21T08:04:11Z",
+    "pushed_at": "2025-03-18T11:40:27+01:00"
+  },
+  {
+    "name": "tracking-widget",
+    "full_name": "corvane/tracking-widget",
+    "owner": {
+      "login": "corvane"
+    },
+    "private": false,
+    "fork": false,
+    "description": "Embeddable shipment tracking widget",
+    "language": "JavaScript",
+    "html_url": "http://code.osint.test/corvane/tracking-widget",
+    "clone_url": "http://code.osint.test/corvane/tracking-widget.git",
+    "created_at": "2023-05-09T12:00:41Z",
+    "pushed_at": "2023-05-09T14:00:41+02:00"
+  },
+  {
+    "name": "status-page",
+    "full_name": "corvane/status-page",
+    "owner": {
+      "login": "corvane"
+    },
+    "private": false,
+    "fork": false,
+    "description": "Static status page for portal and API",
+    "language": "HTML",
+    "html_url": "http://code.osint.test/corvane/status-page",
+    "clone_url": "http://code.osint.test/corvane/status-page.git",
+    "created_at": "2024-02-12T09:30:00Z",
+    "pushed_at": "2024-02-12T10:30:00+01:00"
+  }
+]

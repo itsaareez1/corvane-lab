@@ -1,0 +1,5 @@
+address,what sends from here
+10.10.90.33,Office mail (hosted mail service)
+10.10.90.49,Cold store alarms (cloud mail service)
+10.10.90.66,Newsletter (the web agency)
+10.10.90.96,Invoices (billing.example does our billing)

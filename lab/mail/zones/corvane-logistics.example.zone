@@ -1,0 +1,5 @@
+$ORIGIN corvane-logistics.example.
+$TTL 5
+@ IN SOA ns.lab.test. host.lab.test. ( 1 60 60 600 5 )
+@ IN NS ns.lab.test.
+@ IN A 198.51.100.77

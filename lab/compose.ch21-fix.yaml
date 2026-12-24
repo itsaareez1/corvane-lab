@@ -1,0 +1,13 @@
+# Chapter 21's practical lab: runs the shop, its live updates and the
+# Label Service with your fixed code from corvane-lab/scripts/ch21/work
+# (shop.py, shop_ws.py, labels/src). Use it on top of compose.ch21.yaml,
+# then start shop and labels again. Start without it to go back.
+# LAB ONLY.
+services:
+  shop:
+    volumes:
+      - ../scripts/ch21/work/shop.py:/srv/portal/shop.py:ro
+      - ../scripts/ch21/work/shop_ws.py:/srv/portal/shop_ws.py:ro
+  labels:
+    volumes:
+      - ../scripts/ch21/work/labels/src:/opt/labels/src:ro

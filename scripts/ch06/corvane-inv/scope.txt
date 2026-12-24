@@ -1,0 +1,4 @@
+# Networks corvane-inv may scan. One per line.
+# The Corvane lab only. Never add a network you don't have
+# written permission to test.
+10.10.0.0/16

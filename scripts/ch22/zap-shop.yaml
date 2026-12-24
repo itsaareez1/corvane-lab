@@ -1,0 +1,28 @@
+# ZAP automation plan: a baseline (passive) scan of the shop on the
+# test copy (Chapter 22, section 22.4). It follows links for up to a
+# minute and only looks at the answers; it sends no attacks.
+#   zaproxy -cmd -silent -autorun /root/ch22/zap-shop.yaml
+env:
+  contexts:
+    - name: shop
+      urls:
+        - https://portal.corvane.example/shop/
+  parameters:
+    failOnError: true
+    progressToStdout: false
+jobs:
+  - type: passiveScan-config
+    parameters:
+      maxAlertsPerRule: 10
+  - type: spider
+    parameters:
+      context: shop
+      maxDuration: 1
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 3
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /root/ch22/zap
+      reportFile: shop-baseline

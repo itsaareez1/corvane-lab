@@ -1,0 +1,17 @@
+{
+  "bindings": [
+    {"role": "roles/owner",
+     "members": ["user:tness@privatemail.example"]},
+    {"role": "roles/editor",
+     "members": [
+       "serviceAccount:204815163042-compute@developer.gserviceaccount.com",
+       "serviceAccount:route-sync@nordlast-routes.iam.gserviceaccount.com"
+     ]},
+    {"role": "roles/viewer",
+     "members": ["group:drivers@nordlast.example"]},
+    {"role": "roles/storage.objectViewer",
+     "members": ["allUsers"]}
+  ],
+  "etag": "BwYlabOnly00=",
+  "version": 1
+}

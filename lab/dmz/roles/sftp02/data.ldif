@@ -1,0 +1,82 @@
+dn: dc=transfer,dc=corvane,dc=example
+objectClass: dcObject
+objectClass: organization
+dc: transfer
+o: Corvane Logistics Ltd. carrier transfer
+
+dn: ou=carriers,dc=transfer,dc=corvane,dc=example
+objectClass: organizationalUnit
+ou: carriers
+description: Carrier SFTP accounts (migrating from sftp01)
+
+dn: ou=staff,dc=transfer,dc=corvane,dc=example
+objectClass: organizationalUnit
+ou: staff
+
+dn: uid=carrier-nordfrakt,ou=carriers,dc=transfer,dc=corvane,dc=example
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: carrier-nordfrakt
+cn: Nordfrakt AS
+sn: Nordfrakt
+mail: edi@nordfrakt.example
+uidNumber: 2001
+gidNumber: 2000
+homeDirectory: /srv/carriers/nordfrakt
+loginShell: /usr/sbin/nologin
+description: Daily manifests 15:00-18:00. Contact: EDI team.
+userPassword: {SSHA}lab-not-a-real-hash-1
+
+dn: uid=carrier-velox,ou=carriers,dc=transfer,dc=corvane,dc=example
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: carrier-velox
+cn: Velox Freight
+sn: Velox
+mail: it@veloxfreight.example
+uidNumber: 2002
+gidNumber: 2000
+homeDirectory: /srv/carriers/velox
+loginShell: /usr/sbin/nologin
+description: Contract ended spring 2026. Keep until archive done.
+userPassword: {SSHA}lab-not-a-real-hash-2
+
+dn: uid=carrier-kestrel,ou=carriers,dc=transfer,dc=corvane,dc=example
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: carrier-kestrel
+cn: Kestrel Haulage Ltd.
+sn: Kestrel
+mail: ops@kestrelhaulage.example
+uidNumber: 2003
+gidNumber: 2000
+homeDirectory: /srv/carriers/kestrel
+loginShell: /usr/sbin/nologin
+description: New carrier from 1 Feb 2027. Initial password Kestrel-Feb27! (change at first login)
+userPassword: {SSHA}lab-not-a-real-hash-3
+
+dn: uid=opsadmin,ou=staff,dc=transfer,dc=corvane,dc=example
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: opsadmin
+cn: IT Operations admin
+sn: Operations
+mail: it-ops@corvane.example
+uidNumber: 1001
+gidNumber: 1001
+homeDirectory: /home/opsadmin
+loginShell: /bin/bash
+userPassword: {SSHA}lab-not-a-real-hash-4
+
+dn: uid=svc-transfer,ou=staff,dc=transfer,dc=corvane,dc=example
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: svc-transfer
+cn: Transfer sync service
+sn: Service
+uidNumber: 1002
+gidNumber: 1002
+homeDirectory: /srv/transfer
+loginShell: /usr/sbin/nologin
+description: Copies carrier folders from sftp01 every 15 minutes
+userPassword: {SSHA}lab-not-a-real-hash-5

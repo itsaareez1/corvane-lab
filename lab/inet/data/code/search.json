@@ -1,0 +1,110 @@
+[
+ {
+  "name": "README.md",
+  "path": "README.md",
+  "repository": {
+   "full_name": "corvane/carrier-api-examples"
+  },
+  "html_url": "http://code.osint.test/corvane/carrier-api-examples/blob/main/README.md",
+  "text": "# Corvane Partner API examples\n\nSample code for carriers and customers using the Corvane Partner\nAPI. Ask your Corvane contact for an API key, then:\n\n    export PARTNER_API_KEY=cvk_test_<your sandbox key>\n    python3 python/track_shipment.py CV-1042-7781\n\nKeys starting cvk_test_ work against the sandbox only.\n\nRate limits: 600 requests a minute per key. Over the limit you get\nHTTP 429 with a Retry-After header.\n"
+ },
+ {
+  "name": "track.sh",
+  "path": "curl/track.sh",
+  "repository": {
+   "full_name": "corvane/carrier-api-examples"
+  },
+  "html_url": "http://code.osint.test/corvane/carrier-api-examples/blob/main/curl/track.sh",
+  "text": "#!/bin/sh\ncurl -s -H \"X-API-Key: $PARTNER_API_KEY\" \\\n    \"https://api.corvane.example/v1/shipments/$1\"\n"
+ },
+ {
+  "name": "track_shipment.py",
+  "path": "python/track_shipment.py",
+  "repository": {
+   "full_name": "corvane/carrier-api-examples"
+  },
+  "html_url": "http://code.osint.test/corvane/carrier-api-examples/blob/main/python/track_shipment.py",
+  "text": "import os\nimport sys\n\nimport requests\n\nBASE_URL = \"https://api.corvane.example/v1\"\nKEY = os.environ[\"PARTNER_API_KEY\"]\n\nr = requests.get(f\"{BASE_URL}/shipments/{sys.argv[1]}\",\n                 headers={\"X-API-Key\": KEY}, timeout=10)\nprint(r.json())\n"
+ },
+ {
+  "name": "README.md",
+  "path": "quickstart/README.md",
+  "repository": {
+   "full_name": "corvane/carrier-api-examples"
+  },
+  "html_url": "http://code.osint.test/corvane/carrier-api-examples/blob/main/quickstart/README.md",
+  "text": "# Quickstart\n\n    export PARTNER_API_KEY=cvk_test_<your sandbox key>\n    export CARRIER_ID=<your carrier id>\n    python3 quickstart.py\n"
+ },
+ {
+  "name": "quickstart.py",
+  "path": "quickstart/quickstart.py",
+  "repository": {
+   "full_name": "corvane/carrier-api-examples"
+  },
+  "html_url": "http://code.osint.test/corvane/carrier-api-examples/blob/main/quickstart/quickstart.py",
+  "text": "import os\n\nimport requests\n\nBASE_URL = os.environ.get(\"PARTNER_BASE_URL\",\n                          \"https://api.corvane.example/v1\")\nCARRIER = os.environ[\"CARRIER_ID\"]\nr = requests.get(f\"{BASE_URL}/carriers/{CARRIER}\",\n                 headers={\"X-API-Key\": os.environ[\"PARTNER_API_KEY\"]},\n                 timeout=10)\nprint(r.status_code, r.json())\n"
+ },
+ {
+  "name": "README.md",
+  "path": "README.md",
+  "repository": {
+   "full_name": "corvane/tracking-widget"
+  },
+  "html_url": "http://code.osint.test/corvane/tracking-widget/blob/main/README.md",
+  "text": "# Tracking widget\n\nAdd `<script src=\"widget.js\"></script>` and a `<div id=\"corvane-track\">`.\n"
+ },
+ {
+  "name": "widget.js",
+  "path": "widget.js",
+  "repository": {
+   "full_name": "corvane/tracking-widget"
+  },
+  "html_url": "http://code.osint.test/corvane/tracking-widget/blob/main/widget.js",
+  "text": "(function () {\n  var el = document.getElementById('corvane-track');\n  el.innerHTML = '<a href=\"https://portal.corvane.example/track\">Track your shipment</a>';\n})();\n"
+ },
+ {
+  "name": "index.html",
+  "path": "index.html",
+  "repository": {
+   "full_name": "corvane/status-page"
+  },
+  "html_url": "http://code.osint.test/corvane/status-page/blob/main/index.html",
+  "text": "<h1>Corvane service status</h1>\n<p>Portal: operational</p>\n<p>Partner API: operational</p>\n"
+ },
+ {
+  "name": "README.md",
+  "path": "README.md",
+  "repository": {
+   "full_name": "tverhoeven-dev/invoice-worker"
+  },
+  "html_url": "http://code.osint.test/tverhoeven-dev/invoice-worker/blob/main/README.md",
+  "text": "# invoice-worker\n\nNightly job that renders invoice PDFs and uploads them to S3.\nWritten for Corvane Logistics' customer portal, contract work 2026.\n"
+ },
+ {
+  "name": "requirements.txt",
+  "path": "requirements.txt",
+  "repository": {
+   "full_name": "tverhoeven-dev/invoice-worker"
+  },
+  "html_url": "http://code.osint.test/tverhoeven-dev/invoice-worker/blob/main/requirements.txt",
+  "text": "boto3==1.39.4\nPyMySQL==1.1.1\nweasyprint==65.1\n"
+ },
+ {
+  "name": "settings.py",
+  "path": "settings.py",
+  "repository": {
+   "full_name": "tverhoeven-dev/invoice-worker"
+  },
+  "html_url": "http://code.osint.test/tverhoeven-dev/invoice-worker/blob/main/settings.py",
+  "text": "import os\n\nAWS_REGION = \"eu-north-1\"\nAWS_ACCESS_KEY_ID = os.environ[\"AWS_ACCESS_KEY_ID\"]\nAWS_SECRET_ACCESS_KEY = os.environ[\"AWS_SECRET_ACCESS_KEY\"]\nS3_BUCKET = \"corvane-portal-invoices\"\n\nDB_HOST = \"portal-db.cq8xk2v7.eu-north-1.rds.amazonaws.com\"\nDB_USER = \"invoiceworker\"\nDB_NAME = \"portal\"\n"
+ },
+ {
+  "name": "worker.py",
+  "path": "worker.py",
+  "repository": {
+   "full_name": "tverhoeven-dev/invoice-worker"
+  },
+  "html_url": "http://code.osint.test/tverhoeven-dev/invoice-worker/blob/main/worker.py",
+  "text": "import boto3\n\nimport settings\n\ns3 = boto3.client(\n    \"s3\", region_name=settings.AWS_REGION,\n    aws_access_key_id=settings.AWS_ACCESS_KEY_ID,\n    aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY)\n\n\ndef upload(invoice_id, pdf_bytes):\n    s3.put_object(Bucket=settings.S3_BUCKET,\n                  Key=f\"invoices/{invoice_id}.pdf\", Body=pdf_bytes)\n"
+ }
+]

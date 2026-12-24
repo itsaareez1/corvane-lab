@@ -1,0 +1,5 @@
+#!/bin/bash
+# Run a command inside the tracking widget, as an intruder would.
+K="kubectl --kubeconfig /keys/pt-widget.yaml -n tracking"
+exec $K exec "$($K get pods -o name -l app=tracking \
+  --field-selector status.phase=Running | head -1)" -- "$@"

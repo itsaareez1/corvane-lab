@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Which protections does a program have? Looks at the file and at the
+program's own functions, not at the library's.   ./protections FILE..."""
+import re
+import subprocess
+import sys
+
+
+def out(*cmd):
+    return subprocess.run(cmd, capture_output=True, text=True).stdout
+
+
+print(f"{'':20}{'address':9}{'stack':9}{'guard':9}"
+      f"{'checked':9}{'landing':9}signed")
+for path in sys.argv[1:]:
+    arm = open(path, "rb").read(20)[18] == 183
+    x = "" if arm else "x86_64-linux-gnu-"
+    kind = "moves" if "DYN" in out(x + "readelf", "-h", path) else "fixed"
+    stack = "no code"
+    if "RWE" in re.search("GNU_STACK.*", out(x + "readelf", "-lW", path))[0]:
+        stack = "CODE"
+    own = {m[1] for m in re.finditer(
+        r"^\S+ [tT] (\S+)\t.*/(?:gate|fixed|lab|small|tagread)/", out(x + "nm", "-l", path),
+        re.M)}
+    code = {}
+    for block in out(x + "objdump", "-d", "--no-show-raw-insn",
+                     path).split("\n\n"):
+        m = re.match(r"\w+ <(\S+?)(?:\.cold)?>:", block)
+        if m and m[1] in own:
+            code[m[1]] = code.get(m[1], "") + block
+    n = len(code)
+    has = lambda pat: sum(bool(re.search(pat, c)) for c in code.values())
+    guard = f"{has('%fs:0x28|__stack_chk_guard')} of {n}"
+    checked = sum(len(re.findall(r"(?:call|bl)\s.*_chk(?:_fail)?>", c))
+                  - len(re.findall(r"__stack_chk_fail", c))
+                  for c in code.values())
+    landing = f"{has('endbr64|bti|paciasp')} of {n}"
+    signed = f"{has('paciasp')} of {n}" if arm else "-"
+    print(f"{path.removeprefix('bin/'):20}{kind:9}{stack:9}{guard:9}"
+          f"{checked:<9}{landing:9}{signed}")

@@ -1,0 +1,23 @@
+# w08: send the commit message to the team's channel.
+name: w08 commit to channel
+on:
+  push:
+    branches: ['**']
+env:
+  CI_TOKEN: ${{ github.token }}
+  NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+jobs:
+  post:
+    runs-on: self-hosted
+    steps:
+      - name: Check out
+        run: |
+          git clone -q \
+            "https://ci:$CI_TOKEN@git.lab.test/$GITHUB_REPOSITORY" .
+          git checkout -q "$GITHUB_SHA"
+      - name: Write the message
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: printf '%s\n' "$MSG" > message.txt
+      - name: Notify
+        run: sh ci/notify.sh "$(head -c 200 message.txt)"

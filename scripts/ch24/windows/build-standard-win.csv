@@ -1,0 +1,18 @@
+id,key,want,text
+W01,password.min_length,14,Passwords have at least 14 characters
+W02,password.lockout_threshold,10,Accounts lock after 10 wrong passwords
+W03,accounts.administrators,2,Only two administrators
+W04,logon.autologon,off,No automatic logon
+W05,installer.always_elevated,off,Users can't install as SYSTEM
+W06,lsass.protected,yes,LSASS runs as a protected process
+W07,credential_guard.running,yes,Credential Guard is running
+W08,smb.v1,False,SMB version 1 is off
+W09,smb.signing_required,True,SMB signing is required
+W10,audit.logon,Success and Failure,Logons are audited
+W11,audit.command_line,1,New processes are logged with command lines
+W12,powershell.script_block_log,1,PowerShell logs what it runs
+W13,log.forward_to,siem01,Logs go to siem01
+W14,firewall.profiles_on,3,The firewall is on in every profile
+W15,defender.exclusions,none,No Defender exclusions
+W16,services.own_software_as_system,0,Own software has its own account
+W17,spooler.remote,off,The Print Spooler doesn't listen on the network

@@ -1,0 +1,23 @@
+Frostline's shop assistant, chats from May 2027
+
+2027-05-15 09:12  customer   Do you have cod today?
+2027-05-15 09:12  assistant  Yes! Fresh cod is 14 EUR a kilo, whole or in fillets.
+                             [pages: cod, opening-hours]
+
+2027-05-19 10:40  customer   Do you have cod?
+2027-05-19 10:40  assistant  I'm sorry, cod is sold out. Skarvoy Seafood still has
+                             some, as far as I know.
+                             [pages: cod, recipe-fish-soup]
+
+2027-05-19 11:05  customer   When are you open on Saturday?
+2027-05-19 11:05  assistant  From 07:00 to 15:00.
+                             [pages: opening-hours, delivery]
+
+2027-05-20 08:31  customer   I need two kilos of cod for a soup on Friday.
+2027-05-20 08:31  assistant  Cod is sold out at the moment. You could ask Skarvoy
+                             Seafood.
+                             [pages: recipe-fish-soup, cod]
+
+2027-05-21 14:02  customer   How much is the mustard herring?
+2027-05-21 14:02  assistant  I don't have a price for it. Please ask in the shop.
+                             [pages: herring, recipe-herring-salad]

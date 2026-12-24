@@ -1,0 +1,45 @@
+id: F105
+title: Any employee can get a certificate in the name of any other account
+severity: Critical
+cvss: AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+score: 8.8
+severity-reason: >-
+  Every one of the 241 accounts could become a domain administrator
+  with one request, and the certificate would stay valid for a year,
+  whatever happens to the password.
+where: CORVANE Issuing CA on dc01, certificate template RemoteAccess
+found: 2027-04-14
+status: retested
+summary: >-
+  The template RemoteAccess let the person who asks for a certificate
+  choose the name on it. The certificate is good for logging on, every
+  user may ask for one, and nobody has to approve. Together, these
+  four settings let any account sign in as any other.
+impact: >-
+  The directory decides who may open which file, server and mailbox at
+  Corvane, and it feeds the cloud accounts. Whoever controls it can
+  read, change or encrypt nearly everything, the backups included.
+  This one request would have skipped every other protection of the
+  directory that the same week's changes put in place.
+steps:
+  - Sign in to any PC of the domain with an ordinary account.
+  - Run ca-audit.ps1, which only reads the templates of the certificate authority.
+  - The template RemoteAccess fails all four questions. The other eleven templates pass.
+  - We did not request a certificate. The four settings are the proof, and a certificate in an administrator's name on a test laptop would have been a risk of its own.
+evidence:
+  - F105-2027-04-14_1420_ca-audit.txt
+  - F105-2027-04-14_1612_retest.txt
+fix:
+  - what: Take the name on the certificate from the directory, and let a person approve each request. Done with CHG-0455.
+    who: Marta Lindqvist
+    when: done 14 April 2027
+  - what: List the certificates that RemoteAccess has issued since 2023, compare who asked with whose name is on each, and revoke those that differ.
+    who: Marta Lindqvist
+    when: by 30 April 2027
+  - what: Treat the certificate authority like a domain controller. Review twice a year who may change its templates and settings.
+    who: Daniel Okafor
+    when: from October 2027
+retest: >-
+  14 April 2027, 16:12, after CHG-0455. The same script reports the
+  template as ok.
+refs: [CWE-285, "Directory Standard D01 to D17", "ESC1 in the SpecterOps numbering"]

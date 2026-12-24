@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+  <!-- lab_ca stands in for a public certificate authority -->
+  <domain-config cleartextTrafficPermitted="false">
+    <domain includeSubdomains="false">app.corvane.example</domain>
+    <trust-anchors>
+      <certificates src="@raw/lab_ca"/>
+    </trust-anchors>
+    <pin-set expiration="2028-04-30">
+      <pin digest="SHA-256">@PIN_SERVER@</pin>
+      <pin digest="SHA-256">@PIN_SPARE@</pin>
+    </pin-set>
+  </domain-config>
+</network-security-config>

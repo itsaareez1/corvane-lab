@@ -1,0 +1,69 @@
+# Emulation plan "Tin Heron", version 0.1: the model answer to Part B
+# of Chapter 36's practical lab. A plan on paper. It hasn't been played.
+# Behavior taken from MITRE ATT&CK group G0139 (TeamTNT).
+name: Tin Heron 0.1
+question: Could somebody mine coins on our servers for weeks?
+group: G0139
+where: the exercise network 10.10.94.0/24, and nowhere else
+when: not yet set
+control: [Daniel Okafor, Marta Lindqvist]
+stop_word: LIGHTHOUSE
+never: [a real miner runs, a server is slowed for more than a minute]
+entry:
+  id: H0
+  name: Log in over an exposed remote service
+  technique: T1133
+  tactic: initial-access
+  why: The group comes in through remote services that are exposed
+  sample: "jump01 sshd-session: Accepted password for tidewell from
+    10.10.94.99 port 50000 ssh2"
+steps:
+- id: H1
+  name: See how strong the machine is
+  technique: T1082
+  tactic: discovery
+  why: A miner wants processors. The group looks first
+  run: nproc; uname -m; free -m
+  sample: "jump01 exec: tidewell: nproc"
+- id: H2
+  name: See what else runs here
+  technique: T1057
+  tactic: discovery
+  why: The group looks for other miners and for security tools
+  run: ps -eo user,comm --sort=-pcpu | head
+  sample: "jump01 exec: tidewell: ps -eo user,comm --sort=-pcpu"
+- id: H3
+  name: Look for private keys
+  technique: T1552.004
+  tactic: credential-access
+  why: The group collects SSH keys to spread
+  run: grep -rls "PRIVATE KEY" /opt /srv /home 2>/dev/null
+  sample: "jump01 exec: tidewell: grep -rls PRIVATE KEY /opt /srv /home"
+- id: H4
+  name: Log in to the file server with the key
+  technique: T1021.004
+  tactic: lateral-movement
+  why: The group moves from server to server with SSH
+  run: ssh $K svc-copy@file01 'id -un'
+  sample: "file01 sshd-session: Accepted publickey for svc-copy from
+    10.10.94.5 port 50000 ssh2"
+- id: H5
+  name: Add a key of our own, to come back
+  technique: T1098.004
+  tactic: persistence
+  why: The group adds its own key to authorized_keys
+  run: |
+    ssh $K svc-copy@file01 'cat >> .ssh/authorized_keys' \
+      < exercise-TH.pub
+  clean: |
+    ssh $K svc-copy@file01 \
+      'sed -i /exercise-TH/d .ssh/authorized_keys'
+  sample: "file01 files: written /home/svc-copy/.ssh/authorized_keys"
+- id: H6
+  name: Keep one processor busy for a minute
+  technique: T1496.001
+  tactic: impact
+  why: Stands in for the miner. It computes checksums of nothing
+  run: ssh $K svc-copy@file01 'timeout 60 sha256sum /dev/zero'
+  sample: "file01 exec: svc-copy: timeout 60 sha256sum /dev/zero"
+  source: ours

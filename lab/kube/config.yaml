@@ -1,0 +1,7 @@
+disable: [traefik, servicelb, metrics-server, local-storage,
+  gateway-api-crd]
+flannel-backend: host-gw
+flannel-iface: eth0
+node-name: kube01
+node-ip: 10.10.92.10
+tls-san: [kube01.corvane.example]

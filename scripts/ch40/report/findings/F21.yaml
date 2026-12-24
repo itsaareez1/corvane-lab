@@ -1,0 +1,47 @@
+id: F21
+title: Any customer can export any other customer's shipments
+severity: High
+cvss: AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
+score: 6.5
+severity-reason: >-
+  The score counts one system and one kind of loss. It can't know that
+  customer numbers run in sequence, so that one account reads the
+  shipments of all customers, or that delivery notes hold gate codes.
+where: portal.corvane.example, GET /api/export (portal 2.14.2, test copy)
+found: 2027-03-16
+status: retested
+summary: >-
+  The export of shipments took the customer's number from the request
+  and didn't compare it with the account that asked. A signed-in user
+  of one company could download every shipment of another by changing
+  one number in the address.
+impact: >-
+  A shipment record holds places, dates, carriers and the carrier's
+  notes. With 410 companies on the portal and numbers that run in
+  sequence, one customer account was enough to copy all of them: a
+  competitor's routes and volumes, and delivery notes that in places
+  hold gate and key-safe codes. Corvane's contracts promise each
+  customer that others can't see its data.
+steps:
+  - Sign in to the portal as a user of Pentest Company A (customer 90001).
+  - Request /api/export?format=csv and note that the file is named after the customer number and that its first column is customer_id.
+  - Request /api/export?format=csv&customer_id=90002. The answer is the five shipments of Pentest Company B.
+  - Sign in as a user of Company B and compare. The shipments are the same.
+  - We stopped at 90002. The other customers in the test copy are altered copies of real ones and were out of bounds.
+evidence:
+  - F21-2027-03-16_1449_export-90002.txt
+  - F21-2027-03-18_0825_retest.txt
+fix:
+  - what: Take the customer number from the signed-in session and ignore the one in the request. Done in release 2.15.0-rc1.
+    who: Priya Nandakumar
+    when: done 17 March 2027
+  - what: Add a test to the pipeline that asks for another company's export and expects a refusal, so that the flaw can't come back unnoticed.
+    who: Priya Nandakumar
+    when: with the next release
+  - what: Search the access log of production for export requests whose customer_id differs from the session's company, back to the release of 2.14.
+    who: Daniel Okafor
+    when: by 31 March 2027
+retest: >-
+  18 March 2027, release 2.15.0-rc1 on the test copy. A user of
+  Company B who asks for Company A's export gets Company B's own.
+refs: [CWE-639, "OWASP Top 10:2025 A01", "Threat T4 of the portal's threat model"]

@@ -1,0 +1,10 @@
+# Who asked for what. Secrets: that they were read, never what they say.
+apiVersion: audit.k8s.io/v1
+kind: Policy
+omitStages: [RequestReceived]
+rules:
+  - level: Metadata
+    resources: [{group: "", resources: [secrets, pods/exec]}]
+  - level: Metadata
+    verbs: [create, update, patch, delete]
+  - level: None

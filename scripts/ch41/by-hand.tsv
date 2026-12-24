@@ -1,0 +1,4 @@
+# Corrections by a person to the rules' first pass.
+# In a column: a list replaces the rules' controls; = keeps them;
+# - means none; +x y adds to them. The reason is not optional.
+# id	iso	pci	csf	why

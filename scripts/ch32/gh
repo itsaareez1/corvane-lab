@@ -1,0 +1,28 @@
+#!/bin/bash
+# Ghidra without its windows.
+#   ./gh open FILE                 import and analyze, list the functions
+#   ./gh list FILE                 list the functions again
+#   ./gh c FILE FUNCTION...        show functions as C (address or name)
+#   ./gh name FILE ADDRESS=NAME... rename functions, and keep the names
+#   ./gh f FILE ADDRESS...         a function starts here: make it one
+cd "$(dirname "$0")" || exit
+export JAVA_HOME=/opt/re/java
+what=$1 file=$2; shift 2
+mkdir -p project
+run() {
+  rm -f /tmp/ghidra.out
+  /opt/re/ghidra/support/analyzeHeadless project box -scriptPath ghidra \
+    -log /tmp/ghidra.log -scriptlog /tmp/ghidra.log "$@" \
+    > /tmp/ghidra.txt 2>&1 || { tail -5 /tmp/ghidra.txt; exit 1; }
+  [ -f /tmp/ghidra.out ] && cat /tmp/ghidra.out
+}
+old=(-process "$(basename "$file")" -noanalysis)
+case $what in
+  open) run -import "$file" -overwrite -postScript Functions.java ;;
+  list) run "${old[@]}" -readOnly -postScript Functions.java ;;
+  c) run "${old[@]}" -readOnly -postScript Decompile.java "$@" ;;
+  name) run "${old[@]}" -postScript Names.java "$@"
+        echo "$# renamed" ;;
+  f) run "${old[@]}" -postScript Create.java "$@"
+     echo "$# created" ;;
+esac

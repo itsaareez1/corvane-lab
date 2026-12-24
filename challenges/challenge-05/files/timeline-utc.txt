@@ -1,0 +1,20 @@
+# corvane-win01, 18 December 2026. Selected events from all four logs, oldest first (times UTC)
+# Times without a Z are the server's local time, which is UTC.
+
+Time (UTC)   Id Log
+----------   -- ---
+18:43:24   4625 Security
+18:43:26   4625 Security
+18:43:28   4625 Security
+18:43:30   4625 Security
+18:43:32   4720 Security
+18:43:32   4732 Security
+18:43:32     13 Sysmon
+18:43:32   4688 Security
+18:43:33   7045 System
+18:43:33     13 Sysmon
+18:43:33     11 Sysmon
+18:43:33     11 Sysmon
+18:43:33   1116 Windows Defender
+18:43:34      3 Sysmon
+18:43:46   1117 Windows Defender

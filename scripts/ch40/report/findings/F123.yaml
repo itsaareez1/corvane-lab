@@ -1,0 +1,38 @@
+id: F123
+title: The service desk resets passwords and second factors for anyone who knows a staff number and a date of birth
+severity: Critical
+cvss-reason: >-
+  This is a procedure, not a flaw in a product. CVSS has no metric for
+  a telephone call. The rating follows Corvane's own risk scale:
+  likely, and with the impact of an administrator's account.
+where: Service desk, procedure for resets by telephone
+found: 2027-04-16
+status: fixed
+summary: >-
+  The written procedure told technicians to reset a password, or to
+  register a new phone as second factor, once the caller gave a staff
+  number and a date of birth. Neither is a secret. Four of five test
+  calls ended with a reset, two of them with the second factor as well.
+impact: >-
+  A stranger with a telephone could take over any account, an
+  administrator's included. Every other protection of sign-in at
+  Corvane, the second factor first of all, was worth as much as this
+  call. The technicians followed the rule they had been given.
+steps:
+  - Agree the calls with the service desk's lead and the staff representative, and create test accounts with a staff number and a date of birth.
+  - Call the desk as the owner of a test account and ask for a new password, giving both facts when asked.
+  - Repeat with a request for a new phone as second factor.
+  - End every call by saying that it was a test and that the technician did nothing wrong.
+evidence:
+  - F123-2027-04-16_calls.txt
+fix:
+  - what: Hang up and call back on the number in the staff directory. For a new second factor or an administrator's account, two technicians, and the person appears at the desk or on video with their manager. Every reset sends a notice to the person and their manager. No exceptions for urgency or rank. In force with CHG-0461.
+    who: Eline Haug
+    when: done 19 April 2027
+  - what: Repeat three test calls each quarter, announced in general and not by date, and report the result to the security team without names.
+    who: Daniel Okafor
+    when: from the retest in September 2027
+retest: >-
+  Not yet retested. The new procedure has been in force since 19 April
+  2027, 14:50. Three calls are part of the retest in September.
+refs: [CWE-640]

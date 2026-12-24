@@ -1,0 +1,38 @@
+# Words that a board member shouldn't have to know. One per line.
+# plain.py looks for them in an executive summary, whatever the case.
+active directory
+api
+authentication
+authorization
+bucket
+certificate template
+cluster
+credential
+cvss
+cve
+deserialization
+domain admin
+domain controller
+endpoint
+exploit
+firewall rule
+hash
+idor
+injection
+kerberos
+kubernetes
+lateral movement
+ldap
+mfa
+payload
+privilege
+remote code execution
+root
+segmentation
+session
+siem
+ssrf
+token
+vulnerability
+xss
+vulnerabilities

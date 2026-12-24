@@ -1,0 +1,15 @@
+# start   2026-12-18T14:31:40Z
+# host    kali 10.10.99.10 10.10.20.99 
+# command nmap -sV -p 22 -n 10.10.20.22
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-18 14:31 +0000
+Nmap scan report for 10.10.20.22
+Host is up (0.000040s latency).
+
+PORT   STATE SERVICE VERSION
+22/tcp open  ssh     OpenSSH 10.0p2 Debian 7+deb13u4 (protocol 2.0)
+MAC Address: 32:46:63:87:E9:0E (Unknown)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 0.18 seconds
+# end     2026-12-18T14:31:40Z exit 0

@@ -1,0 +1,77 @@
+# Tabletop exercise "The Night of the Gull".
+# A made-up night at Corvane Logistics. Change names and times to fit
+# your own organization. Nothing here touches a computer.
+title: The Night of the Gull
+rules:
+- Nobody is tested. The plan is tested.
+- Answer as yourself, with what you'd really have at that hour.
+- Saying "I don't know" is a result. Write it down.
+- No solving. Note the gap and move on.
+injects:
+- at: Saturday 02:10
+  text: >-
+    The SIEM raises an alarm, level Critical: the warehouse system has
+    stopped. It is sent to the mailbox of the security team.
+  ask:
+  - Who sees this alarm now?
+  - How long until a person knows?
+  good: A named person on call gets a call or a text within minutes.
+- at: Saturday 02:25
+  text: >-
+    The night shift lead of Warehouse 1 calls Sam on his private phone.
+    The scanners say "no pick list". The belts stand still. From 05:00,
+    fourteen trucks are expected.
+  ask:
+  - Whom does Sam call next?
+  - Where is that number written, in a place that works tonight?
+  good: A printed phone list, or one on a system outside the network.
+- at: Saturday 03:05
+  text: >-
+    Marta logs in from home. On the file server every pick list has a
+    new ending, and each folder holds a text file that asks Corvane to
+    get in touch.
+  ask:
+  - Who may disconnect the file server? A warehouse? Everything?
+  - Does that person know it, and is it written down?
+  good: The right to disconnect is given in advance, in writing.
+- at: Saturday 03:40
+  text: >-
+    The backup server answers, but the last three backups of the
+    dispatch share are gone.
+  ask:
+  - Which copy can't be reached from the network?
+  - When was a restore last tried, and how long did it take?
+  good: An offline copy, and a restore that was timed this year.
+- at: Saturday 05:30
+  text: >-
+    The first trucks are at the gate. The portal shows every shipment as
+    "in the warehouse". Customer service opens at 09:00.
+  ask:
+  - Can a warehouse work on paper? For how many hours?
+  - What do customers hear, from whom, and who has written it?
+  good: A paper routine that was practiced, and prepared messages.
+- at: Saturday 08:15
+  text: >-
+    The text file says that 38 GB were copied before the files were
+    changed, among them customers' addresses.
+  ask:
+  - Is this a personal data breach? Who decides that?
+  - By when must the authority be told, and who else has a right to
+    know?
+  good: A named person owns the 72-hour clock and the list of contacts.
+- at: Saturday 11:00
+  text: >-
+    A journalist calls the switchboard. A website of the gang lists
+    Corvane, with a countdown of six days.
+  ask:
+  - Who speaks for Corvane today?
+  - Who decides about paying, and on whose advice?
+  good: One speaker. The decision and its advisers are named in advance.
+- at: Monday 08:00
+  text: >-
+    The supplier of the warehouse system confirms that the first login
+    came with its account.
+  ask:
+  - In which order do the systems come back?
+  - What must be true before a server goes back on the network?
+  good: A written order of recovery, with a check before each step.

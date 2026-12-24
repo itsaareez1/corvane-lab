@@ -1,0 +1,25 @@
+title: A server fetches a file into a temporary folder
+id: 6d0c1b5e-3f0a-4c53-9a44-2b1f6a7e3701
+status: experimental
+description: curl or wget writes below /tmp or /dev/shm on a server.
+author: Corvane security team
+date: 2027-06-03
+tags:
+  - attack.command-and-control
+  - attack.t1105
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  tool:
+    CommandLine|startswith:
+      - 'curl '
+      - 'wget '
+  place:
+    CommandLine|contains:
+      - '/tmp/'
+      - '/dev/shm/'
+  condition: tool and place
+falsepositives:
+  - An administrator who fetches an installer by hand
+level: medium

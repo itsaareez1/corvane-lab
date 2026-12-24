@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- public id of the floor plan service, works only for this app -->
+  <string name="floorplan_id">pk-floorplan-corvane-dock</string>
+</resources>

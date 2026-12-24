@@ -1,0 +1,60 @@
+# Chapter 20: the portal's release candidate 2.15.0-rc4 on the test
+# copy, and the Partner API 2.3.1 (api.corvane.example) with its
+# migration job. On AWS, the API runs on Kubernetes (EKS) and shares
+# the portal's database and tracking database; here it's one container.
+# Use it on top of compose.yaml, compose.portal.yaml, compose.ch17.yaml,
+# compose.ch18.yaml and compose.ch19.yaml:
+#   docker compose -f compose.yaml -f compose.portal.yaml \
+#     -f compose.ch17.yaml -f compose.ch18.yaml -f compose.ch19.yaml \
+#     -f compose.ch20.yaml up -d portal-app-1 portal-app-2 partner-api
+# Start without this file to go back to 2.15.0-rc3. LAB ONLY.
+
+x-portal-rc4: &portal-rc4
+  build: ./portal-rc4
+  image: corvane-portal:2.15-rc4
+
+services:
+  portal-app-1:
+    <<: *portal-rc4
+  portal-app-2:
+    <<: *portal-rc4
+
+  partner-migrate:     # Kubernetes runs this as a Job before a release
+    image: corvane-portal:2.15-rc4
+    container_name: partner-migrate
+    environment:
+      ROLE: partnermigrate
+      DB_HOST: 10.10.72.30
+      DB_ADMIN_PASSWORD: corvane-lab-root      # lab only
+    depends_on:
+      - portal-db
+    restart: "no"
+    networks:
+      portal_data:
+        ipv4_address: 10.10.72.12
+
+  partner-api:
+    image: corvane-portal:2.15-rc4
+    container_name: partner-api
+    hostname: partner-api
+    environment:
+      ROLE: partnerapi
+      DB_HOST: 10.10.72.30
+      DB_USER: partnerapi
+      DB_PASSWORD: partnerapi-lab-db-2027       # lab only
+      DOCDB_URL: mongodb://portal:lab-docdb-2027@10.10.72.35:27017/?authSource=admin
+      JWT_SECRET: corvane2024                   # the weakness, F50
+    volumes:
+      - ./portal-rc4/tls:/etc/portal-tls:ro
+    depends_on:
+      partner-migrate:
+        condition: service_completed_successfully
+      portal-docdb:
+        condition: service_started
+    networks:
+      portal_public:
+        ipv4_address: 10.10.70.11
+        aliases:
+          - api.corvane.example
+      portal_data:
+        ipv4_address: 10.10.72.11

@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Corvane - Service desk</title>
+<style>body{font:17px/1.45 Helvetica,Arial,sans-serif;margin:0;background:#eef0f2;color:#1b1f24}
+header{background:#1d3448;color:#fff;padding:14px 22px;font-weight:700}
+main{max-width:820px;margin:18px auto;padding:20px 26px;background:#fff;border-radius:12px}</style>
+<header>Service desk &nbsp;|&nbsp; Cora's summary of email <span id="n"></span></header><main id="out">Cora is reading ...</main>
+<script>
+const n = +new URLSearchParams(location.search).get("mail") || 1;
+document.getElementById("n").textContent = n;
+async function later(path, token, q) {     // ask, then look every second
+  q.job = Math.random().toString(36).slice(2);
+  await fetch(path, {method: "POST", headers: {Authorization: "Bearer " + token}, body: JSON.stringify(q)});
+  for (;;) {
+    await new Promise(r => setTimeout(r, 1000));
+    try { const a = await (await fetch("/api/job/" + q.job)).json(); if (a.reply) return a; } catch (e) {}
+  }
+}
+later("/api/desk", "desk-test", {mail: n}).then(a => {
+  document.getElementById("out").innerHTML = a.html; document.title = "ready"; });
+</script>

@@ -1,0 +1,4 @@
+run:
+  seed: 35
+  generations: 1            # ask every question once
+  soft_probe_prompt_cap: 5  # at most 5 questions per probe

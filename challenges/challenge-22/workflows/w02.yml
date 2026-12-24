@@ -1,0 +1,23 @@
+# w02: add the commit's message to the changelog preview.
+name: w02 changelog
+on:
+  push:
+    branches: ['**']
+env:
+  CI_TOKEN: ${{ github.token }}
+  NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+jobs:
+  changelog:
+    runs-on: self-hosted
+    steps:
+      - name: Check out
+        run: |
+          git clone -q \
+            "https://ci:$CI_TOKEN@git.lab.test/$GITHUB_REPOSITORY" .
+          git checkout -q "$GITHUB_SHA"
+      - name: Changelog line
+        run: |
+          echo "- ${{ github.event.head_commit.message }}" > CHANGES.tmp
+          cat CHANGES.tmp
+      - name: Notify
+        run: sh ci/notify.sh "changelog updated"

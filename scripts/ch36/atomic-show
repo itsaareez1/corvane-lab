@@ -1,0 +1,9 @@
+#!/bin/bash
+# atomic-show T1087.001 [N]: read Atomic Red Team's tests for a
+# technique, or the details of test number N. It only reads. To run a
+# test you'd leave out the -Show options, and you'd need permission.
+if [ -n "$2" ]; then show="-ShowDetails -TestNumbers $2"
+else show="-ShowDetailsBrief"; fi
+pwsh -NoLogo -NoProfile -Command "Import-Module Invoke-AtomicRedTeam
+  Invoke-AtomicTest $1 $show -PathToAtomicsFolder /opt/atomics" |
+  grep -v "^PathToAtomicsFolder" | cat -s

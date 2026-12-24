@@ -1,0 +1,4 @@
+# Corvane's network rules for the supplier's tunnel, 4 June 2027.
+alert http $HOME_NET any -> any any (msg:"CORVANE a server fetches a script over HTTP"; flow:established,to_server; http.method; content:"GET"; http.uri; content:".sh"; endswith; sid:3700001; rev:1;)
+alert http $HOME_NET any -> any any (msg:"CORVANE curl on a server talks HTTP"; flow:established,to_server; http.user_agent; content:"curl/"; startswith; sid:3700002; rev:1;)
+alert tcp any any -> $HOME_NET 22 (msg:"CORVANE ten SSH connections in a minute from one address"; flow:to_server; flags:S; threshold:type threshold, track by_src, count 10, seconds 60; sid:3700003; rev:1;)

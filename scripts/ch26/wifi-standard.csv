@@ -1,0 +1,9 @@
+id,requirement
+W01,Every network is encrypted
+W02,"AES only: no WPA, no TKIP"
+W03,Management frames are protected (PMF)
+W04,"A shared passphrase has 20 characters or more"
+W05,WPS is off
+W06,"Staff log in with a certificate, not a password"
+W07,Devices on shared networks can't reach each other
+W08,No network relies on a hidden name

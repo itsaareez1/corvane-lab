@@ -1,0 +1,80 @@
+dn: dc=dispatch,dc=lab,dc=test
+objectClass: dcObject
+objectClass: organization
+dc: dispatch
+o: Dispatch desk practice directory (lab only)
+
+dn: cn=dispatch-app,dc=dispatch,dc=lab,dc=test
+objectClass: simpleSecurityObject
+objectClass: organizationalRole
+cn: dispatch-app
+description: The check-in app's service account
+userPassword: lab-dispatch-app-1
+
+dn: ou=drivers,dc=dispatch,dc=lab,dc=test
+objectClass: organizationalUnit
+ou: drivers
+
+dn: uid=nordfrakt-01,ou=drivers,dc=dispatch,dc=lab,dc=test
+objectClass: inetOrgPerson
+uid: nordfrakt-01
+cn: Jonas Lie
+sn: Lie
+o: Nordfrakt AS
+employeeNumber: 362868
+
+dn: uid=nordfrakt-02,ou=drivers,dc=dispatch,dc=lab,dc=test
+objectClass: inetOrgPerson
+uid: nordfrakt-02
+cn: Sara Vik
+sn: Vik
+o: Nordfrakt AS
+employeeNumber: 794363
+
+dn: uid=skagen-01,ou=drivers,dc=dispatch,dc=lab,dc=test
+objectClass: inetOrgPerson
+uid: skagen-01
+cn: Mette Holm
+sn: Holm
+o: Skagen Linjer
+employeeNumber: 131788
+
+dn: uid=brenner-01,ou=drivers,dc=dispatch,dc=lab,dc=test
+objectClass: inetOrgPerson
+uid: brenner-01
+cn: Lukas Kern
+sn: Kern
+o: Brenner Transport
+employeeNumber: 085021
+
+dn: uid=brenner-02,ou=drivers,dc=dispatch,dc=lab,dc=test
+objectClass: inetOrgPerson
+uid: brenner-02
+cn: Eva Brandt
+sn: Brandt
+o: Brenner Transport
+employeeNumber: 898792
+
+dn: uid=fleet-07,ou=drivers,dc=dispatch,dc=lab,dc=test
+objectClass: inetOrgPerson
+uid: fleet-07
+cn: Tom Ashby
+sn: Ashby
+o: Corvane Fleet
+employeeNumber: 978916
+
+dn: uid=fleet-12,ou=drivers,dc=dispatch,dc=lab,dc=test
+objectClass: inetOrgPerson
+uid: fleet-12
+cn: Hana Novak
+sn: Das
+o: Corvane Fleet
+employeeNumber: 091072
+
+dn: uid=pentest-driver,ou=drivers,dc=dispatch,dc=lab,dc=test
+objectClass: inetOrgPerson
+uid: pentest-driver
+cn: Pentest Driver
+sn: Driver
+o: Pentest Carrier (test account)
+employeeNumber: 731942

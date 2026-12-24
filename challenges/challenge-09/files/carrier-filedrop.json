@@ -1,0 +1,1283 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "Carrier file drop",
+    "owner": "Marta Lindqvist",
+    "description": "sftp01 and the manifest import. First draft for review.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [
+      {
+        "name": "A colleague at your firm"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Carrier file drop",
+        "diagramType": "STRIDE",
+        "placeholder": "",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 20,
+              "y": 40
+            },
+            "size": {
+              "width": 260,
+              "height": 760
+            },
+            "attrs": {
+              "label": {
+                "text": "Internet"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "4684af0f-ebf4-5238-a7ac-372e3b1ddb3b",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Internet",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 360,
+              "y": 40
+            },
+            "size": {
+              "width": 320,
+              "height": 520
+            },
+            "attrs": {
+              "label": {
+                "text": "Corvane DMZ"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "eb929358-68b0-5c1c-be9a-55685e074e21",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Corvane DMZ",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 760,
+              "y": 40
+            },
+            "size": {
+              "width": 300,
+              "height": 520
+            },
+            "attrs": {
+              "label": {
+                "text": "Corvane servers network"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "0e44c5bd-0078-590b-8e9f-3b29b195c174",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Corvane servers network",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 360,
+              "y": 620
+            },
+            "size": {
+              "width": 320,
+              "height": 180
+            },
+            "attrs": {
+              "label": {
+                "text": "Microsoft 365"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "9389d87d-3d3a-5a72-9efe-588574f82c90",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "Microsoft 365",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 70,
+              "y": 90
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Nordfrakt"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "3acf55fc-4fa4-571a-a3f3-0834a640b039",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Nordfrakt",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 70,
+              "y": 300
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Velox Freight"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "f6334e4f-ddc8-5641-93b4-481408a51e3a",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Velox Freight",
+              "description": "",
+              "outOfScope": true,
+              "reasonOutOfScope": "Velox stopped working with Corvane in spring 2026",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 70,
+              "y": 500
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Uptime monitor"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "a6eadb7d-74e2-5ce3-8c5a-7235e7982a75",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Uptime monitor",
+              "description": "",
+              "outOfScope": true,
+              "reasonOutOfScope": "Run by the monitoring vendor",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 450,
+              "y": 120
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "sftp01 (OpenSSH)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "c696641c-b08e-5eff-9e5e-8cf83b36416c",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Process",
+              "name": "sftp01 (OpenSSH)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "7887a7e0-a3b9-53bd-8909-cd996eb9d244",
+                  "number": 1,
+                  "title": "Password guessing against carrier accounts",
+                  "type": "Spoofing",
+                  "severity": "High",
+                  "status": "Open",
+                  "score": "",
+                  "description": "Carrier accounts use passwords only.",
+                  "mitigation": "Keys for carriers; PerSourcePenalties.",
+                  "modelType": "STRIDE",
+                  "new": false
+                },
+                {
+                  "id": "9d02d382-80ed-5cc1-8283-ec798b9477a4",
+                  "number": 2,
+                  "title": "Carrier gets a shell",
+                  "type": "Elevation of privilege",
+                  "severity": "High",
+                  "status": "Open",
+                  "score": "",
+                  "description": "Carrier accounts have /bin/bash as their shell.",
+                  "mitigation": "internal-sftp with ChrootDirectory.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 435,
+              "y": 330
+            },
+            "size": {
+              "width": 170,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Manifest folders"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "11b09966-7fa2-5821-896a-862c6b03b5ab",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Store",
+              "name": "Manifest folders",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "9372134d-8404-57e2-a717-3c8ad57c2e66",
+                  "number": 3,
+                  "title": "Carriers read each other's manifests",
+                  "type": "Information disclosure",
+                  "severity": "High",
+                  "status": "Open",
+                  "score": "",
+                  "description": "Shared group and default umask.",
+                  "mitigation": "One folder per carrier, mode 0750.",
+                  "modelType": "STRIDE",
+                  "new": false
+                },
+                {
+                  "id": "1756102a-8235-5768-ab2a-ea64b7ada319",
+                  "number": 5,
+                  "title": "Manifest changed before import",
+                  "type": "Tampering",
+                  "severity": "Medium",
+                  "status": "Open",
+                  "score": "",
+                  "description": "Anyone in the carriers group can overwrite.",
+                  "mitigation": "Import checks a SHA-256 the carrier sends.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": 840,
+              "y": 120
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "manifest-import"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "id": "e1fbf4c6-6d0a-50c7-b955-4080987c9382",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Process",
+              "name": "manifest-import",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 830,
+              "y": 360
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Warehouse system (WMS)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "9972d721-e91b-5940-86c0-7c9d01f28cdb",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Warehouse system (WMS)",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 435,
+              "y": 690
+            },
+            "size": {
+              "width": 170,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Ops mailbox"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "id": "243fafcb-3252-5f74-91b6-5e0382280150",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Store",
+              "name": "Ops mailbox",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 830,
+              "y": 640
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Ops admin"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "id": "03b6816e-9d24-52d6-a40f-d36557d65b7f",
+            "zIndex": 2,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Ops admin",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "03e3e81e-bb91-5925-adf2-b23ff9bcc434",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Manifest upload",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "3acf55fc-4fa4-571a-a3f3-0834a640b039"
+            },
+            "target": {
+              "cell": "c696641c-b08e-5eff-9e5e-8cf83b36416c"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Manifest upload",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "SFTP",
+              "threats": [
+                {
+                  "id": "cfddc84d-38bb-58ce-8885-ce2f969d102c",
+                  "number": 4,
+                  "title": "Uploads refused during heavy scanning",
+                  "type": "Denial of service",
+                  "severity": "Medium",
+                  "status": "Open",
+                  "score": "",
+                  "description": "MaxStartups drops connections under load.",
+                  "mitigation": "Agree test windows; keep scans outside 15:00-18:00.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "44b708d5-3063-5ecb-8b41-a492a500b354",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Velox manifest upload",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "f6334e4f-ddc8-5641-93b4-481408a51e3a"
+            },
+            "target": {
+              "cell": "c696641c-b08e-5eff-9e5e-8cf83b36416c"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Velox manifest upload",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "SFTP",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "e4cae361-d205-5ba8-97c2-79dfd9ce2f0f",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Banner check",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "a6eadb7d-74e2-5ce3-8c5a-7235e7982a75"
+            },
+            "target": {
+              "cell": "c696641c-b08e-5eff-9e5e-8cf83b36416c"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Banner check",
+              "description": "",
+              "outOfScope": true,
+              "reasonOutOfScope": "Reads the SSH banner only",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "TCP 22",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "a18c8729-e676-5e1a-8372-4265ee5eebf1",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Write files",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "c696641c-b08e-5eff-9e5e-8cf83b36416c"
+            },
+            "target": {
+              "cell": "11b09966-7fa2-5821-896a-862c6b03b5ab"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Write files",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "local",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "b5a83424-152d-5387-a426-2813039cad95",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Collect manifests",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "e1fbf4c6-6d0a-50c7-b955-4080987c9382"
+            },
+            "target": {
+              "cell": "11b09966-7fa2-5821-896a-862c6b03b5ab"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Collect manifests",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "SFTP",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "4a602879-538a-5f05-a04f-4e8c32679443",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Import to WMS",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "e1fbf4c6-6d0a-50c7-b955-4080987c9382"
+            },
+            "target": {
+              "cell": "9972d721-e91b-5940-86c0-7c9d01f28cdb"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Import to WMS",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SMB",
+              "threats": [
+                {
+                  "id": "1ffd167b-680e-5c23-aa9c-830f337fb387",
+                  "number": 8,
+                  "title": "Import share writable by too many",
+                  "type": "Tampering",
+                  "severity": "Medium",
+                  "status": "Open",
+                  "score": "",
+                  "description": "The SMB share allows Domain Users to write.",
+                  "mitigation": "Write access for svc-import only.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "2658dbc2-5807-5fe9-9d7d-2d4e5e7552c1",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Upload receipt",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "c696641c-b08e-5eff-9e5e-8cf83b36416c"
+            },
+            "target": {
+              "cell": "3acf55fc-4fa4-571a-a3f3-0834a640b039"
+            },
+            "vertices": [
+              {
+                "x": 400,
+                "y": 60
+              }
+            ],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Upload receipt",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "SMTP",
+              "threats": [
+                {
+                  "id": "217fa49f-3eb9-553a-be65-966d11b734b4",
+                  "number": 6,
+                  "title": "Receipt readable on the way",
+                  "type": "Information disclosure",
+                  "severity": "Low",
+                  "status": "Open",
+                  "score": "",
+                  "description": "Receipts list file names and sizes.",
+                  "mitigation": "Require TLS to Nordfrakt's mail server.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "3e22db6c-503b-5df2-a288-6243f5832573",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Fallback manifest email",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "3acf55fc-4fa4-571a-a3f3-0834a640b039"
+            },
+            "target": {
+              "cell": "243fafcb-3252-5f74-91b6-5e0382280150"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Fallback manifest email",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "protocol": "SMTP",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "46c910f0-d4d2-5714-af8a-d3645361aa97",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Read fallback email",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "03b6816e-9d24-52d6-a40f-d36557d65b7f"
+            },
+            "target": {
+              "cell": "243fafcb-3252-5f74-91b6-5e0382280150"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Read fallback email",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "threats": []
+            }
+          },
+          {
+            "shape": "flow",
+            "zIndex": 10,
+            "id": "1d75b6c9-d9d4-503c-b083-8d2a061c8507",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Admin SSH",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": {
+                  "distance": 0.5,
+                  "args": {
+                    "keepGradient": true,
+                    "ensureLegibility": true
+                  }
+                }
+              }
+            ],
+            "connector": "smooth",
+            "source": {
+              "cell": "03b6816e-9d24-52d6-a40f-d36557d65b7f"
+            },
+            "target": {
+              "cell": "c696641c-b08e-5eff-9e5e-8cf83b36416c"
+            },
+            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Admin SSH",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "SSH",
+              "threats": [
+                {
+                  "id": "b086135a-fa1e-5339-ab0e-0d23f64ce0f0",
+                  "number": 7,
+                  "title": "Stolen admin key",
+                  "type": "Spoofing",
+                  "severity": "High",
+                  "status": "Mitigated",
+                  "score": "",
+                  "description": "opsadmin key copied from a laptop.",
+                  "mitigation": "Key on a hardware token; VPN required.",
+                  "modelType": "STRIDE",
+                  "new": false
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 8
+  }
+}

@@ -1,0 +1,51 @@
+# Chapter 18: the portal's release candidate 2.15.0-rc2 on the test
+# copy, a stand-in for the map vendor's CDN, and your own test site.
+# Use it on top of compose.yaml, compose.portal.yaml and
+# compose.ch17.yaml:
+#   docker compose -f compose.yaml -f compose.portal.yaml \
+#     -f compose.ch17.yaml -f compose.ch18.yaml up -d \
+#     portal-app-1 portal-app-2 portal-cdn tester
+# Start without this file to go back to 2.15.0-rc1. LAB ONLY.
+x-portal-rc2: &portal-rc2
+  build: ./portal-rc2
+  image: corvane-portal:2.15-rc2
+  environment:
+    # The test carrier key Corvane issued for this engagement (lab only).
+    PARTNER_KEYS: '{"skl-test-84897560a08f1ef039a5016b8662e4ce": "Skagen Linjer"}'
+
+services:
+  portal-app-1:
+    <<: *portal-rc2
+  portal-app-2:
+    <<: *portal-rc2
+
+  portal-cdn:          # stand-in for the Waymark Maps CDN
+    image: corvane-portal:2.15-rc2
+    container_name: portal-cdn
+    hostname: portal-cdn
+    environment:
+      ROLE: cdn
+    volumes:
+      - ./portal-rc2/cdn:/srv/cdn:ro
+      - ./portal-rc2/tls:/etc/portal-tls:ro
+    networks:
+      portal_public:
+        ipv4_address: 10.10.70.70
+        aliases:
+          - cdn.lab.test
+
+  tester:              # your own test site: plays the attacker's page
+    image: corvane-portal:2.15-rc2
+    container_name: tester
+    hostname: tester
+    environment:
+      ROLE: tester
+    volumes:
+      - ../scripts/ch18/site:/srv/tester/site:ro
+      - ./portal-rc2/tls:/etc/portal-tls:ro
+    networks:
+      portal_public:
+        ipv4_address: 10.10.70.98
+        aliases:
+          - tester.lab.test
+          - tester.corvane.example

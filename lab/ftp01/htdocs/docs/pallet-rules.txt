@@ -1,0 +1,3 @@
+Corvane Logistics - pallet and loading rules
+Maximum height 1.8 m. Maximum weight 1,000 kg. No overhang.
+Mixed pallets need a content list on top.

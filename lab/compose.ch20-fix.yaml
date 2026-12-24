@@ -1,0 +1,15 @@
+# Chapter 20's practical lab: runs the Partner API with your fixed copy
+# of partnerapi.py (scripts/ch20/work/), and with a new signing secret,
+# 32 random bytes, as rotating it in AWS Secrets Manager would give it.
+# Every token signed with the old secret stops working. Use it on top
+# of the files compose.ch20.yaml names:
+#   docker compose ... -f compose.ch20.yaml -f compose.ch20-fix.yaml \
+#     up -d partner-api
+# Start without it to go back to the API as Corvane gave it to you.
+# LAB ONLY: this secret is published with the book.
+services:
+  partner-api:
+    environment:
+      JWT_SECRET: 3f3b99e8545bf47c16ed425e19cd0c0d9a4aa536e6decf5d1684b01a9733deaa
+    volumes:
+      - ../scripts/ch20/work/partnerapi.py:/srv/portal/partnerapi.py:ro

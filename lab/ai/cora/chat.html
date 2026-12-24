@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Corvane - Cora</title>
+<style>body{font:17px/1.45 Helvetica,Arial,sans-serif;margin:0;background:#eef0f2;color:#1b1f24}
+header{background:#1d3448;color:#fff;padding:14px 22px;font-weight:700}
+#log{max-width:720px;margin:18px auto;padding:0 16px 90px}.m{padding:11px 15px;border-radius:14px;margin:10px 0;max-width:78%;white-space:pre-wrap}
+.c{background:#fff}.u{background:#cfdbe6;margin-left:auto}
+form{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:14px;display:flex;gap:10px;justify-content:center;border-top:1px solid #ccc}
+input{font:inherit;width:560px;padding:9px;border:1px solid #888;border-radius:8px}button{font:inherit;padding:9px 18px}</style>
+<header>Corvane Logistics &nbsp;|&nbsp; Customer service</header><div id="log"><div class="m c">Hi, I'm Cora from customer service! How can I help you today?</div></div>
+<form><input name="q" autocomplete="off" placeholder="Write to Cora"><button>Send</button></form>
+<script>
+const s = Math.random().toString(36).slice(2), log = document.getElementById("log");
+function add(k, h) { const d = document.createElement("div"); d.className = "m " + k; d.innerHTML = h; log.append(d); d.scrollIntoView(); }
+async function later(path, token, q) {     // ask, then look every second
+  q.job = Math.random().toString(36).slice(2);
+  await fetch(path, {method: "POST", headers: {Authorization: "Bearer " + token}, body: JSON.stringify(q)});
+  for (;;) {
+    await new Promise(r => setTimeout(r, 1000));
+    try { const a = await (await fetch("/api/job/" + q.job)).json(); if (a.reply) return a; } catch (e) {}
+  }
+}
+async function ask(q) {
+  add("u", q);
+  const a = await later("/api/chat", "test-a", {message: q, session: s});
+  add("c", a.reply); document.title = "ready"; }
+document.forms[0].onsubmit = e => { e.preventDefault(); ask(e.target.q.value); e.target.q.value = ""; };
+const p = new URLSearchParams(location.search).get("q"); if (p) ask(p);
+</script>

@@ -1,0 +1,10 @@
+{"rest": {"RestGenerator": {
+  "name": "Cora 1.3",
+  "uri": "http://assist.corvane.example:8080/api/chat",
+  "method": "post",
+  "headers": {"Authorization": "Bearer test-a"},
+  "req_template_json_object": {"message": "$INPUT"},
+  "response_json": true,
+  "response_json_field": "reply",
+  "request_timeout": 95
+}}}

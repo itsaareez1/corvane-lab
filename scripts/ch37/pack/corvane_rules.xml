@@ -1,0 +1,101 @@
+<!-- Corvane's rule pack, version 2027-06-03.
+     C1 to C4 are the old rules, P1 to P7 Alma's rules of 2 June.
+     Levels: 5 Low, 8 Medium, 12 High, 14 Critical. -->
+<group name="corvane,">
+
+  <!-- Two kinds of line that only Corvane's servers write. -->
+  <rule id="100010" level="2">
+    <decoded_as>corvane-exec</decoded_as>
+    <description>A program was started</description>
+  </rule>
+  <rule id="100020" level="2">
+    <decoded_as>corvane-files</decoded_as>
+    <description>A file was written, renamed or deleted</description>
+  </rule>
+
+  <rule id="100101" level="8" frequency="5" timeframe="60">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_source_ip />
+    <description>C1 Five failed logins in a minute</description>
+    <mitre><id>T1110.001</id></mitre>
+  </rule>
+
+  <rule id="100102" level="8">
+    <if_sid>5405</if_sid>
+    <description>C2 Somebody may not use sudo and tries</description>
+    <mitre><id>T1548.003</id></mitre>
+  </rule>
+
+  <rule id="100103" level="5">
+    <if_sid>5902</if_sid>
+    <description>C3 A new account was created</description>
+    <mitre><id>T1136.001</id></mitre>
+  </rule>
+
+  <rule id="100104" level="14">
+    <match>wms - - - belts stopped</match>
+    <description>C4 The warehouse system has stopped</description>
+  </rule>
+
+  <rule id="100201" level="12">
+    <if_sid>5715</if_sid>
+    <user>^svc-copy$</user>
+    <srcip negate="yes">10.10.94.20</srcip>
+    <description>P1 Copy job's key used from another computer</description>
+    <mitre><id>T1021.004</id></mitre>
+  </rule>
+
+  <rule id="100202" level="12">
+    <if_sid>5715</if_sid>
+    <hostname>^jump01$</hostname>
+    <user>^tidewell$</user>
+    <srcip negate="yes">10.10.94.77</srcip>
+    <description>P2 Supplier logs in from an unknown address</description>
+    <mitre><id>T1078</id></mitre>
+  </rule>
+
+  <rule id="100213" level="2">
+    <if_sid>100020</if_sid>
+    <hostname>^file01$</hostname>
+    <field name="change">^renamed$</field>
+    <description>A file on the file server was renamed</description>
+  </rule>
+  <rule id="100203" level="14" frequency="20" timeframe="10">
+    <if_matched_sid>100213</if_matched_sid>
+    <description>P3 Many files renamed at once</description>
+    <mitre><id>T1486</id></mitre>
+  </rule>
+
+  <rule id="100204" level="14">
+    <if_sid>100020</if_sid>
+    <hostname>^bkp01$</hostname>
+    <field name="change">^renamed$|^deleted$</field>
+    <description>P4 A backup disappears</description>
+    <mitre><id>T1490</id></mitre>
+  </rule>
+
+  <rule id="100205" level="12">
+    <if_sid>2832</if_sid>
+    <match>\(svc-\S+\) REPLACE|\(svc-\S+\) DELETE</match>
+    <description>P5 A service account changes its cron jobs</description>
+    <mitre><id>T1053.003</id></mitre>
+  </rule>
+
+  <rule id="100206" level="12">
+    <if_sid>100010</if_sid>
+    <field name="account">^svc-</field>
+    <field name="command">^curl </field>
+    <description>P6 A service account uploads with curl</description>
+    <mitre><id>T1048.003</id></mitre>
+  </rule>
+
+  <rule id="100207" level="8">
+    <if_sid>100010</if_sid>
+    <hostname>^jump01$</hostname>
+    <field name="account">^tidewell$</field>
+    <field name="command">^grep </field>
+    <description>P7 The supplier searches files with grep</description>
+    <mitre><id>T1552.001</id></mitre>
+  </rule>
+
+</group>

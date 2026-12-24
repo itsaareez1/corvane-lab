@@ -1,0 +1,7 @@
+image: registry.corvane.example/tracking:1.4.1
+name: tracking 1.4.1
+replicas: 2
+nodePort: 30080
+database:
+  user: tracking
+  password: change-me

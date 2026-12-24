@@ -1,0 +1,23 @@
+CORV-2027-01  F125  21 April 2027, 11:20 to 11:26
+AWS production, read-only role pt-audit.
+The only object fetched was the test file that Priya Nandakumar placed
+there that morning. No export was opened or downloaded.
+
+# aws s3api get-public-access-block \
+  --bucket corvane-db-exports --profile audit 2>&1 |
+  grep -o '(NoSuch[^)]*)'
+(NoSuchPublicAccessBlockConfiguration)
+# aws s3api get-bucket-policy --profile audit \
+  --bucket corvane-db-exports --query Policy --output text | jq -c \
+  '.Statement[] | [.Effect, .Principal, .Action]'
+["Allow","*","s3:GetObject"]
+# aws s3api list-objects-v2 --profile audit \
+  --bucket corvane-db-exports --query 'Contents[].Key' \
+  --output text | tr '\t' '\n'
+nightly/portal-2027-04-18.sql.gz
+nightly/portal-2027-04-19.sql.gz
+nightly/portal-2027-04-20.sql.gz
+pentest/canary.txt
+# aws s3 cp --no-sign-request \
+  s3://corvane-db-exports/pentest/canary.txt -
+Corvane test file for CHG-0462. Not real data.

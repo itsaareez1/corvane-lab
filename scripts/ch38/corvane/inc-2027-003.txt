@@ -1,0 +1,12 @@
+INC-2027-003, timeline (extract)          Corvane Logistics, 7 June 2027
+From the review of Monday 7 June. All times UTC, 4 June 2027.
+Port Halden time is two hours ahead.
+
+00:40:23  jump01  first wrong password for the account tidewell,
+                  from 10.10.94.66
+00:40:45  jump01  sixth and last wrong password
+00:40:48  jump01  password accepted for tidewell from 10.10.94.66
+00:41:02  jump01  a script is fetched to /tmp/.x and run
+00:41:06  jump01  a login key is added to the account tidewell
+00:41:09  jump01  last new login; one session stays open
+01:12     jump01  account expired, session ended (contained)

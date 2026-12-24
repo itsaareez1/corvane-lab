@@ -1,0 +1,6 @@
+#!/bin/sh
+# Login shell for netadmin on the lab's switch stand-in. A real switch
+# would give you its command line here; the stand-in only proves the
+# login worked.
+echo "sw-core01: logged in as $(id -un). This is the lab stand-in for"
+echo "the core switch; it has no switch command line. Logging out."

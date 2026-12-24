@@ -1,0 +1,2 @@
+# Never touch. A line here wins over scope.txt.
+10.44.2.64/28          # belt controllers and gateways

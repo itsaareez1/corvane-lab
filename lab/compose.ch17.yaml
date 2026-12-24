@@ -1,0 +1,50 @@
+# Chapter 17: the portal's release candidate 2.15.0-rc1 on the test
+# copy, its tracking database, and the LDAP practice app. Use it on top
+# of compose.yaml and compose.portal.yaml:
+#   docker compose -f compose.yaml -f compose.portal.yaml \
+#     -f compose.ch17.yaml up -d portal-docdb portal-app-1 \
+#     portal-app-2 ldap-lab
+# Start without this file to go back to 2.14.2. LAB ONLY.
+x-portal-215: &portal-215
+  build: ./portal215
+  image: corvane-portal:2.15
+  environment:
+    ROLE: app
+    DB_HOST: 10.10.72.30
+    DB_PASSWORD: portal-lab-db-2027    # lab only
+    SMTP_HOST: 10.10.72.40
+    DOCDB_URL: mongodb://portal:lab-docdb-2027@10.10.72.35:27017/?authSource=admin
+  depends_on:
+    - portal-db
+    - portal-docdb
+
+services:
+  portal-app-1:
+    <<: *portal-215
+  portal-app-2:
+    <<: *portal-215
+
+  portal-docdb:        # stand-in for Amazon DocumentDB (MongoDB API)
+    image: ${MONGO_IMAGE}
+    container_name: portal-docdb
+    hostname: portal-docdb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: portal          # lab only
+      MONGO_INITDB_ROOT_PASSWORD: lab-docdb-2027  # lab only
+    volumes:
+      - ./portal215/docdb/seed.js:/docker-entrypoint-initdb.d/seed.js:ro
+    networks:
+      portal_data:
+        ipv4_address: 10.10.72.35
+
+  ldap-lab:            # practice app for section 17.7, not Corvane's
+    image: corvane-portal:2.15
+    container_name: ldap-lab
+    hostname: ldap-lab
+    environment:
+      ROLE: ldaplab
+    networks:
+      portal_public:
+        ipv4_address: 10.10.70.80
+        aliases:
+          - dispatch.lab.test

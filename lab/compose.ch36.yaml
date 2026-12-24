@@ -1,0 +1,81 @@
+# Chapter 36: the exercise network, copies of four Corvane servers.
+#   docker compose -p corvane-emu -f compose.ch36.yaml up -d
+# scripts/ch36/emu.sh does everything you need.
+# LAB ONLY: misconfigured on purpose. Every password is published.
+
+x-host: &host
+  image: corvane-emu-host
+  build: {context: ./emu, target: host}
+  cgroup: private
+  security_opt: [writable-cgroups=true]
+  tmpfs: [/run, /run/lock]
+  stop_grace_period: 2s
+
+x-net: &small
+  image: corvane-net
+  init: true
+  stop_grace_period: 1s
+
+services:
+  jump01:                # suppliers log in here
+    <<: *host
+    container_name: emu-jump01
+    hostname: jump01
+    networks: {emu: {ipv4_address: 10.10.94.5}}
+  file01:                # the dispatch share with the pick lists
+    <<: *host
+    container_name: emu-file01
+    hostname: file01
+    networks: {emu: {ipv4_address: 10.10.94.20}}
+  bkp01:                 # the backups
+    <<: *host
+    container_name: emu-bkp01
+    hostname: bkp01
+    networks: {emu: {ipv4_address: 10.10.94.45}}
+  wms01:                 # the warehouse system
+    <<: *small
+    container_name: emu-wms01
+    hostname: wms01
+    entrypoint: ["sh", "-c", "install -m 600 /emu/host/keys/wms
+      /run/wms.key; exec python3 /emu/siem/wms.py"]
+    volumes: ["./emu:/emu:ro"]
+    networks: {emu: {ipv4_address: 10.10.94.50}}
+  siem01:
+    <<: *small
+    container_name: emu-siem01
+    hostname: siem01
+    entrypoint: ["sh", "-c", "mkdir -p /etc/siem; cp /emu/siem/rules.old
+      /etc/siem/rules; exec python3 /emu/siem/siem.py"]
+    volumes: ["./emu:/emu:ro"]
+    networks: {emu: {ipv4_address: 10.10.94.10}}
+  tidewell01:            # the supplier's machine
+    <<: *small
+    container_name: emu-tidewell01
+    hostname: tidewell01
+    entrypoint: ["sh", "-c", "install -m 600 /emu/host/keys/tidewell
+      /run/copy.key; exec sh /emu/siem/tidewell.sh"]
+    volumes: ["./emu:/emu:ro"]
+    networks: {emu: {ipv4_address: 10.10.94.77}}
+  kali-red:              # you
+    image: corvane-kali-red
+    build: {context: ./emu, target: red}
+    container_name: kali-red
+    hostname: kali-red
+    init: true
+    volumes: ["../scripts/ch36:/opt/ch36:ro"]
+    networks:
+      emu: {ipv4_address: 10.10.94.99, aliases: [files.collector.example]}
+  emu-door:              # lets your browser see Caldera
+    <<: *small
+    container_name: emu-door
+    entrypoint: ["python3", "/emu/siem/door.py"]
+    volumes: ["./emu:/emu:ro"]
+    networks: {emu: {ipv4_address: 10.10.94.2}, emu-browser: {}}
+    ports: ["127.0.0.1:8888:8888"]
+
+networks:
+  emu:
+    name: corvane_emu
+    internal: true
+    ipam: {config: [{subnet: 10.10.94.0/24}]}
+  emu-browser: {name: corvane_emu_browser}

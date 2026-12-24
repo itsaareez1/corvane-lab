@@ -1,0 +1,23 @@
+<!-- Corvane's own decoders. Two programs on the servers write lines
+     that Wazuh has never seen: "exec" (a program was started) and
+     "files" (a file was written, renamed or deleted). -->
+
+<decoder name="corvane-exec">
+  <program_name>^exec$</program_name>
+</decoder>
+
+<decoder name="corvane-exec-who">
+  <parent>corvane-exec</parent>
+  <regex>^(\S+): (\.+)</regex>
+  <order>account, command</order>
+</decoder>
+
+<decoder name="corvane-files">
+  <program_name>^files$</program_name>
+</decoder>
+
+<decoder name="corvane-files-what">
+  <parent>corvane-files</parent>
+  <regex>^(\w+) (\S+)</regex>
+  <order>change, path</order>
+</decoder>

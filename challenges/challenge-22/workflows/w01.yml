@@ -1,0 +1,21 @@
+# w01: print which branch is being built, then say the build started.
+name: w01 build banner
+on:
+  push:
+    branches: ['**']
+env:
+  CI_TOKEN: ${{ github.token }}
+  NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+jobs:
+  banner:
+    runs-on: self-hosted
+    steps:
+      - name: Check out
+        run: |
+          git clone -q \
+            "https://ci:$CI_TOKEN@git.lab.test/$GITHUB_REPOSITORY" .
+          git checkout -q "$GITHUB_SHA"
+      - name: Banner
+        run: echo "Building ${{ github.ref_name }}"
+      - name: Notify
+        run: sh ci/notify.sh "build started"

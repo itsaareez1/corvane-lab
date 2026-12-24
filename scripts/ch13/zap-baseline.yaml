@@ -1,0 +1,35 @@
+# ZAP automation plan: a baseline (passive) scan of Corvane's staging
+# portal. Chapter 13. Run it with:
+#   zaproxy -cmd -silent -autorun /root/ch13/zap-baseline.yaml
+# The spider follows links for up to 2 minutes; ZAP only looks at the
+# responses (passive scan). It sends no attacks.
+env:
+  contexts:
+    - name: stg-portal
+      urls:
+        - https://10.10.20.40/
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+  - type: passiveScan-config
+    parameters:
+      maxAlertsPerRule: 10
+  - type: spider
+    parameters:
+      context: stg-portal
+      maxDuration: 2
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /root/ch13/zap
+      reportFile: stg-portal-baseline
+      reportTitle: Baseline scan of stg-portal01
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /root/ch13/zap
+      reportFile: stg-portal-baseline

@@ -1,0 +1,20 @@
+# The retailer's "Supplier Security Requirements", version 3 (2026),
+# section B. A made-up customer standard for this book. Each line
+# names the ISO/IEC 27001:2022 Annex A controls it is built on, as
+# the retailer's own document does.
+# id	requirement	built on
+B1	Security roles are assigned, and one person answers to us	5.2
+B2	You know what you run, and who owns it	5.9
+B3	Access follows need, is reviewed, and ends when the need ends	5.15 5.18 8.2 8.3
+B4	Sign-in is strong; secrets are not shared or stored in the open	5.16 5.17 8.5
+B5	Your suppliers are held to these requirements too	5.19 5.20 5.21 5.22 8.30
+B6	Cloud services are configured to a written standard	5.23
+B7	You can notice an attack, and you tell us within 48 hours	5.24 5.25 5.26 6.8 8.15 8.16
+B8	You can restore our data, and have tried	5.30 8.13
+B9	Our data is kept apart from other customers' data	5.34 8.3 8.12
+B10	Systems are patched and configured to a standard	8.8 8.9
+B11	Networks are separated; nothing we use is open to the internet without need	8.20 8.21 8.22
+B12	Data is encrypted on the way and at rest	8.24
+B13	Software is built securely and tested before release	8.25 8.26 8.28 8.29 8.31 8.32 8.4
+B14	An independent penetration test every year, and its findings are closed	5.35 5.36
+B15	People are trained, and premises are secured	6.3 7.2 7.4 8.1

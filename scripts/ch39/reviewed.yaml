@@ -1,0 +1,90 @@
+# NQ-2027-01: findings after the machine checks (9 July) and the
+# peer review (12 July 2027). Version 1.0, delivered 14 July.
+- id: NQ-01
+  title: The supplier's account on the warehouse system has a password that follows a pattern
+  severity: High
+  cvss: AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N
+  score: 7.4
+  asset: 10.60.20.20 (wms01)
+  evidence: [nq-01-wms-supplier-login.txt]
+  steps:
+    - Read Tidewell's notice of 11 June, which Northquay gave us on 16 June. It names the pattern of the old password.
+    - Open the login page of the warehouse system from the office network.
+    - Log in as tidewell. The password is [REDACTED]; it follows the same pattern with this year in it. One try by hand was enough (rule 7 allows three).
+    - The account may change stock records and print labels.
+  fix: A long random password for each supplier account, kept in a password manager, and logins only from the supplier's address. The password itself went to Ragna Holt by telephone on 1 July.
+
+- id: NQ-02
+  title: The booking site tells a stranger which e-mail addresses have accounts
+  severity: Medium
+  cvss: AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+  score: 5.3
+  asset: 192.0.2.36 (booking.northquay.example)
+  evidence: [nq-02-booking-reset.txt]
+  steps:
+    - Open the password-reset page and enter an address that has an account.
+    - Enter one that has none, and compare the two answers.
+  fix: One answer for both cases.
+
+- id: NQ-03
+  title: The shared folder Felles holds the payroll export, and an ordinary employee account can read it
+  severity: High
+  cvss: AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
+  score: 6.5
+  severity-reason: the export holds pay and bank account numbers of all 62 employees
+  asset: 10.60.20.11 (file01)
+  evidence: [nq-03-felles-listing.txt]
+  steps:
+    - Log in to an office computer as the test account pt-nq1, which has the rights of an ordinary employee.
+    - Open the share Felles on file01, folder Lonn, and list it. The rights on the folder name the group of all employees.
+    - We listed the folder and opened no file in it.
+  fix: Move the export to a folder that only payroll staff can open, and review the rights on Felles. Owner, the finance manager, with Mikkel Aune.
+
+- id: NQ-04
+  title: The backup storage accepted its maker's default administrator password
+  severity: Critical
+  cvss: AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+  score: 8.8
+  severity-reason: all backups of the company are on this device, and no copy is kept elsewhere
+  asset: 10.60.20.12 (nas01)
+  evidence: [nq-04-nas-login.txt]
+  steps:
+    - From the office network, open the administration page of nas01 at its address in the server network.
+    - Log in as admin with the default password from the maker's manual.
+  fix: Done on 29 June by Lysgrunn IT (new password, 14:20). Still open, a second copy of the backups that this device can't delete.
+
+- id: NQ-05
+  title: Guests on the Wi-Fi can reach the office printers
+  severity: Low
+  cvss: AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+  score: 4.3
+  severity-reason: the two printers keep no copies of printed pages (checked with Mikkel Aune on 1 July)
+  asset: 10.60.40.1 (guest Wi-Fi gateway)
+  evidence: [nq-05-guestwifi.txt]
+  steps:
+    - Join the guest Wi-Fi with the password from the canteen wall.
+    - Open the status page of a printer in the office network.
+  fix: A firewall rule between the guest network and everything else. Owner, Lysgrunn IT.
+
+- id: NQ-06
+  title: Two administrator accounts in Microsoft 365 have no second factor
+  severity: High
+  cvss-reason: a settings review in which no attack was tried; rated on the scale in section 2 of the report
+  asset: northquay.onmicrosoft.example
+  evidence: [nq-06-m365-admins.txt]
+  steps:
+    - Sign in to the Microsoft 365 administration pages with the read-only account that Mikkel Aune made for the review.
+    - List the accounts that hold an administrator role, with their sign-in methods.
+    - Two of the five have a password only. One of the two is the account of an employee who left in 2025.
+  fix: A second factor for every administrator, enforced by policy and not by agreement. Remove the account of the former employee.
+
+- id: NQ-07
+  title: The backup storage has a second network connection, into the refrigeration network
+  severity: High
+  cvss-reason: seen on the device's status page and not tested, because that network is excluded from the test
+  asset: 10.60.20.12 (nas01)
+  evidence: [nq-04-nas-login.txt]
+  steps:
+    - Log in to nas01 as in NQ-04 and open the page Network.
+    - The device has a second address, in the network of the refrigeration plant. We stopped here and called Mikkel Aune (29 June, 11:52).
+  fix: Decide whether the plant needs this connection. If it does, a firewall rule for the one service it uses. Have the plant's network reviewed by people who know such plants.

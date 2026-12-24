@@ -1,0 +1,8 @@
+# Corvane's asset inventory, extract for the two networks in scope.
+# Exported 2 February 2028. Last edited 14 September 2027.
+# address	name	what	owner
+10.43.0.1	fw-dmz	Firewall, DMZ side	Marta Lindqvist
+10.43.0.10	stg-portal01	Portal and shop, test copy	Priya Nandakumar
+10.43.0.11	api-gw01	Partner API, test copy	Priya Nandakumar
+10.43.0.21	sftp01	File transfer for customers	Marta Lindqvist
+10.43.1.40	jump01	Jump server, Warehouse 1	Marta Lindqvist

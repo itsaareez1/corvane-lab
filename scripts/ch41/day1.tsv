@@ -1,0 +1,18 @@
+# Monday afternoon's corrections (section 41.8). Same columns as
+# by-hand.tsv. Add them with:  grep -v '^#' day1.tsv >> by-hand.tsv
+F21	8.3 5.34	6.2 7.2	=	The application doesn't check the company (8.3), and other customers' data comes out (5.34). 5.15 is the rule on paper, which was right
+F125	5.23 8.3 5.34 8.30	2.2 7.2 12.8	=	A cloud setting made by the agency: cloud use, who may read, whose data, and directing outside development
+F123	5.16 5.17 6.3	-	PR.AA PR.AT	The desk didn't check who was calling before it handed out a secret. People and procedure, not technology
+F190	8.13 8.2 5.18	=	PR.DS PR.AA	The words "its reach" fired the network rule. It's about rights over backups
+F194	5.24 5.30	=	RS.MA	The word "phone" fired the phones rule. It's about where the plan is kept
+F9	8.9	=	PR.PS	"HTTP" fired the encryption rule. TRACE is a setting
+F83	8.2 8.9	=	PR.AA	"logs" fired the logging rule. It's a right that reaches too far
+F98	8.2 5.18	7.2 8.4	PR.AA	Too many administrators; one account also runs the cloud account that hosts the shop (connected system)
+F187	5.31	=	GV.PO	A duty from law (see Chapter 35), not a security control. 5.31 is as near as Annex A comes
+F195	5.2 5.24	=	GV.RR RS.MA	Nobody holds the authority. Roles first, then the incident plan
+F197	5.2 5.24 5.26	=	GV.RR RS.MA	Three decisions without an owner
+F196	8.13 5.30	=	RC.RP	A backup that has never been restored against the clock
+F207	5.20 5.24	=	GV.SC RS.MA	What the contract doesn't say about incidents
+F209	5.19 5.17	=	GV.SC PR.AA	How a supplier keeps Corvane's secrets
+F66	8.4 8.30 8.32	6.5 12.8	=	Who may change the shop's code, and how the agency's changes are checked
+F63	8.4 8.30 8.31	6.5 7.2 12.8	=	The agency's whole team could change what is built and deployed

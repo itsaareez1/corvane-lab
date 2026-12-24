@@ -1,0 +1,47 @@
+# Tests on every change to main and on pull requests; a release
+# from main. Runs on ci-runner01, the shared runner. (Priya, Nov 2026)
+name: portal
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CI_TOKEN: ${{ github.token }}
+
+jobs:
+  test:
+    runs-on: self-hosted
+    steps:
+      - name: Check out
+        run: |
+          git clone -q \
+            "https://ci:$CI_TOKEN@git.lab.test/$GITHUB_REPOSITORY" .
+          git checkout -q "$GITHUB_SHA"
+      - name: Tests
+        run: |
+          python3 -m compileall -q app
+          python3 -m unittest discover -s tests -v
+
+  release:
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: self-hosted
+    env:
+      RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+    steps:
+      - name: Check out
+        run: |
+          git clone -q \
+            "https://ci:$CI_TOKEN@git.lab.test/$GITHUB_REPOSITORY" .
+          git checkout -q "$GITHUB_SHA"
+      - name: Package and publish
+        run: |
+          v=$(python3 -c 'import re; s = open("app/portal.py").read()
+          print(re.search(r"^VERSION = \"(.+)\"", s, re.M)[1])')
+          f=portal-$v-${GITHUB_SHA:0:7}.tar.gz
+          git archive --format=tar.gz --prefix=portal/ -o $f HEAD
+          u=https://git.lab.test/api/packages/corvane/generic/portal
+          curl -fsS -H "Authorization: token $RELEASE_TOKEN" -X PUT \
+            --upload-file $f $u/$v/$f
+          sha256sum $f

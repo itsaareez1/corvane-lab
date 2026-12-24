@@ -1,0 +1,4 @@
+Training fixture for Chapter 39 of the handbook.
+It stands for an evidence file of engagement NQ-2027-01:
+the listing of the share Felles as an ordinary user.
+note to self: crop this before it goes into the report

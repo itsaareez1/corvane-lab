@@ -1,0 +1,9 @@
+id,host,ip,function,owner,exposure,data,tier,status
+A01,vpn01,10.10.20.5,Staff remote access (VPN),Marta Lindqvist,internet,staff logins,1,live
+A02,web01,10.10.20.15,Customer and carrier portals,Priya Nandakumar,internet,customer data,1,live
+A03,sftp01,10.10.20.22,Carrier file drop (old),Marta Lindqvist,internet,manifests,2,live
+A04,sftp02,10.10.20.23,Carrier file transfer (new),Marta Lindqvist,internet,manifests,2,live
+A05,ftp01,10.10.20.21,Carrier label specifications,Marta Lindqvist,internet,public files,3,retired 2027-02-22
+A06,stg-portal01,10.10.20.40,Customer portal staging,Priya Nandakumar,DMZ,test data,3,live
+A07,ns01,10.10.20.53,DMZ DNS,Marta Lindqvist,DMZ,host names,2,live
+A08,lbl-prn01,10.10.20.60,Label printer (dispatch),Sam Whitlow,DMZ,shipping labels,3,live

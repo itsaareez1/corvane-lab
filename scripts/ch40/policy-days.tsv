@@ -1,0 +1,13 @@
+# Remediation Policy 1.0, days from report to fix. A rating gives the
+# number unless a finding has its own line here. The four below kept
+# the numbers that the February register gave them (Chapter 13): F1
+# was on the list of flaws known to be exploited, on a server that
+# faces the internet.
+Critical	14
+High	30
+Medium	90
+Low	180
+F1	7
+F2	14
+F3	14
+F4	14

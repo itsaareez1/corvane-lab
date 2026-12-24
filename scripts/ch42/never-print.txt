@@ -1,0 +1,2 @@
+# Lab fixtures of Chapter 42 that must not be printed in the book.
+ghp_R7c2Kq9LmX4vT1bN8sZp3HdW6yUeA0JfGiOo

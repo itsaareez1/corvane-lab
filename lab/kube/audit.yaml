@@ -1,0 +1,39 @@
+# The testers' two accounts. pt-audit reads settings, never secrets.
+# pt-widget stands for somebody who has broken into the widget.
+apiVersion: v1
+kind: Namespace
+metadata: {name: audit, labels: {pod-security.kubernetes.io/enforce: restricted}}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: pt-audit, namespace: audit}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: pt-widget, namespace: audit}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: audit-extra}
+rules:
+  - apiGroups: [rbac.authorization.k8s.io]
+    resources: [roles, rolebindings, clusterroles, clusterrolebindings]
+    verbs: [get, list]
+  - apiGroups: [""]
+    resources: [nodes, namespaces, persistentvolumes]
+    verbs: [get, list]
+  - apiGroups: [admissionregistration.k8s.io]
+    resources: ["*"]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: audit-view}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: view}
+subjects: [{kind: ServiceAccount, name: pt-audit, namespace: audit}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: audit-extra}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: audit-extra}
+subjects: [{kind: ServiceAccount, name: pt-audit, namespace: audit}]

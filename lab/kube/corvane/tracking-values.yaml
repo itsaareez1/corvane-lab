@@ -1,0 +1,3 @@
+# helm install tracking charts/tracking -n tracking -f this file
+database:
+  password: Track-Db-lab-only-2026

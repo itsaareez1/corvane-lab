@@ -1,0 +1,14 @@
+CORV-2027-01  F198  3 June 2027, on the copy of the SIEM
+
+Before (the servers' lines as they have arrived since 2024):
+# ./wz feeds
+server       lines  understood  most lines from
+file01          57           0  ?
+bkp01            1           0  ?
+jump01           9           0  ?
+
+After CHG-0479 (the servers send the format that the SIEM reads):
+# ./wz feeds 40
+server       lines  understood  most lines from
+file01          56          42  sshd-session, exec
+jump01           8           6  sshd-session, exec

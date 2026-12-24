@@ -1,0 +1,4 @@
+#!/bin/sh
+# Run a device's program: directly on ARM64, in QEMU elsewhere.
+if [ "$(uname -m)" = aarch64 ]; then exec "$@"; fi
+exec qemu-aarch64 "$@"

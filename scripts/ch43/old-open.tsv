@@ -1,0 +1,10 @@
+# What the eight open or partly fixed findings of 2027 are exposed
+# to, for the ranking. id, exposure, data, effort.
+F13	inside	none	S
+F49	internet	personal	S
+F68	inside	business	M
+F74	partner	business	L
+F101	inside	business	M
+F108	inside	business	L
+F168	partner	business	L
+F209	management	business	M

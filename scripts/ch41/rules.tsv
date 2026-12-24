@@ -1,0 +1,32 @@
+# First-pass rules. A finding gets the controls of its cause, of its
+# supplier flag, and of every word rule that matches its title. PCI
+# controls count only where pci-scope.tsv says "in" or "connected".
+# A rule is a guess. by-hand.tsv corrects and adds.
+# kind	key	iso	pci	csf
+cause	NET	8.9 8.20	1.2 2.2	PR.PS PR.IR
+cause	SEC	5.17 8.5	8.3 8.6	PR.AA
+cause	INP	8.26 8.28 8.29	6.2	PR.PS
+cause	ACC	5.15 8.3 8.26	6.2 7.2	PR.AA
+cause	PRO	5.36 5.37	12.4	GV.PO GV.RR
+cause	DET	8.15 8.16	10.2 10.4	DE.CM DE.AE
+cause	PRV	8.2 5.18	7.2	PR.AA
+cause	TMP	8.32 5.18	6.5	ID.AM PR.PS
+cause	SUP	5.19 5.21 5.22	12.8	GV.SC
+cause	UPD	8.8	6.3	PR.PS ID.RA
+supplier	*	5.21 5.22	12.8	GV.SC
+word	(?i)backup|restore	8.13		RC.RP PR.DS
+word	(?i)\b(logs?|logged|audit log|alarm|alert|SIEM)\b	8.15 8.16	10.2	DE.CM
+word	(?i)firewall|reach(es|able)?\b|network rules|open to all|public address|namespaces	8.22	1.4	PR.IR
+word	(?i)TLS|certificate|encrypt|cleartext|HTTP\b|signing key|private key|pre-shared	8.24	4.2	PR.DS
+word	(?i)\bMFA\b|second factor|sign-in|password reset|lockout	8.5	8.3 8.4	PR.AA
+word	(?i)Git\b|repository|pipeline|branch|registry|provenance|dependenc	8.4 8.25	6.2 6.5	PR.PS
+word	(?i)bucket|AWS|Azure|Google project|Terraform|cloud	5.23	2.2	PR.PS
+word	(?i)customers?' (data|shipments|addresses|invoices|messages)|other customer|personal|passport	5.34 8.12		PR.DS
+word	(?i)contract|supplier's (account|tunnel)|agency	5.20	12.8	GV.SC
+word	(?i)incident|emergency plan|72-hour|disconnect a warehouse|indicators	5.24 5.26	12.10	RS.MA
+word	(?i)asset register|undocumented|forgotten|no parts list|unused|still active|retired	5.9		ID.AM
+word	(?i)SMB signing|NTLM|telnet|SNMP|WPS|Modbus|MQTT|NetBIOS	8.21		PR.PS
+word	(?i)phone|the app\b|apps\b	8.1		PR.DS
+word	(?i)side door|badges|cupboard	7.2		PR.AA
+word	(?i)service desk|reported messages	6.8 6.3		PR.AT
+word	(?i)staging|debugger|test-mode|test copy	8.31	6.5	PR.PS

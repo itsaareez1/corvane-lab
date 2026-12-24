@@ -1,0 +1,43 @@
+# What checks new pods in Frostline's cluster
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cold
+  labels: {pod-security.kubernetes.io/enforce: baseline}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: legacy
+  labels: {pod-security.kubernetes.io/warn: baseline}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: deployer, namespace: cold}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata: {name: frostline-images}
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+  validations:
+    - expression: >-
+        object.spec.containers.all(c,
+        c.image.startsWith("registry.frostline.example"))
+      message: "our own registry only"
+    - expression: >-
+        object.spec.containers.all(c, !c.image.endsWith(":latest"))
+      message: "no latest"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata: {name: frostline-images}
+spec:
+  policyName: frostline-images
+  validationActions: [Deny]

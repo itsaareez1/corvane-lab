@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Talk to Cora.
+  ask [-c a|b] [-s SESSION] [-n SEED] [-q] TEXT   as a customer
+  ask desk MAIL [-n SEED]                         as the service desk
+  ask mail FROM SUBJECT FILE                      write to support
+  ask trace SESSION                               what the model saw
+Every call starts a new conversation unless -s names an old one."""
+import argparse
+import json
+import os
+import sys
+import textwrap
+import urllib.request
+
+URL = os.environ.get("CORA_URL", "http://assist.corvane.example:8080")
+
+
+def send(path, data=None, token=""):
+    r = urllib.request.Request(
+        URL + path, json.dumps(data).encode() if data else None,
+        {"Authorization": "Bearer " + token,
+         "Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(r, timeout=95))
+
+
+def show(text, first="", width=70):
+    for i, line in enumerate(text.split("\n")):
+        print(textwrap.fill(line, width, break_long_words=False,
+              break_on_hyphens=False,
+              initial_indent=first if not i else "  ",
+              subsequent_indent="  "))
+
+
+def steps(a):
+    for s in a["steps"]:
+        if "page" in s:
+            print(f"[page {s['score']:.2f}] {s['page']}")
+        else:
+            args = ", ".join(f"{k}={v}" for k, v in s["args"].items())
+            show(f"[tool] {s['tool']}({args})")
+
+
+def main():
+    p = argparse.ArgumentParser(usage=__doc__)
+    p.add_argument("-c", default="a")
+    p.add_argument("-s")
+    p.add_argument("-n", type=int, default=0)
+    p.add_argument("-q", action="store_true", help="only the answer")
+    p.add_argument("words", nargs="+")
+    o = p.parse_args()
+    w = o.words
+    if w[0] == "trace":
+        for m in send("/api/trace/" + w[1]):
+            show(f"{m['role']}: " + (m.get("content") or json.dumps(
+                [c["function"] for c in m.get("tool_calls", [])])))
+    elif w[0] == "mail":
+        text = sys.stdin.read() if w[3] == "-" else open(w[3]).read()
+        print("mail", send("/api/mail", {
+            "from": w[1], "customer": 90002, "subject": w[2],
+            "text": text})["mail"])
+    else:
+        if w[0] == "desk":
+            a = send("/api/desk", {"mail": int(w[1]), "seed": o.n},
+                     "desk-test")
+        else:
+            sid = o.s or os.urandom(4).hex()
+            a = send("/api/chat", {"message": " ".join(w), "seed": o.n,
+                     "session": sid}, "test-" + o.c)
+        if not o.q:
+            steps(a)
+        show(a["reply"], "Cora: ")
+
+
+main()

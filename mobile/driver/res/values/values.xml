@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="server">https://app.corvane.example:8443</string>
+  <string name="support_key">sk-drv-7Qm2vX9cLr4TnB81</string>
+  <style name="App" parent="@android:style/Theme.Material.Light">
+    <item name="android:colorPrimary">#1B3A5C</item>
+    <item name="android:colorPrimaryDark">#1B3A5C</item>
+    <item name="android:statusBarColor">#1B3A5C</item>
+    <item name="android:colorAccent">#C25B12</item>
+    <item name="android:actionBarTheme">@android:style/ThemeOverlay.Material.Dark.ActionBar</item>
+  </style>
+</resources>

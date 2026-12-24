@@ -1,0 +1,6 @@
+# Who logs in from where on a normal day (3 June 2027).
+# account     from          what for
+wms           10.10.94.50   fetches the pick lists from file01
+svc-copy      10.10.94.45   the backup server fetches (since 1 June)
+tidewell      10.10.94.77   Tidewell's support computer looks at a disk
+mlindqvist    10.10.94.98   Marta, from the admin workstation

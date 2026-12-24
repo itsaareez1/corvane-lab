@@ -1,0 +1,17 @@
+id,host,finding,cve,cvss
+T1,10.10.20.21,Apache 2.4.49 path traversal,CVE-2021-41773,9.8
+T2,10.10.20.21,Apache 2.4.49/50 path traversal,CVE-2021-42013,9.8
+T3,10.10.20.21,Debian 10 past end of life,,10.0
+T4,10.10.20.21,OpenSSH ssh-agent RCE (banner),CVE-2023-38408,9.8
+T5,10.10.20.21,SSH Terrapin prefix truncation,CVE-2023-48795,5.9
+T6,10.10.20.23,SSH Terrapin (banner only),CVE-2023-48795,5.9
+T7,10.10.20.21,HTTP TRACE method enabled,,5.8
+T8,10.10.20.5,SNMP community public,CVE-1999-0517,7.6
+T9,10.10.20.5,SNMP GETBULK reflection,,5.0
+T10,10.10.20.23,SMB share open to anyone,CVE-1999-0519 CVE-1999-0520,7.5
+T11,10.10.20.23,SMB signing not required,,5.3
+T12,10.10.20.40,Cleartext HTTP on 8080,,4.8
+T13,all five,ICMP timestamp replies,CVE-1999-0524,2.1
+M1,10.10.20.53,DNS zone transfer to anyone,,5.3
+M2,10.10.20.23,Anonymous LDAP with a password,,7.5
+M3,10.10.20.40,Werkzeug debug mode on,,7.3

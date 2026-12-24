@@ -1,0 +1,248 @@
+pack01: services installed for the packing line
+exported as an administrator, 14 April 2027
+
+== the account
+wh-temp is a member of:
+    Packers  S-1-5-21-2121784060-3806892410-1519282942-1008
+    OpenSSH Users  S-1-5-32-585
+    Users  S-1-5-32-545
+    (and, like everyone who logs in: Everyone, Authenticated Users)
+The group Supervisors is S-1-5-21-2121784060-3806892410-1519282942-1009
+
+== PackBelt
+runs as: LocalSystem   start: automatic
+path: "C:\Program Files\Belt\belt.exe"
+service access list:
+    (A;;CCLCSWRPWPDTLOCRRC;;;SY)
+    (A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+    (A;;CCLCSWLOCRRC;;;IU)
+    (A;;CCLCSWLOCRRC;;;SU)
+    (A;;CCLCSWRPWPLOCRRC;;;S-1-5-21-2121784060-3806892410-1519282942-1008)
+C:\Program Files\Belt\belt.exe
+    NT AUTHORITY\SYSTEM:(I)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Users:(I)(RX)
+C:\Program Files\Belt
+    NT SERVICE\TrustedInstaller:(I)(F)
+    NT SERVICE\TrustedInstaller:(I)(CI)(IO)(F)
+    NT AUTHORITY\SYSTEM:(I)(F)
+    NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+    BUILTIN\Users:(I)(RX)
+    BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+    CREATOR OWNER:(I)(OI)(CI)(IO)(F)
+registry key, entries that allow changes:
+    BUILTIN\Administrators  FullControl
+    NT AUTHORITY\SYSTEM  FullControl
+
+== PackCam
+runs as: LocalSystem   start: automatic
+path: "C:\Packing\Camera\cam.exe"
+service access list:
+    (A;;CCLCSWRPWPDTLOCRRC;;;SY)
+    (A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+    (A;;CCLCSWLOCRRC;;;IU)
+    (A;;CCLCSWLOCRRC;;;SU)
+C:\Packing\Camera\cam.exe
+    PACK01\Packers:(M)
+    NT AUTHORITY\SYSTEM:(I)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Users:(I)(RX)
+C:\Packing\Camera
+    NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+    BUILTIN\Administrators:(I)(OI)(CI)(F)
+    BUILTIN\Users:(I)(OI)(CI)(RX)
+C:\Packing
+    NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+    BUILTIN\Administrators:(OI)(CI)(F)
+    BUILTIN\Users:(OI)(CI)(RX)
+registry key, entries that allow changes:
+    BUILTIN\Administrators  FullControl
+    NT AUTHORITY\SYSTEM  FullControl
+
+== PackFeed
+runs as: LocalSystem   start: automatic
+path: C:\Pack Data\Feed Reader\feed.exe
+service access list:
+    (A;;CCLCSWRPWPDTLOCRRC;;;SY)
+    (A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+    (A;;CCLCSWLOCRRC;;;IU)
+    (A;;CCLCSWLOCRRC;;;SU)
+C:\Pack Data\Feed Reader\feed.exe
+    NT AUTHORITY\SYSTEM:(I)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Users:(I)(RX)
+C:\Pack Data\Feed Reader
+    NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+    BUILTIN\Administrators:(I)(OI)(CI)(F)
+    BUILTIN\Users:(I)(OI)(CI)(RX)
+C:\Pack Data
+    NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+    BUILTIN\Administrators:(OI)(CI)(F)
+    BUILTIN\Users:(OI)(CI)(RX)
+    BUILTIN\Users:(WD)
+registry key, entries that allow changes:
+    BUILTIN\Administrators  FullControl
+    NT AUTHORITY\SYSTEM  FullControl
+
+== PackGate
+runs as: LocalSystem   start: automatic
+path: "C:\Program Files\Gate\gate.exe"
+service access list:
+    (D;;DC;;;AU)
+    (A;;CCLCSWRPWPDTLOCRRC;;;SY)
+    (A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+    (A;;CCLCSWLOCRRC;;;IU)
+    (A;;CCLCSWLOCRRC;;;SU)
+    (A;;CCDCLCSWRPWPLOCRRC;;;S-1-5-21-2121784060-3806892410-1519282942-1008)
+C:\Program Files\Gate\gate.exe
+    NT AUTHORITY\SYSTEM:(I)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Users:(I)(RX)
+C:\Program Files\Gate
+    NT SERVICE\TrustedInstaller:(I)(F)
+    NT SERVICE\TrustedInstaller:(I)(CI)(IO)(F)
+    NT AUTHORITY\SYSTEM:(I)(F)
+    NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+    BUILTIN\Users:(I)(RX)
+    BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+    CREATOR OWNER:(I)(OI)(CI)(IO)(F)
+registry key, entries that allow changes:
+    BUILTIN\Administrators  FullControl
+    NT AUTHORITY\SYSTEM  FullControl
+
+== PackMail
+runs as: LocalSystem   start: automatic
+path: "C:\Program Files\Mail\mail.exe"
+service access list:
+    (A;;CCLCSWRPWPDTLOCRRC;;;SY)
+    (A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+    (A;;CCLCSWLOCRRC;;;IU)
+    (A;;CCLCSWLOCRRC;;;SU)
+    (A;;CCDCLCSWLOCRRC;;;BU)
+C:\Program Files\Mail\mail.exe
+    NT AUTHORITY\SYSTEM:(I)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Users:(I)(RX)
+C:\Program Files\Mail
+    NT SERVICE\TrustedInstaller:(I)(F)
+    NT SERVICE\TrustedInstaller:(I)(CI)(IO)(F)
+    NT AUTHORITY\SYSTEM:(I)(F)
+    NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+    BUILTIN\Users:(I)(RX)
+    BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+    CREATOR OWNER:(I)(OI)(CI)(IO)(F)
+registry key, entries that allow changes:
+    BUILTIN\Administrators  FullControl
+    NT AUTHORITY\SYSTEM  FullControl
+
+== PackPrint
+runs as: LocalSystem   start: automatic
+path: "C:\Program Files\Print\print.exe"
+service access list:
+    (A;;CCLCSWRPWPDTLOCRRC;;;SY)
+    (A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+    (A;;CCLCSWLOCRRC;;;IU)
+    (A;;CCLCSWLOCRRC;;;SU)
+    (A;;CCDCLCSWRPWPLOCRRC;;;S-1-5-21-2121784060-3806892410-1519282942-1009)
+C:\Program Files\Print\print.exe
+    NT AUTHORITY\SYSTEM:(I)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Users:(I)(RX)
+C:\Program Files\Print
+    NT SERVICE\TrustedInstaller:(I)(F)
+    NT SERVICE\TrustedInstaller:(I)(CI)(IO)(F)
+    NT AUTHORITY\SYSTEM:(I)(F)
+    NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+    BUILTIN\Users:(I)(RX)
+    BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+    CREATOR OWNER:(I)(OI)(CI)(IO)(F)
+registry key, entries that allow changes:
+    BUILTIN\Administrators  FullControl
+    NT AUTHORITY\SYSTEM  FullControl
+
+== PackScan
+runs as: LocalSystem   start: automatic
+path: C:\Program Files\Scan Station\scan.exe
+service access list:
+    (A;;CCLCSWRPWPDTLOCRRC;;;SY)
+    (A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+    (A;;CCLCSWLOCRRC;;;IU)
+    (A;;CCLCSWLOCRRC;;;SU)
+C:\Program Files\Scan Station\scan.exe
+    NT AUTHORITY\SYSTEM:(I)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Users:(I)(RX)
+C:\Program Files\Scan Station
+    NT SERVICE\TrustedInstaller:(I)(F)
+    NT SERVICE\TrustedInstaller:(I)(CI)(IO)(F)
+    NT AUTHORITY\SYSTEM:(I)(F)
+    NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+    BUILTIN\Users:(I)(RX)
+    BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+    CREATOR OWNER:(I)(OI)(CI)(IO)(F)
+registry key, entries that allow changes:
+    BUILTIN\Administrators  FullControl
+    NT AUTHORITY\SYSTEM  FullControl
+
+== PackSync
+runs as: LocalSystem   start: disabled
+path: "C:\Packing\Sync\sync.exe"
+service access list:
+    (A;;CCLCSWRPWPDTLOCRRC;;;SY)
+    (A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+    (A;;CCLCSWLOCRRC;;;IU)
+    (A;;CCLCSWLOCRRC;;;SU)
+C:\Packing\Sync\sync.exe
+    NT AUTHORITY\Authenticated Users:(I)(M)
+    NT AUTHORITY\SYSTEM:(I)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Users:(I)(RX)
+C:\Packing\Sync
+    NT AUTHORITY\Authenticated Users:(OI)(CI)(M)
+    NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+    BUILTIN\Administrators:(I)(OI)(CI)(F)
+    BUILTIN\Users:(I)(OI)(CI)(RX)
+C:\Packing
+    NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+    BUILTIN\Administrators:(OI)(CI)(F)
+    BUILTIN\Users:(OI)(CI)(RX)
+registry key, entries that allow changes:
+    BUILTIN\Administrators  FullControl
+    NT AUTHORITY\SYSTEM  FullControl
+
+== PackTime
+runs as: LocalSystem   start: automatic
+path: "C:\Program Files\Time\time.exe"
+service access list:
+    (A;;CCLCSWRPWPDTLOCRRC;;;SY)
+    (A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)
+    (A;;CCLCSWLOCRRC;;;IU)
+    (A;;CCLCSWLOCRRC;;;SU)
+C:\Program Files\Time\time.exe
+    NT AUTHORITY\SYSTEM:(I)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Users:(I)(RX)
+C:\Program Files\Time
+    NT SERVICE\TrustedInstaller:(I)(F)
+    NT SERVICE\TrustedInstaller:(I)(CI)(IO)(F)
+    NT AUTHORITY\SYSTEM:(I)(F)
+    NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+    BUILTIN\Administrators:(I)(F)
+    BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+    BUILTIN\Users:(I)(RX)
+    BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+    CREATOR OWNER:(I)(OI)(CI)(IO)(F)
+registry key, entries that allow changes:
+    PACK01\Packers  SetValue, ReadKey
+    BUILTIN\Administrators  FullControl
+    NT AUTHORITY\SYSTEM  FullControl

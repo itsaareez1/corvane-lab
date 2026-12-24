@@ -1,0 +1,11 @@
+# Chapter 5 practical lab: stage the activity. Run as the lab admin:
+#   powershell -ExecutionPolicy Bypass -File C:\lab\run.ps1 -File C:\lab\stage-incident.txt
+(Get-Date).ToUniversalTime().ToString("o") | Set-Content C:\lab\incident-start.txt; Get-Content C:\lab\incident-start.txt
+Add-Type -AssemblyName System.DirectoryServices.AccountManagement; $ctx = New-Object System.DirectoryServices.AccountManagement.PrincipalContext('Machine'); foreach ($u in 'administrator','admin','mlindqvist','swhitlow') { try { "$u : " + $ctx.ValidateCredentials($u, '') } catch { "$u : " + $_.Exception.InnerException.Message.Trim() } }
+New-LocalUser -Name svc-backup -Description "Backup service" -NoPassword | Out-Null; Add-LocalGroupMember -Group Administrators -Member svc-backup; Get-LocalGroupMember Administrators | Format-Table Name -AutoSize
+$script = "Invoke-WebRequest -Uri https://www.microsoft.com -UseBasicParsing | Out-Null; 'beacon sent'"; $b64 = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($script)); $b64.Length
+Set-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run -Name CorvaneUpdater -Value "powershell.exe -NoProfile -WindowStyle Hidden -EncodedCommand $b64"; (Get-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run).CorvaneUpdater.Substring(0,70)
+powershell.exe -NoProfile -EncodedCommand $b64
+New-Service -Name CorvaneSync -DisplayName "Corvane Manifest Sync" -BinaryPathName "C:\Program Files\Corvane Tools\Manifest Sync\sync.exe" -StartupType Manual | Format-Table Name,Status -AutoSize
+Compress-Archive -Path C:\Corvane\Finance\q4-forecast.txt -DestinationPath C:\Corvane\Finance\export.zip -Force; Get-ChildItem C:\Corvane\Finance | Format-Table Name,Length -AutoSize
+$a = 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD'; $b = '-ANTIVIRUS-TEST-FILE!$H+H*'; Set-Content C:\Corvane\eicar-test.txt ($a + $b) -NoNewline; Start-Sleep 5; Test-Path C:\Corvane\eicar-test.txt

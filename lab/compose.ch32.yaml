@@ -1,0 +1,13 @@
+# Chapter 32: the workbench of Chapter 31, with Ghidra. Still no network.
+#   docker compose -f compose.ch31.yaml -f compose.ch32.yaml up -d
+# Needs vr/fetch32.sh first.
+services:
+  bench:
+    mem_limit: 3g
+    extra_hosts:                 # the box's home is the bench itself
+      - "limits.tyngdal.example:127.0.0.1"
+    volumes:
+      - re:/opt/re:ro
+      - ../scripts/ch32:/opt/ch32:ro
+volumes:
+  re: {name: corvane_re_tools, external: true}

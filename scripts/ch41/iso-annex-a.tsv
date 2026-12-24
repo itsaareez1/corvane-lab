@@ -1,0 +1,53 @@
+# Controls of ISO/IEC 27001:2022, Annex A, that this chapter's mapping
+# uses: 48 of the 93. The numbers are the standard's. The labels are
+# this book's own short descriptions, NOT the standard's titles or
+# text. Buy the standard (or ISO/IEC 27002:2022) for those.
+# id	theme	label
+5.2	organizational	Who is responsible for what in security
+5.9	organizational	A list of what the company has, with an owner for each thing
+5.14	organizational	Rules for sending information, e-mail included
+5.15	organizational	Rules for who may reach what
+5.16	organizational	Each identity is known and managed over its life
+5.17	organizational	Passwords, keys and other secrets are handed out and kept safely
+5.18	organizational	Rights are given, reviewed and taken away
+5.19	organizational	Security in dealings with suppliers
+5.20	organizational	Security written into suppliers' contracts
+5.21	organizational	Security along the supply chain of software and services
+5.22	organizational	Watching and reviewing what suppliers deliver
+5.23	organizational	Security in buying and using cloud services
+5.24	organizational	Planning and preparing for incidents
+5.25	organizational	Deciding whether an event is an incident
+5.26	organizational	Responding to incidents
+5.28	organizational	Collecting evidence
+5.30	organizational	Being ready to keep IT running in a crisis
+5.31	organizational	Knowing the laws, rules and contracts that apply
+5.34	organizational	Protecting personal data
+5.35	organizational	Independent review of security (a penetration test is one)
+5.36	organizational	Checking that the company keeps its own rules and standards
+5.37	organizational	Written procedures for running systems
+6.3	people	Awareness and training
+6.8	people	A way for people to report what they notice
+7.2	physical	Doors, badges and visitors
+7.4	physical	Watching premises
+8.1	technological	Phones and other devices in users' hands
+8.2	technological	Administrator rights are few and controlled
+8.3	technological	Applications check who may see or change what
+8.4	technological	Access to source code
+8.5	technological	Sign-in is done safely
+8.8	technological	Technical vulnerabilities are found and dealt with
+8.9	technological	Settings are defined, applied and checked
+8.12	technological	Keeping data from leaking out
+8.13	technological	Backups, and restores that are tested
+8.15	technological	Logs are written, kept and protected
+8.16	technological	Somebody watches for unusual activity
+8.20	technological	Networks and network devices are secured
+8.21	technological	Network services are secured
+8.22	technological	Networks are kept apart
+8.24	technological	Cryptography and keys are used properly
+8.25	technological	Security is part of how software is developed
+8.26	technological	Security requirements for applications
+8.28	technological	Code is written securely
+8.29	technological	Security testing before software is accepted
+8.30	technological	Development done by others is directed and checked
+8.31	technological	Development, test and production are kept apart
+8.32	technological	Changes are controlled

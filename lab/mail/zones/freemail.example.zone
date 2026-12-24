@@ -1,0 +1,6 @@
+$ORIGIN freemail.example.
+$TTL 5
+@ IN SOA ns.lab.test. host.lab.test. ( 1 60 60 600 5 )
+@ IN NS ns.lab.test.
+@ IN TXT "v=spf1 ip4:10.10.90.200 -all"
+_dmarc IN TXT "v=DMARC1; p=none"

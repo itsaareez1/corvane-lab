@@ -1,0 +1,23 @@
+# One file per finding: findings/HF-01.yaml to HF-08.yaml.
+id: HF-00
+title: One sentence that says what is wrong, in the reader's words
+severity: Medium          # Critical, High, Medium or Low
+cvss: AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N   # or leave out, and give
+score: 5.3                                  # a cvss-reason instead
+# severity-reason: why the rating differs from the score's band
+# cvss-reason: why this finding has no vector
+where: address (name), and the part of it
+found: 2027-07-26
+summary: >-
+  What you found, in two or three sentences.
+impact: >-
+  What it means for Halden Freight's business.
+steps:
+  - What a stranger does first to see it again.
+  - And then.
+evidence:
+  - hf-00-name.txt
+fix:
+  - what: What to do, so that somebody can tell when it's done.
+    who: A name
+    when: A date, or "done" with a date

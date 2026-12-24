@@ -1,0 +1,23 @@
+# w07: test and notify, for main and its maintenance branches.
+name: w07 tests, notify main-*
+on:
+  push:
+    branches: ['**']
+env:
+  CI_TOKEN: ${{ github.token }}
+jobs:
+  test-and-notify:
+    if: contains(github.ref_name, 'main')
+    runs-on: self-hosted
+    env:
+      NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+    steps:
+      - name: Check out
+        run: |
+          git clone -q \
+            "https://ci:$CI_TOKEN@git.lab.test/$GITHUB_REPOSITORY" .
+          git checkout -q "$GITHUB_SHA"
+      - name: Tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Notify
+        run: sh ci/notify.sh "main is green"

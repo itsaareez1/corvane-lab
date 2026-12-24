@@ -1,0 +1,54 @@
+#!/bin/bash
+# det: the sandbox. One virtual machine made from the same template as
+# tw-ws07, with no way out: its whole world is a bridge inside this
+# container, and "the internet" is fakenet.py.
+#   det start          a fresh machine, a capture and the fake internet
+#   det put FILE...    copy files into the machine (folder ~/in)
+#   det sh 'COMMAND'   run a command in the machine
+#   det get PATH       copy a file out of the machine (into sandbox/)
+#   det net            what the machine asked the "internet" so far
+#   det back           the machine as it was right after det start,
+#                      and an empty log
+#   det stop           switch it off; sandbox/ keeps the logs
+. /opt/dfir/vmlib.sh
+S=/root/ch38/sandbox
+SCP="scp -q -i /vm/lab_key -o StrictHostKeyChecking=no \
+  -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR"
+guest() { $SSH ikos@$GUEST "$@"; }
+fake() { : > $S/net.jsonl
+  python3 /opt/dfir/fakenet.py 203.0.113.80 /opt/dfir/empty \
+    $S/net.jsonl "$(date -u -d 2027-06-08T13:10:00 +%s)" \
+    > /dev/null 2>&1 &
+  echo $! > /vm/fakenet.pid; }
+stop() { [ -s "/vm/$1.pid" ] && kill "$(cat "/vm/$1.pid")" 2> /dev/null
+         : > "/vm/$1.pid"; }
+case "$1" in
+  start)
+    "$0" stop > /dev/null 2>&1
+    rm -rf /root/ch38/sandbox; mkdir -p $S; net_up
+    qemu-img create -q -f qcow2 -F qcow2 -b /vm/base.qcow2 /vm/sand.qcow2
+    fake
+    tcpdump -i det0 -U -w $S/net.pcap not port 22 > /dev/null 2>&1 &
+    echo $! > /vm/tcpdump.pid
+    vm_start /vm/sand.qcow2 2027-06-08T13:10:00
+    vm_wait_up || { echo "the machine didn't come up"; exit 1; }
+    until guest mkdir -p in 2> /dev/null; do sleep 1; done
+    qmp '{"execute":"human-monitor-command",
+      "arguments":{"command-line":"savevm clean"}}' > /dev/null
+    echo "sandbox is up: a fresh copy of the template, no way out"
+    ;;
+  put) shift; $SCP "$@" ikos@$GUEST:in/ ;;
+  sh) shift; guest "$@" ;;
+  get) $SCP ikos@$GUEST:"$2" $S/ ;;
+  net) python3 /opt/dfir/netlog.py $S/net.jsonl ;;
+  back)
+    qmp '{"execute":"human-monitor-command",
+      "arguments":{"command-line":"loadvm clean"}}' > /dev/null
+    stop fakenet; fake
+    echo "sandbox is clean again" ;;
+  stop)
+    [ -s /vm/qemu.pid ] && qmp '{"execute":"quit"}' > /dev/null 2>&1
+    vm_wait_off; stop fakenet; stop tcpdump; net_down
+    rm -f /vm/sand.qcow2; echo "sandbox is off" ;;
+  *) sed -n '2,13p' "$0" ;;
+esac

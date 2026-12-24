@@ -1,0 +1,48 @@
+frostline.example: directory export
+made by its administrator, 15 April 2027
+
+== accounts (all enabled unless it says otherwise)
+name   folder (OU)   member of           notes
+alva   Office        Desk
+bram   Shops         Print-Team
+cato   Shops         Domain Admins       takes no permissions from OU
+dina   Office        Backup-Team
+emil   Office        GPO-Editors
+fria   Office        Desk, Ops-Owners    disabled
+gabe   Service       Sync-A              service account, set 2020-02-11
+hana   Service       Sync-A, Sync-B      service account, set 2026-11-30
+ivar   Office        PC-Team
+jonn   Office        Rack-Team
+kaia   Shops         Ops-Admins-Old
+
+== groups inside groups
+Backup-Team is a member of Night-Shift
+
+== computers
+FROST-DC1   Domain Controllers   domain controller
+FROST-DC2   Domain Controllers   domain controller
+FROST-PC2   Office
+FROST-SQL   Servers
+
+== permissions that aren't Windows' defaults
+who           right                       on
+Desk          reset passwords             OU Shops, and all users in it
+Ops-Owners    take ownership              group Ops-Admins
+Night-Shift   change the members          group Ops-Admins
+Ops-Admins    change the permissions      the domain
+Sync-A        Replicating Directory       the domain
+              Changes
+Sync-B        Replicating Directory       the domain
+              Changes All
+PC-Team       full control                computer FROST-PC2
+Rack-Team     full control                computer FROST-DC2
+Print-Team    edit                        policy Shop Printers
+GPO-Editors   edit                        policy Baseline
+Ops-Admins-Old  read                      the domain
+
+== group policies
+Default Domain Policy               linked to: the domain
+Default Domain Controllers Policy   linked to: OU Domain Controllers
+Shop Printers                       linked to: OU Shops
+Baseline                            linked to: OU Servers,
+                                               OU Domain Controllers

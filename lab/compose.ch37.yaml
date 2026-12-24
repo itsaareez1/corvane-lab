@@ -1,0 +1,153 @@
+# Chapter 37: the exercise network again, now with a real SIEM (Wazuh).
+#   docker compose -p corvane-blue -f compose.ch37.yaml up -d
+# scripts/ch37/blue.sh does everything you need.
+# LAB ONLY: misconfigured on purpose. Every key and password is
+# published, Wazuh's own default passwords included.
+
+x-host: &host
+  image: corvane-emu-host
+  build: {context: ./emu, target: host}
+  cgroup: private
+  security_opt: [writable-cgroups=true]
+  tmpfs: [/run, /run/lock]
+  stop_grace_period: 2s
+
+x-net: &small
+  image: corvane-net
+  init: true
+  stop_grace_period: 1s
+
+x-limits: &limits
+  memlock: {soft: -1, hard: -1}
+  nofile: {soft: 65536, hard: 65536}
+
+services:
+  jump01:                # suppliers log in here
+    <<: *host
+    container_name: blue-jump01
+    hostname: jump01
+    networks: {emu: {ipv4_address: 10.10.94.5}}
+  file01:                # the dispatch share with the pick lists
+    <<: *host
+    container_name: blue-file01
+    hostname: file01
+    networks: {emu: {ipv4_address: 10.10.94.20}}
+  bkp01:                 # the backups
+    <<: *host
+    container_name: blue-bkp01
+    hostname: bkp01
+    volumes: ["./blue/night/fetch-copy:/night/fetch-copy:ro"]
+    networks: {emu: {ipv4_address: 10.10.94.45}}
+  wms01:                 # the warehouse system
+    <<: *small
+    container_name: blue-wms01
+    hostname: wms01
+    entrypoint: ["sh", "-c", "install -m 600 /emu/host/keys/wms
+      /run/wms.key; exec python3 /emu/siem/wms.py"]
+    volumes: ["./emu:/emu:ro"]
+    networks: {emu: {ipv4_address: 10.10.94.50}}
+  tidewell01:            # the supplier's support computer
+    <<: *small
+    container_name: blue-tidewell01
+    hostname: tidewell01
+    entrypoint: ["sh", "-c", "install -m 600 /emu/host/keys/tidewell
+      /run/copy.key; exec sh /emu/siem/tidewell.sh"]
+    volumes: ["./emu:/emu:ro"]
+    networks: {emu: {ipv4_address: 10.10.94.77}}
+  visitor:               # an address that nobody knows (blue.sh night)
+    <<: *small
+    container_name: blue-visitor
+    hostname: visitor
+    entrypoint: ["sleep", "infinity"]
+    volumes: ["./blue/night:/night:ro"]
+    networks: {emu: {ipv4_address: 10.10.94.66}}
+
+  siem01:                # Wazuh's manager: receives, decodes, alerts
+    image: wazuh/wazuh-manager:4.14.12
+    container_name: blue-siem01
+    hostname: siem01
+    ulimits:
+      memlock: {soft: -1, hard: -1}
+      nofile: {soft: 655360, hard: 655360}
+    stop_grace_period: 5s
+    environment:
+      - INDEXER_URL=https://wazuh.indexer:9200
+      - INDEXER_USERNAME=admin
+      - INDEXER_PASSWORD=SecretPassword
+      - FILEBEAT_SSL_VERIFICATION_MODE=full
+      - SSL_CERTIFICATE_AUTHORITIES=/etc/ssl/root-ca.pem
+      - SSL_CERTIFICATE=/etc/ssl/filebeat.pem
+      - SSL_KEY=/etc/ssl/filebeat.key
+      - API_USERNAME=wazuh-wui
+      - API_PASSWORD=MyS3cr37P450r.*-
+    volumes:
+      - ./blue/wazuh/certs/root-ca.pem:/etc/ssl/root-ca.pem:ro
+      - ./blue/wazuh/certs/wazuh.manager.pem:/etc/ssl/filebeat.pem:ro
+      - ./blue/wazuh/certs/wazuh.manager-key.pem:/etc/ssl/filebeat.key:ro
+      - ./blue/wazuh/ossec.conf:/wazuh-config-mount/etc/ossec.conf:ro
+    networks:
+      emu: {ipv4_address: 10.10.94.10}
+      mon: {ipv4_address: 10.10.95.10, aliases: [wazuh.manager]}
+  indexer:               # stores and searches (OpenSearch inside)
+    image: wazuh/wazuh-indexer:4.14.12
+    container_name: blue-indexer
+    hostname: wazuh.indexer
+    ulimits: *limits
+    stop_grace_period: 5s
+    environment: ["OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g"]
+    volumes:
+      - ./blue/wazuh/certs/root-ca.pem:/usr/share/wazuh-indexer/config/certs/root-ca.pem:ro
+      - ./blue/wazuh/certs/wazuh.indexer.pem:/usr/share/wazuh-indexer/config/certs/wazuh.indexer.pem:ro
+      - ./blue/wazuh/certs/wazuh.indexer-key.pem:/usr/share/wazuh-indexer/config/certs/wazuh.indexer.key:ro
+      - ./blue/wazuh/certs/admin.pem:/usr/share/wazuh-indexer/config/certs/admin.pem:ro
+      - ./blue/wazuh/certs/admin-key.pem:/usr/share/wazuh-indexer/config/certs/admin-key.pem:ro
+      - ./blue/wazuh/config/wazuh_indexer/wazuh.indexer.yml:/usr/share/wazuh-indexer/config/opensearch.yml:ro
+      - ./blue/wazuh/config/wazuh_indexer/internal_users.yml:/usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml:ro
+    networks:
+      mon: {ipv4_address: 10.10.95.11, aliases: [wazuh.indexer]}
+  dashboard:             # the pages: https://127.0.0.1:8443
+    image: wazuh/wazuh-dashboard:4.14.12
+    container_name: blue-dashboard
+    hostname: wazuh.dashboard
+    stop_grace_period: 3s
+    environment:
+      - INDEXER_USERNAME=admin
+      - INDEXER_PASSWORD=SecretPassword
+      - WAZUH_API_URL=https://wazuh.manager
+      - DASHBOARD_USERNAME=kibanaserver
+      - DASHBOARD_PASSWORD=kibanaserver
+      - API_USERNAME=wazuh-wui
+      - API_PASSWORD=MyS3cr37P450r.*-
+    volumes:
+      - ./blue/wazuh/certs/wazuh.dashboard.pem:/usr/share/wazuh-dashboard/certs/wazuh-dashboard.pem:ro
+      - ./blue/wazuh/certs/wazuh.dashboard-key.pem:/usr/share/wazuh-dashboard/certs/wazuh-dashboard-key.pem:ro
+      - ./blue/wazuh/certs/root-ca.pem:/usr/share/wazuh-dashboard/certs/root-ca.pem:ro
+      - ./blue/wazuh/config/wazuh_dashboard/opensearch_dashboards.yml:/usr/share/wazuh-dashboard/config/opensearch_dashboards.yml:ro
+      - ./blue/wazuh/config/wazuh_dashboard/wazuh.yml:/usr/share/wazuh-dashboard/data/wazuh/config/wazuh.yml:ro
+    depends_on: [indexer]
+    networks:
+      mon: {ipv4_address: 10.10.95.12, aliases: [wazuh.dashboard]}
+      blue-browser: {}
+    ports: ["127.0.0.1:8443:5601"]
+
+  kali-blue:             # you, at Alma's workbench
+    image: corvane-kali-blue
+    build: {context: ., dockerfile: blue/Dockerfile}
+    container_name: kali-blue
+    hostname: kali-blue
+    init: true
+    volumes: ["../scripts/ch37:/opt/ch37:ro"]
+    networks:
+      emu: {ipv4_address: 10.10.94.98}
+      mon: {ipv4_address: 10.10.95.99}
+
+networks:
+  emu:
+    name: corvane_blue_emu
+    internal: true
+    ipam: {config: [{subnet: 10.10.94.0/24}]}
+  mon:
+    name: corvane_blue_mon      # the SIEM's own back room
+    internal: true
+    ipam: {config: [{subnet: 10.10.95.0/24}]}
+  blue-browser: {name: corvane_blue_browser}

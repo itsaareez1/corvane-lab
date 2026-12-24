@@ -1,0 +1,7 @@
+engagement:   NQ-2027-01
+client:       Northquay Cold Storage
+authorized:   2027-06-18, Ragna Holt (managing director)
+lead:         you
+reviewer:     your colleague
+report-final: 2027-07-14
+delete-after: 2027-10-12

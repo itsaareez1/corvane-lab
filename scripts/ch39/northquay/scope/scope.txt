@@ -1,0 +1,6 @@
+# NQ-2027-01 scope, from the signed authorization (section 3).
+192.0.2.32/29          # Northquay's own addresses on the internet
+10.60.10.0/24          # office
+10.60.20.0/24          # servers
+10.60.30.0/24          # warehouse handhelds
+10.60.40.0/24          # guest Wi-Fi

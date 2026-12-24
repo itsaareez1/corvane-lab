@@ -1,0 +1,231 @@
+[
+ {
+  "ip": "203.0.113.5",
+  "hostnames": [
+   "vpn.corvane.example"
+  ],
+  "last_seen": "2027-01-14",
+  "org": "Corvane Logistics Ltd.",
+  "ports": [
+   443
+  ],
+  "data": [
+   {
+    "port": 443,
+    "transport": "tcp",
+    "product": "Fortinet FortiGate SSL VPN",
+    "http": {
+     "status": 200,
+     "title": "Please Login",
+     "server": "xxxxxxxx-xxxxx"
+    },
+    "tls": {
+     "versions": [
+      "TLSv1.2",
+      "TLSv1.3"
+     ],
+     "subject_cn": "*.corvane.example",
+     "issuer": "C=GB, O=Example Trust Services Ltd, CN=Example OV TLS CA 2023",
+     "expires": "2027-02-21"
+    }
+   }
+  ]
+ },
+ {
+  "ip": "203.0.113.10",
+  "hostnames": [
+   "portal.corvane.example"
+  ],
+  "last_seen": "2027-01-15",
+  "org": "Corvane Logistics Ltd.",
+  "ports": [
+   80,
+   443
+  ],
+  "data": [
+   {
+    "port": 80,
+    "transport": "tcp",
+    "http": {
+     "status": 301,
+     "server": "awselb/2.0",
+     "location": "https://portal.corvane.example:443/"
+    }
+   },
+   {
+    "port": 443,
+    "transport": "tcp",
+    "http": {
+     "status": 200,
+     "server": "awselb/2.0",
+     "title": "Corvane Customer Portal"
+    },
+    "tls": {
+     "versions": [
+      "TLSv1.2",
+      "TLSv1.3"
+     ],
+     "subject_cn": "portal.corvane.example",
+     "issuer": "C=GB, O=Example Trust Services Ltd, CN=Example OV TLS CA 2023",
+     "expires": "2027-04-22"
+    }
+   }
+  ]
+ },
+ {
+  "ip": "203.0.113.11",
+  "hostnames": [
+   "api.corvane.example"
+  ],
+  "last_seen": "2027-01-15",
+  "org": "Corvane Logistics Ltd.",
+  "ports": [
+   443
+  ],
+  "data": [
+   {
+    "port": 443,
+    "transport": "tcp",
+    "http": {
+     "status": 401,
+     "server": "envoy",
+     "body": "{\"error\": \"missing API key\"}"
+    },
+    "tls": {
+     "versions": [
+      "TLSv1.2",
+      "TLSv1.3"
+     ],
+     "subject_cn": "api.corvane.example",
+     "issuer": "C=GB, O=Example Trust Services Ltd, CN=Example OV TLS CA 2023",
+     "expires": "2027-03-06"
+    }
+   }
+  ]
+ },
+ {
+  "ip": "203.0.113.12",
+  "hostnames": [
+   "assist.corvane.example"
+  ],
+  "last_seen": "2027-01-13",
+  "org": "Corvane Logistics Ltd.",
+  "ports": [
+   443
+  ],
+  "data": [
+   {
+    "port": 443,
+    "transport": "tcp",
+    "http": {
+     "status": 200,
+     "server": "awselb/2.0",
+     "title": "Corvane Support Assistant"
+    },
+    "tls": {
+     "versions": [
+      "TLSv1.2",
+      "TLSv1.3"
+     ],
+     "subject_cn": "assist.corvane.example",
+     "issuer": "C=US, O=Example ACME Trust, CN=EAT R3",
+     "expires": "2027-02-06"
+    }
+   }
+  ]
+ },
+ {
+  "ip": "203.0.113.15",
+  "hostnames": [
+   "carriers.corvane.example"
+  ],
+  "last_seen": "2027-01-09",
+  "org": "Corvane Logistics Ltd.",
+  "ports": [
+   8443
+  ],
+  "data": [
+   {
+    "port": 8443,
+    "transport": "tcp",
+    "http": {
+     "status": 200,
+     "server": "nginx",
+     "title": "Corvane Carrier Portal"
+    },
+    "tls": {
+     "versions": [
+      "TLSv1",
+      "TLSv1.1",
+      "TLSv1.2"
+     ],
+     "subject_cn": "carriers.corvane.example",
+     "issuer": "CN=carriers.corvane.example",
+     "expires": "2024-03-01",
+     "self_signed": true,
+     "key": "RSA 1024",
+     "signature": "sha1WithRSAEncryption"
+    }
+   }
+  ]
+ },
+ {
+  "ip": "203.0.113.22",
+  "hostnames": [
+   "sftp.corvane.example"
+  ],
+  "last_seen": "2027-01-16",
+  "org": "Corvane Logistics Ltd.",
+  "ports": [
+   22
+  ],
+  "data": [
+   {
+    "port": 22,
+    "transport": "tcp",
+    "banner": "SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4"
+   }
+  ]
+ },
+ {
+  "ip": "203.0.113.40",
+  "hostnames": [
+   "staging-portal.corvane.example"
+  ],
+  "last_seen": "2027-01-12",
+  "org": "Corvane Logistics Ltd.",
+  "ports": [
+   443,
+   8080
+  ],
+  "data": [
+   {
+    "port": 443,
+    "transport": "tcp",
+    "http": {
+     "status": 200,
+     "server": "Werkzeug/3.1.3 Python/3.13.5",
+     "title": "Corvane Customer Portal (STAGING)"
+    },
+    "tls": {
+     "versions": [
+      "TLSv1.2",
+      "TLSv1.3"
+     ],
+     "subject_cn": "staging-portal.corvane.example",
+     "issuer": "C=US, O=Example ACME Trust, CN=EAT R3",
+     "expires": "2027-01-26"
+    }
+   },
+   {
+    "port": 8080,
+    "transport": "tcp",
+    "http": {
+     "status": 200,
+     "server": "Werkzeug/3.1.3 Python/3.13.5",
+     "title": "Corvane Customer Portal (STAGING)"
+    }
+   }
+  ]
+ }
+]

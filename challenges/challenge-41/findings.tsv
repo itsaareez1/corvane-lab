@@ -1,0 +1,12 @@
+# Halden Freight, test week 26 to 30 July 2027 (HF-2027-01).
+# One line for each finding. None of these was new in July: each
+# had been so since before May.
+# id	rating	what was found
+HF-01	Critical	The supplier's account on the warehouse system had a password that follows the supplier's known pattern. It was longer than 12 characters. Changed on 27 July
+HF-02	High	A script on a share that every employee can read holds the password of the transport system's database owner
+HF-03	High	A folder with copies of 212 drivers' passports and licences can be read by every employee of both companies
+HF-04	High	Two of the four Global Administrators of the Microsoft 365 tenant have no second factor
+HF-05	Medium	The remote access gateway, which faces the internet, runs firmware built in March 2023; its maker has published two advisories rated high since
+HF-06	Medium	All fourteen scanners at Site 2 open their settings page with one four-digit code, printed on a sticker on the cradle
+HF-07	Medium	The firewall's administration page answers on port 8443 from the internet
+HF-08	Medium	The domain controller's security log holds 20 MB, about three days, and is copied nowhere

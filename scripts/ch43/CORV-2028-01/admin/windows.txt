@@ -1,0 +1,10 @@
+# CORV-2028-01 testing windows: rules of engagement 1.0, section 6.
+# A closed line always wins over an open one.
+zone    +01:00                # Port Halden in winter
+#       from              to                what      note
+open    2028-02-07T08:00  2028-02-18T17:00  external  DMZ, portal, API
+open    2028-02-08T08:00  2028-02-08T15:00  internal  Sam on site
+open    2028-02-11T08:00  2028-02-11T15:00  internal  Marta on site
+closed  2028-02-08T15:00  2028-02-08T18:00  all       evening trucks load
+closed  2028-02-11T15:00  2028-02-11T18:00  all       evening trucks load
+closed  2028-02-14T06:00  2028-02-14T10:00  external  database maintenance

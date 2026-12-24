@@ -1,0 +1,18 @@
+# How Sigma's field names are called in Corvane's Wazuh.
+name: Corvane's Wazuh
+priority: 30
+transformations:
+  - id: corvane_fields
+    type: field_name_mapping
+    mapping:
+      CommandLine: data.command
+      User: data.account
+      Computer: predecoder.hostname
+  - id: corvane_exec_lines
+    type: add_condition
+    conditions:
+      decoder.name: corvane-exec
+    rule_conditions:
+      - type: logsource
+        product: linux
+        category: process_creation

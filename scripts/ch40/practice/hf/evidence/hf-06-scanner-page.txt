@@ -1,0 +1,6 @@
+HF-2027-01  HF-06  28 July 2027, 09:30, Site 2, scanner 10.70.30.21
+http://10.70.30.21/ : "Handheld settings. Enter PIN"
+PIN from the sticker on the charging cradle: accepted. PIN not recorded here.
+Page offers: Wi-Fi, Server address, Reset to factory.
+Same page and same PIN on 10.70.30.22 (checked the login only).
+Nothing was changed. 14 scanners in the asset list.

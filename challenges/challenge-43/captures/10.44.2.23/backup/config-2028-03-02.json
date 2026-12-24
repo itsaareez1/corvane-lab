@@ -1,0 +1,15 @@
+{
+  "device": "TT-80 pallet scale display",
+  "site": "Warehouse 2, dock 3",
+  "installed": "2028-03-02",
+  "installer": "Veiholm Scales",
+  "network": {
+    "eth0": "10.44.2.23/24"
+  },
+  "upload": {
+    "url": "http://wms02.corvane.example:8080/weights",
+    "user": "svc-scale",
+    "password": "(removed from this capture)"
+  },
+  "service_note": "Q09SVkFORXtjb3VudF93aGF0X2Fuc3dlcnN9"
+}

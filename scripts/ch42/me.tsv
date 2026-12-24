@@ -1,0 +1,17 @@
+# Your own levels, at the end of the Corvane year. Change them to
+# your real ones before you use this for yourself.
+# area	level	evidence (one thing you could show or name)
+A01	3	Daily work
+A02	3	Phase 1 and the OSINT report
+A03	3	Phase 1 report; the vulnerability management programme
+A04	3	The portal days and their findings
+A05	3	API and shop days; pipeline review
+A06	3	Phase 2 network and server weeks
+A07	2	The directory assessment, as second tester; never led one
+A08	2	The wireless day and the test calls
+A09	2	Cloud and cluster days, both guided by the client's engineers
+A10	1	One day on the drivers' app
+A11	1	Sortvik's gate program: one advisory, with help
+A12	1	One week, guided
+A13	2	The SIEM day, one incident, one forensic case
+A14	3	Final report, engagement package, control matrix

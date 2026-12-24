@@ -1,0 +1,6 @@
+# What the file should have looked like.
+Contact: mailto:security@vardelys.example
+Contact: https://www.vardelys.example/report
+Expires: 2028-06-30T23:00:00Z
+Policy: https://www.vardelys.example/disclosure-policy
+Preferred-Languages: no, en

@@ -1,0 +1,13 @@
+CORV-2027-01  F21  16 March 2027, 14:49 (Port Halden)
+Test copy, portal 2.14.2.
+Signed in as adam.user (Pentest Company A, customer 90001).
+First five columns only. Company B is a test company made for this test.
+
+$ curl -s -b adam.jar \
+    "$P/api/export?format=csv&customer_id=90002" | cut -d, -f1-5
+customer_id,ref,origin,destination,carrier
+90002,CVN-2611-06283,Leeds,Rotterdam,Nordfrakt AS
+90002,CVN-2612-06260,Budapest,Oslo,Nordfrakt AS
+90002,CVN-2612-06316,Manchester,Oslo,Skagen Linjer
+90002,CVN-2612-06347,Port Halden DC1,Gothenburg,Brenner Transport
+90002,CVN-2612-06365,Hamburg,Aarhus,Skagen Linjer

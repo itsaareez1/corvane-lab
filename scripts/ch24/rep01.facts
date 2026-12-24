@@ -1,0 +1,15 @@
+ssh.maxauthtries=6
+ssh.permitrootlogin=without-password
+ssh.passwordauthentication=yes
+ssh.x11forwarding=yes
+login.pass_max_days=99999
+login.encrypt_method=YESCRYPT
+sudo.nopasswd_rules=2
+sudo.log_remote=
+account.ostrand.password_age_days=862
+accounts.password_over_365_days=1
+accounts.uid0=1
+patch.unattended_upgrades=no
+patch.last_apt_run=2026-12-19
+firewall.input_policy=drop
+services.own_software_as_root=1

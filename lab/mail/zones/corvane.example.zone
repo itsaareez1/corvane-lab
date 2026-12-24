@@ -1,0 +1,13 @@
+$ORIGIN corvane.example.
+$TTL 5
+@ IN SOA ns.lab.test. host.lab.test. ( 1 60 60 600 5 )
+@ IN NS ns.lab.test.
+@ IN A 198.51.100.77
+@ IN MX 0 corvane-example.mail.protection.outlook.com.
+@ IN TXT "MS=ms48213377"
+selector1._domainkey IN CNAME selector1-corvane-example._domainkey.corvaneltd.onmicrosoft.com.
+www IN A 198.51.100.77
+portal IN A 203.0.113.10
+@ IN TXT "v=spf1 include:spf.protection.outlook.com include:amazonses.com include:_spf.harbourlight.example ~all"
+_dmarc IN TXT "v=DMARC1; p=none; rua=mailto:dmarc-reports@corvane.example"
+crm2019._domainkey IN TXT "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDJ9isJpOQfTUJDp1S5/3zcbcCRdEfNo+XdwDxbFEoRs5WlmtE6zSWG5+dIFJq/GHHMA1ESKYYEsSCedW+guxmVLsi9B8yFO/+a0O0Du34MjDmPI1sZ+IGYqh3wlaZGj0QnFkr7VpyiBlsJrEXOnyndc7OXCXOrmN0wEFLk6nnSTQIDAQAB"

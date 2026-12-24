@@ -1,0 +1,55 @@
+# Chapter 34: Sam's rig. One and a half meters of belt with its
+# controller, a panel, and the maker's box; all simulated.
+#   docker compose -p corvane-rig -f compose.ch34.yaml up -d --build
+# The network has no way out. LAB ONLY: deliberately weak.
+name: corvane-rig
+x-py: &py
+  image: corvane-bench:ch34
+  build: {context: vr, dockerfile: Dockerfile34}
+  init: true
+  cap_drop: [ALL]
+  mem_limit: 128m
+  volumes: ["./rig:/opt/rig:ro"]
+  user: root
+  cap_add: [NET_BIND_SERVICE, SETUID, SETGID]
+  stop_grace_period: 1s
+networks:
+  rig:
+    name: corvane_rig
+    internal: true
+    ipam: {config: [{subnet: 10.20.61.0/24}]}
+services:
+  plc-sim01:
+    <<: *py
+    container_name: plc-sim01
+    hostname: plc-sim01
+    command: python3 /opt/rig/plc.py
+    networks: {rig: {ipv4_address: 10.20.61.40, mac_address: "02:20:61:00:00:40"}}
+  beltlink01:
+    <<: *py
+    container_name: beltlink01
+    hostname: beltlink01
+    command: sh /opt/rig/beltlink.sh
+    networks: {rig: {ipv4_address: 10.20.61.41, mac_address: "02:20:61:00:00:41"}}
+  guard01:                       # for the practical lab
+    <<: *py
+    container_name: guard01
+    hostname: guard01
+    command: python3 /opt/rig/guard.py ${GUARD:-deny 5 6 15 16}
+    networks: {rig: {ipv4_address: 10.20.61.42, mac_address: "02:20:61:00:00:42"}}
+  panel-sim01:
+    <<: *py
+    container_name: panel-sim01
+    hostname: panel-sim01
+    command: python3 /opt/rig/panel.py
+    networks: {rig: {ipv4_address: 10.20.61.45, mac_address: "02:20:61:00:00:45"}}
+  kali-rig:
+    image: corvane-kali-rig
+    build: ./rig
+    container_name: kali-rig
+    hostname: kali-rig
+    init: true
+    command: sleep infinity
+    cap_add: [NET_ADMIN, NET_RAW]
+    networks: {rig: {ipv4_address: 10.20.61.99, mac_address: "02:20:61:00:00:99"}}
+    volumes: ["../scripts/ch34:/opt/ch34:ro"]

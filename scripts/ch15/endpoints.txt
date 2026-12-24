@@ -1,0 +1,17 @@
+# The portal's GET endpoints, for rolecheck.sh. One path per line.
+# Only GET: a role check must never change anything. Test POST and
+# DELETE endpoints by hand, with accounts whose changes you can undo.
+# The reference and invoice belong to Pentest Company A.
+/api/health
+/api/me
+/api/shipments
+/api/shipments/CVN-2612-06194
+/api/invoices
+/api/invoices/1041/pdf
+/api/company/users
+/api/admin/customers
+/api/admin/customers/search?q=Pentest
+/api/admin/customers/90001/users
+/api/export?format=json
+/api/export?format=json&customer_id=90001
+/admin/login

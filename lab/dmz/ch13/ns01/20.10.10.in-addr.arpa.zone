@@ -1,0 +1,14 @@
+$ORIGIN 20.10.10.in-addr.arpa.
+$TTL 3600
+@   IN SOA ns01.dmz.corvane.example. it-ops.corvane.example. (
+           2027012901 3600 900 604800 300 )
+    IN NS  ns01.dmz.corvane.example.
+5   IN PTR vpn01.dmz.corvane.example.
+15  IN PTR web01.dmz.corvane.example.
+21  IN PTR ftp01.dmz.corvane.example.
+22  IN PTR sftp01.dmz.corvane.example.
+23  IN PTR sftp02.dmz.corvane.example.
+40  IN PTR stg-portal01.dmz.corvane.example.
+53  IN PTR ns01.dmz.corvane.example.
+60  IN PTR lbl-prn01.dmz.corvane.example.
+61  IN PTR lbl-prn02.dmz.corvane.example.

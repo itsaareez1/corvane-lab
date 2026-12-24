@@ -1,0 +1,10 @@
+logon-failures.evtx	TA0006-Credential Access/T1110.xxx-Brut force/ID4625-OpenSSH brutforce with valid users.evtx
+logon-refused.evtx	TA0001-Initial access/T1078-Valid accounts/ID4625-failed login with denied access due to account restriction.evtx
+runas.evtx	TA0004-Privilege Escalation/T1134-Access Token Manipulation/ID4688,4648,4624-Runas execution with different user.evtx
+service-psexec.evtx	TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID7045-7036 PSexec service installation.evtx
+service-security.evtx	TA0003-Persistence/T1543.003-Create or Modify System Process-Windows Service/ID4697-MSF payload deployed via service.evtx
+task-created.evtx	TA0002-Execution/T1053.005-Scheduled Task/ID4688-4698 Persistent scheduled task with SYSTEM privileges creation.evtx
+admin-added.evtx	TA0003-Persistence/T1098.xxx-Account manipulation/ID4732-User added to local admin groups.evtx
+log-cleared.evtx	TA0005-Defense Evasion/T1070.001-Clear Windows event logs/ID104-1102-Event log cleared.evtx
+user-created-cmd.evtx	TA0003-Persistence/T1136-Create account/ID4688-User creation via commandline.evtx
+user-created.evtx	TA0003-Persistence/T1136-Create account/ID4720-Local user created.evtx

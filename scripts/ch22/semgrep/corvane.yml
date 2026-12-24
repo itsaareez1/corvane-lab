@@ -1,0 +1,67 @@
+# Corvane's own Semgrep rules (Chapter 22): each one is a finding from
+# this engagement, written as a pattern so the pipeline finds the next
+# one. Run: semgrep scan --metrics=off --config corvane.yml <folder>
+rules:
+  - id: get-route-changes-state
+    languages: [python]
+    severity: ERROR
+    message: >-
+      A GET route changes data here. GET requests can be repeated,
+      cached, prefetched and sent from other sites, so they must not
+      change orders, money or status. Use POST, and check the state
+      on the server (F55).
+    patterns:
+      - pattern-inside: |
+          @app.get(...)
+          def $ROUTE(...):
+            ...
+      - pattern-either:
+          - pattern: mark_paid(...)
+          - patterns:
+              - pattern: execute("$SQL", ...)
+              - metavariable-regex:
+                  metavariable: $SQL
+                  regex: (?i)^\s*(insert|update|delete)\b
+
+  - id: status-check-then-update
+    languages: [python]
+    severity: WARNING
+    message: >-
+      $ROW's status is checked in Python, and the UPDATE that follows
+      doesn't check it again. Two requests at the same moment both
+      pass the check (a race condition). Put the condition in the
+      UPDATE (... WHERE code = %s AND status = 'issued'), check how
+      many rows changed, and only then act (F56).
+    patterns:
+      - pattern: |
+          $ROW = query(...)
+          ...
+          if <... $ROW["status"] ...>:
+              ...
+          ...
+          execute("$SQL", ...)
+      - metavariable-regex:
+          metavariable: $SQL
+          regex: (?is)^\s*update\b(?!.*\bwhere\b.*\bstatus\b)
+
+  - id: java-objectinputstream-without-filter
+    languages: [java]
+    severity: ERROR
+    message: >-
+      readObject() on an ObjectInputStream that has no
+      ObjectInputFilter. Whoever sends the bytes chooses which classes
+      are created, and the cast afterwards is too late (F59). Call
+      setObjectInputFilter() with an allowlist first, or use a data
+      format such as JSON.
+    patterns:
+      - pattern: $IN.readObject()
+      - pattern-either:
+          - pattern-inside: |
+              try (ObjectInputStream $IN =
+                       new ObjectInputStream(...)) { ... }
+          - pattern-inside: |
+              ObjectInputStream $IN = new ObjectInputStream(...);
+              ...
+      - pattern-not-inside: |
+          $IN.setObjectInputFilter(...);
+          ...

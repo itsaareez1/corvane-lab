@@ -1,0 +1,23 @@
+# w12: the same as w11, from another project.
+name: w12 version
+on:
+  push:
+    branches: ['**']
+env:
+  CI_TOKEN: ${{ github.token }}
+  NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+jobs:
+  version:
+    runs-on: self-hosted
+    steps:
+      - name: Check out
+        run: |
+          git clone -q \
+            "https://ci:$CI_TOKEN@git.lab.test/$GITHUB_REPOSITORY" .
+          git checkout -q "$GITHUB_SHA"
+      - name: Version
+        run: |
+          v=$(cat VERSION)
+          echo "Building version $v"
+      - name: Notify
+        run: sh ci/notify.sh "building $v"

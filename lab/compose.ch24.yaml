@@ -1,0 +1,42 @@
+# Chapter 24: two internal Linux servers to audit, on top of Chapter
+# 23's internal network:
+#   docker compose -f compose.yaml -f compose.ch23.yaml \
+#     -f compose.ch24.yaml up -d --build rep01 bkp01
+# Both run real systemd, with the same settings as sftp01 (Chapter 4).
+# LAB ONLY: misconfigured on purpose. Every password is published.
+
+x-host: &host
+  cgroup: private
+  security_opt:
+    - writable-cgroups=true
+  tmpfs:
+    - /run
+    - /run/lock
+  cap_add:
+    - NET_ADMIN          # its own nftables rules and route
+  depends_on: [fw-core01]
+
+services:
+  rep01:                 # the reporting server
+    <<: *host
+    build:
+      context: ./hosts
+      target: rep01
+    image: corvane-rep01
+    container_name: rep01
+    hostname: rep01
+    networks:
+      servers:
+        ipv4_address: 10.10.40.60
+
+  bkp01:                 # the backup server
+    <<: *host
+    build:
+      context: ./hosts
+      target: bkp01
+    image: corvane-bkp01
+    container_name: bkp01
+    hostname: bkp01
+    networks:
+      servers:
+        ipv4_address: 10.10.40.45

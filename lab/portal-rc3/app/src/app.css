@@ -1,0 +1,28 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #1d2733;
+  background: #f4f6f8; }
+header { background: #12365a; color: #fff; display: flex;
+  align-items: center; gap: 2rem; padding: .8rem 1.5rem; }
+header .brand { font-weight: 700; font-size: 1.15rem; }
+nav { display: flex; gap: 1.2rem; align-items: center; flex: 1; }
+nav a { color: #fff; text-decoration: none; }
+nav .who { margin-left: auto; opacity: .8; }
+main { max-width: 960px; margin: 2rem auto; background: #fff;
+  padding: 1.5rem 2rem; border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+form label { display: block; margin: .7rem 0; }
+form input, form select { display: block; margin-top: .25rem;
+  padding: .45rem; width: 20rem; max-width: 100%; }
+button { background: #12365a; color: #fff; border: 0;
+  padding: .5rem 1rem; border-radius: 4px; cursor: pointer; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .45rem .6rem;
+  border-bottom: 1px solid #e2e6ea; }
+td.num { text-align: right; }
+.st { padding: .1rem .5rem; border-radius: 3px; background: #e2e6ea; }
+.st.delivered { background: #d6f0dc; }
+.st.delayed { background: #fde2c8; }
+.err { color: #b3261e; }
+.staff { margin-top: 2rem; font-size: .9rem; }
+dl { display: grid; grid-template-columns: 10rem 1fr; gap: .4rem; }
+dt { font-weight: 600; }
+footer { text-align: center; font-size: .8rem; color: #5c6b7a; }

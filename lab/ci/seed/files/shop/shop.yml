@@ -1,0 +1,41 @@
+# Harbourlight Digital for Corvane: run the tests on every push, and
+# publish a release from main. Uses Corvane's runner and its release
+# token (from the organization's secrets).
+name: shop
+on:
+  push:
+    branches: ["**"]
+
+env:
+  CI_TOKEN: ${{ github.token }}
+  RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+
+jobs:
+  test:
+    runs-on: self-hosted
+    steps:
+      - name: Check out
+        run: |
+          git clone -q -b "$GITHUB_REF_NAME" \
+            "https://ci:$CI_TOKEN@git.lab.test/$GITHUB_REPOSITORY" .
+      - name: Tests
+        run: sh ci/test.sh
+
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: self-hosted
+    steps:
+      - name: Check out
+        run: |
+          git clone -q -b main \
+            "https://ci:$CI_TOKEN@git.lab.test/$GITHUB_REPOSITORY" .
+      - name: Package and publish
+        run: |
+          v=$(date +%Y.%m.%d)-$(git rev-parse --short HEAD)
+          f=shop-$v.tar.gz
+          git archive --format=tar.gz --prefix=shop/ -o $f HEAD
+          curl -fsS -H "Authorization: token $RELEASE_TOKEN" -X PUT \
+            --upload-file $f \
+            https://git.lab.test/api/packages/corvane/generic/shop/$v/$f
+          sha256sum $f

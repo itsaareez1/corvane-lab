@@ -1,0 +1,5 @@
+downloads/*.xz
+downloads/*.sha256
+downloads/cosign_checksums.txt
+downloads/trivy-db/manifest.json
+seed/work

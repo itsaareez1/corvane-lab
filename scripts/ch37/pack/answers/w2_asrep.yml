@@ -1,0 +1,23 @@
+title: Kerberos ticket without pre-authentication
+id: 5b0c9a77-6c1e-4f8e-8a58-0d9b61c43703
+status: experimental
+description: >
+  The domain controller hands out a first ticket (TGT) without having
+  checked a password first. Only accounts with pre-authentication
+  switched off allow that (AS-REP roasting, Chapter 25).
+author: Corvane security team
+date: 2027-06-03
+tags:
+  - attack.credential-access
+  - attack.t1558.004
+logsource:
+  product: windows
+  service: security
+detection:
+  ticket:
+    EventID: 4768
+    PreAuthType: '0'
+  condition: ticket
+falsepositives:
+  - Accounts that a supplier's manual told somebody to weaken
+level: high

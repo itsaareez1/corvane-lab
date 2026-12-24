@@ -1,0 +1,15 @@
+{
+  "_about": "The shop's gate policy. A gate fails on a new finding at fail_at or worse. Accepted findings need a reason, a person and an end date.",
+  "gates": {
+    "secrets":      {"fail_at": "low"},
+    "code":         {"fail_at": "high"},
+    "dependencies": {"fail_at": "high", "only_fixable": true},
+    "running app":  {"fail_at": "high"},
+    "abuse cases":  {"fail_at": "high"}
+  },
+  "accepted": [
+    {"rule": "B324", "where": "shop/shop_ws.py", "until": "2027-09-30",
+     "by": "Priya Nandakumar",
+     "reason": "SHA-1 in the WebSocket handshake is required by RFC 6455; it isn't used for security."}
+  ]
+}

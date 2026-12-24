@@ -1,0 +1,18 @@
+id,area,requirement
+D01,Privileged accounts,No more than 4 enabled members of Domain Admins
+D02,Privileged accounts,No service account or everyday account in Domain Admins
+D03,Privileged accounts,Every admin but the break-glass one is in Protected Users
+D04,Privileged accounts,krbtgt password changed in the last 365 days
+D05,Accounts,No enabled account unused for more than 180 days
+D06,Accounts,Service accounts have a password less than 365 days old
+D07,Accounts,Kerberos pre-authentication is required for every account
+D08,Accounts,No passwords in description fields
+D09,Passwords,Minimum password length is 14 or more
+D10,Passwords,Accounts lock after 10 wrong passwords or fewer
+D11,Delegation,No unconstrained delegation outside domain controllers
+D12,Delegation,No constrained delegation with protocol transition
+D13,Delegation,Ordinary users can't join computers to the domain
+D14,Permissions,Only Tier 0 can replicate secrets or control who does
+D15,Permissions,Only Tier 0 can change what applies to domain controllers
+D16,Group Policy,No stored passwords in SYSVOL
+D17,Systems,No enabled computer runs an unsupported Windows version

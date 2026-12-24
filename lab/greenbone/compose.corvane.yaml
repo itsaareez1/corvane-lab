@@ -1,0 +1,29 @@
+# Chapter 12: Corvane's changes to Greenbone's own compose file.
+# Use both files together (start-greenbone.sh does this):
+#   docker compose -f compose.upstream.yaml -f compose.corvane.yaml up -d
+#
+# compose.upstream.yaml is Greenbone's file, unchanged, from
+# https://greenbone.github.io/docs/latest/_static/compose.yaml
+#
+# Two changes:
+# 1. The scanner (ospd-openvas, which runs openvas) gets a second
+#    network card in Corvane's DMZ at 10.10.20.98, so it scans from
+#    the same place as Kali. The DMZ network has no internet route,
+#    and nothing else in Greenbone joins it.
+# 2. The openvas service echoes the scanner's debug log, which grew to
+#    765 MB in one afternoon and filled the lab disk. Docker now keeps
+#    at most two 50 MB log files for it.
+services:
+  ospd-openvas:
+    networks:
+      default: {}
+      corvane_dmz:
+        ipv4_address: 10.10.20.98
+  openvas:
+    logging:
+      driver: json-file
+      options: {max-size: 50m, max-file: "2"}
+
+networks:
+  corvane_dmz:
+    external: true

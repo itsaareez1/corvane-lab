@@ -1,0 +1,10 @@
+# Chapter 16, practical lab: runs both portal-app containers with your
+# fixed copy of portal.py (../scripts/ch16/work/portal.py) in place of
+# the one in the image. Start without this file to go back. LAB ONLY.
+services:
+  portal-app-1:
+    volumes:
+      - ../scripts/ch16/work/portal.py:/srv/portal/portal.py:ro
+  portal-app-2:
+    volumes:
+      - ../scripts/ch16/work/portal.py:/srv/portal/portal.py:ro

@@ -1,0 +1,3 @@
+# HF-2027-01 testing windows
+zone    +02:00
+#       from              to                what      note

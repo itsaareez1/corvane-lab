@@ -1,0 +1,87 @@
+# Chapter 21: the portal's release candidate 2.15.0-rc5 on the test
+# copy (Tuesday's Partner API fixes, 2.3.2, with a new signing
+# secret), the shop Corvane Supplies at portal.corvane.example/shop/,
+# the payment provider's test mode (pay.lab.test), the Java Label
+# Service (labels.corvane.internal), and the edge cache in front of
+# it all (portal-lb, as CloudFront). Use it on top of compose.yaml,
+# compose.portal.yaml and compose.ch17.yaml to compose.ch20.yaml:
+#   docker compose -f compose.yaml -f compose.portal.yaml \
+#     -f compose.ch17.yaml -f compose.ch18.yaml -f compose.ch19.yaml \
+#     -f compose.ch20.yaml -f compose.ch21.yaml up -d portal-app-1 \
+#     portal-app-2 partner-api portal-lb shop paylab labels
+# Start without this file to go back to 2.15.0-rc4. LAB ONLY.
+
+x-portal-rc5: &portal-rc5
+  build: ./portal-rc5
+  image: corvane-portal:2.15-rc5
+
+x-pay: &pay
+  PAY_KEY: sk_test_lab_5b1f0e6a2c                       # lab only
+  PAY_WEBHOOK_SECRET: whsec_lab_0c7d21e94f3a           # lab only
+
+services:
+  portal-app-1:
+    <<: *portal-rc5
+  portal-app-2:
+    <<: *portal-rc5
+  partner-migrate:
+    image: corvane-portal:2.15-rc5
+  partner-api:
+    image: corvane-portal:2.15-rc5
+    environment:
+      JWT_SECRET: 8f2c4b7e19d05a6c3e81f47b2d906a5ce1734f8b20c6d95a7e3f1b48c02d6e97   # lab only
+
+  portal-lb:
+    volumes:
+      - ./portal-rc5/lb/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - shop
+
+  shop:
+    image: corvane-portal:2.15-rc5
+    container_name: shop
+    hostname: shop
+    environment:
+      ROLE: shop
+      DB_HOST: 10.10.72.30
+      DB_PASSWORD: shop-lab-db-2027                   # lab only
+      DB_ADMIN_PASSWORD: corvane-lab-root             # lab only
+      <<: *pay
+    depends_on:
+      - portal-db
+      - labels
+    networks:
+      portal_app:
+        ipv4_address: 10.10.71.30
+      portal_data:
+        ipv4_address: 10.10.72.13
+
+  paylab:              # the payment provider, in test mode
+    image: corvane-portal:2.15-rc5
+    container_name: paylab
+    hostname: paylab
+    environment:
+      ROLE: paylab
+      <<: *pay
+    volumes:
+      - ./portal-rc5/tls:/etc/portal-tls:ro
+    networks:
+      portal_public:
+        ipv4_address: 10.10.70.40
+        aliases:
+          - pay.lab.test
+      portal_app:
+        ipv4_address: 10.10.71.41
+        aliases:
+          - pay.lab.test
+
+  labels:              # Corvane Label Service, Java, internal only
+    build: ./labels
+    image: corvane-labels:1.4.0
+    container_name: labels
+    hostname: labels
+    networks:
+      portal_app:
+        ipv4_address: 10.10.71.45
+        aliases:
+          - labels.corvane.internal

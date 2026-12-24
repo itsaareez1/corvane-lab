@@ -1,0 +1,7 @@
+; Export of TXT records from Corvane's DNS, Marta Lindqvist,
+; 15 February 2028. Only the records that matter for mail.
+corvane.example.                 3600 IN TXT "v=spf1 include:_spf.mailhost.example -all"
+_dmarc.corvane.example.          3600 IN TXT "v=DMARC1; p=reject; sp=none; rua=mailto:dmarc@corvane.example"
+returns.corvane.example.         3600 IN TXT "v=spf1 include:_spf.halvring.example ~all"
+shop.corvane.example.            3600 IN TXT "v=spf1 -all"
+_dmarc.shop.corvane.example.     3600 IN TXT "v=DMARC1; p=reject"

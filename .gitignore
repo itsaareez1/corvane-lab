@@ -1,0 +1,17 @@
+# Tools and data that the chapters' fetch scripts download again
+lab/ci/downloads/
+lab/dfir/dl/
+lab/emu/files/
+mobile/.tools/
+
+# Run-time state
+mobile/.phone/
+mobile/out/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Not part of the published lab
+scripts/ch36/cal.py
+scripts/ch36/land.sh
+scripts/ch36/score.py

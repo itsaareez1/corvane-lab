@@ -1,0 +1,20 @@
+#!/bin/bash
+# logrun: run a command and keep a timestamped copy of everything
+# it prints, with the exact command line and exit status.
+# Usage: logrun COMMAND [ARGS...]   (saves to $LOGDIR, or ./logs)
+set -uo pipefail
+[ $# -gt 0 ] || { echo "usage: logrun COMMAND [ARGS...]" >&2; exit 2; }
+dir=${LOGDIR:-./logs}
+mkdir -p "$dir"
+stamp=$(date -u +%Y%m%dT%H%M%SZ)
+log="$dir/$stamp-$(basename "$1").log"
+{
+  echo "# start   $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  echo "# host    $(hostname) $(hostname -I)"
+  printf "# command"; printf " %q" "$@"; echo
+} > "$log"
+"$@" 2>&1 | tee -a "$log"
+rc=${PIPESTATUS[0]}
+echo "# end     $(date -u +%Y-%m-%dT%H:%M:%SZ) exit $rc" >> "$log"
+echo "[logrun] saved $log" >&2
+exit "$rc"

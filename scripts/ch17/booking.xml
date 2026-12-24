@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bookings>
+  <booking>
+    <ref>PO-7741</ref>
+    <collect>2027-03-22</collect>
+    <consignee>Pentest Company B, goods-in</consignee>
+    <postcode>422 46</postcode>
+    <pallets>4</pallets>
+  </booking>
+</bookings>

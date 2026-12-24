@@ -1,0 +1,25 @@
+# Corvane's alarm rules on 1 June 2027. match: a regular expression on
+# "host program: text". count and within: that many lines in that many
+# seconds.
+
+id: C1
+name: Five failed logins in a minute
+level: Medium
+match: sshd.*Failed password
+count: 5
+within: 60
+
+id: C2
+name: Somebody may not use sudo and tries
+level: Medium
+match: sudo.*NOT in sudoers
+
+id: C3
+name: A new account was created
+level: Low
+match: useradd.*new user
+
+id: C4
+name: The warehouse system has stopped
+level: Critical
+match: wms: belts stopped

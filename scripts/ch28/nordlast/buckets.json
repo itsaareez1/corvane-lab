@@ -1,0 +1,11 @@
+[
+  {"name": "nordlast-routes-app", "location": "EUROPE-NORTH1",
+   "public_access_prevention": "inherited",
+   "uniform_bucket_level_access": true},
+  {"name": "nordlast-driver-photos", "location": "EUROPE-NORTH1",
+   "public_access_prevention": "inherited",
+   "uniform_bucket_level_access": true},
+  {"name": "nordlast-backup", "location": "EUROPE-NORTH1",
+   "public_access_prevention": "enforced",
+   "uniform_bucket_level_access": true}
+]

@@ -1,0 +1,22 @@
+Return-Path: <post@frostline-invoices.example>
+Delivered-To: test@corvane.example
+Received: from mail.frostline-invoices.example (unknown [10.10.90.98])
+	by mx01.corvane.example (Postfix) with ESMTP id 594BAE0DFF
+	for <test@corvane.example>; Fri, 16 Apr 2027 20:44:49 +0000 (UTC)
+Authentication-Results: mx01.corvane.example;
+	dkim=none;
+	spf=pass (mx01.corvane.example: domain of post@frostline-invoices.example
+ designates 10.10.90.98 as permitted sender)
+ smtp.mailfrom=post@frostline-invoices.example;
+	dmarc=pass (policy=reject) header.from=frostline-invoices.example
+From: Frostline <post@frostline-invoices.example>
+To: test@corvane.example
+Subject: Invoice 20418 is overdue
+Message-ID: <ember.1797972289@frostline-invoices.example>
+X-Ref: ember
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+X-Spam-Status: No, score=0.30
+
+(The text was removed before the export.)

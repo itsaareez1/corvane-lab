@@ -1,0 +1,5 @@
+apiVersion: v2
+name: tracking
+description: The tracking widget on customers' websites
+version: 0.3.0
+appVersion: "1.4.0"

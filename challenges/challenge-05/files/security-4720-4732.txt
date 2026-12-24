@@ -1,0 +1,7 @@
+# corvane-win01, 18 December 2026. Security log, events 4720 (account created) and 4732 (member added to a group)
+# Times without a Z are the server's local time, which is UTC.
+
+TimeCreated             Id Detail
+-----------             -- ------
+12/18/2026 6:43:32 PM 4720 account created: svc-backup
+12/18/2026 6:43:32 PM 4732 added S-1-5-21-2264983429-2465708513-251169809-1004 to Administrators

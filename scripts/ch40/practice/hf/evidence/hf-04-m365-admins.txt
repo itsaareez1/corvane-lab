@@ -1,0 +1,6 @@
+HF-2027-01  HF-04  29 July 2027, from the export Stian Berge made
+Global Administrators of the tenant (4):
+  stian.berge@haldenfreight.example    second factor: app
+  liv.tangen@haldenfreight.example     second factor: app
+  admin@haldenfreight.example          second factor: none  last sign-in 2025-11-03
+  jon.aasen@haldenaircargo.example     second factor: none  last sign-in 2027-07-21

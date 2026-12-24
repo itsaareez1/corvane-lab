@@ -1,0 +1,1 @@
+/^(Ingrid Solberg|Helen Achterberg|Daniel Okafor)$/i

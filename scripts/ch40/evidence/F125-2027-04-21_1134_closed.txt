@@ -1,0 +1,7 @@
+CORV-2027-01  F125 retest  21 April 2027, 11:34
+And again after CHG-0462.
+
+# aws s3 cp --no-sign-request \
+  s3://corvane-db-exports/pentest/canary.txt - 2>&1 |
+  grep -o '(4[^)]*)[^:]*:.*'
+(403) when calling the HeadObject operation: Forbidden

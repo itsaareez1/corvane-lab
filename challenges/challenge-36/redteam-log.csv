@@ -1,0 +1,9 @@
+time,from,account,to,what we did
+10:12,10.30.9.50,webadmin,fl-shop01,password from the sticky note in the photo
+10:30,10.30.9.50,webadmin,fl-shop01,again, connection dropped
+11:04,10.30.5.10,backup,fl-nas01,key found in /home/webadmin/.ssh, from the shop server
+11:21,10.30.5.10,backup,fl-nas01,listed the shares
+13:14,10.30.9.50,webadmin,fl-till01,same password works on the till
+14:03,10.30.5.10,backup,fl-nas01,made the marker file redteam-was-here.txt
+15:40,10.30.5.10,backup,fl-nas01,cleanup: removed the marker file
+15:52,10.30.9.50,webadmin,fl-shop01,cleanup: logged out everywhere, done

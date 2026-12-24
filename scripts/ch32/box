@@ -1,0 +1,13 @@
+#!/bin/bash
+# Run the box's program on the bench, with the lab's own clock.
+#   ./box [-d DATE] [-t TIME] [-s] [PROGRAM]     input comes from stdin
+#   -d 2027-05-31   -t 14:20   -s: show every system call
+D=2027-05-12 T=08:00 S=
+while getopts d:t:s o; do
+  case $o in d) D=$OPTARG ;; t) T=$OPTARG ;; s) S=-strace ;; *) exit 2 ;; esac
+done
+shift $((OPTIND - 1))
+P=$(realpath "${1:-sdcard/main}"); L=$(realpath "$(dirname "$0")/lab/clock.so")
+cd "$(dirname "$P")" || exit
+exec timeout 20 qemu-x86_64 $S -L /usr/x86_64-linux-gnu -E LD_PRELOAD="$L" \
+  -E LAB_TIME="$(date -u -d "$D $T" +%s)" ./"$(basename "$P")"

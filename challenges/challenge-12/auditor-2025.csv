@@ -1,0 +1,9 @@
+id,host,port,finding,severity,detail
+A1,10.10.20.21,21/tcp,FTP server allows anonymous login,Medium,"vsftpd answers USER anonymous with 230 Login successful"
+A2,10.10.20.21,80/tcp,Apache HTTP Server 2.4.49 path traversal (CVE-2021-41773),High,"Server: Apache/2.4.49 (Unix)"
+A3,10.10.20.21,80/tcp,Web server directory listing enabled,Medium,"GET /docs/ returns an index page"
+A4,10.10.20.5,161/udp,SNMP agent accepts the read-write community 'private',High,"community 'private' answered a get request"
+A5,10.10.20.53,53/tcp,DNS server allows zone transfer (AXFR),Medium,"dmz.corvane.example transferred to an unauthenticated client"
+A6,10.10.20.23,445/tcp,SMB share readable without credentials,Medium,"share 'transfer' listed with a NULL session"
+A7,10.10.20.21,22/tcp,SSH server accepts password authentication,Medium,"password listed in the server's authentication methods"
+A8,10.10.20.53,53/udp,DNS server discloses its version,Low,"version.bind (CHAOS TXT) answered"

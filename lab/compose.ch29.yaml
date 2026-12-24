@@ -1,0 +1,57 @@
+# Chapter 29: one small Kubernetes cluster and a place to audit it from.
+#   docker compose -p corvane-kube -f compose.ch29.yaml up -d
+# Needs kube/fetch.sh and kube/build.sh first. No way out to the internet.
+name: corvane-kube
+services:
+  kube01:
+    image: debian:13
+    container_name: kube01
+    hostname: kube01
+    privileged: true          # it plays a whole machine; see 29.4
+    cgroup: private
+    command: ["bash", "/kube/node.sh"]
+    environment:
+      KUBECONFIG: /etc/rancher/k3s/k3s.yaml
+      PATH: /opt/kube/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    tmpfs: [/run, /tmp]
+    volumes:
+      - ./kube:/kube:ro
+      - tools:/opt/kube:ro
+      - images:/images:ro
+      - /lib/modules:/lib/modules:ro   # for br_netfilter
+      - node:/var/lib/rancher
+      - keys:/keys
+    networks:
+      kube: {ipv4_address: 10.10.92.10}
+  kaudit:
+    image: corvane-kali:latest
+    container_name: kaudit
+    hostname: kaudit
+    entrypoint: ["sleep", "infinity"]
+    init: true
+    environment:
+      KUBECONFIG: /keys/pt-audit.yaml
+      PATH: /opt/kube/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      TRIVY_CACHE_DIR: /trivy
+      TRIVY_SKIP_DB_UPDATE: "true"
+      TRIVY_SKIP_CHECK_UPDATE: "true"
+      TRIVY_QUIET: "true"
+    extra_hosts: ["kube01.corvane.example:10.10.92.10"]
+    volumes:
+      - tools:/opt/kube:ro
+      - images:/images:ro
+      - keys:/keys:ro
+      - trivy:/trivy
+    networks:
+      kube: {ipv4_address: 10.10.92.99}
+networks:
+  kube:
+    name: corvane_kube
+    internal: true
+    ipam: {config: [{subnet: 10.10.92.0/24}]}
+volumes:
+  tools: {name: corvane_kube_tools, external: true}
+  images: {name: corvane_kube_images, external: true}
+  trivy: {name: corvane_kube_trivy, external: true}
+  node: {name: corvane_kube_node}
+  keys: {name: corvane_kube_keys}

@@ -1,0 +1,8 @@
+# wms-sync settings. Secrets come from environment variables.
+wms:
+  host: wms01.corp.corvane.example
+  user: svc-portal-sync
+  key: /run/secrets/wms_key
+  export_dir: /exports/portal
+portal:
+  refresh_url: https://portal-app.internal:8443/internal/refresh

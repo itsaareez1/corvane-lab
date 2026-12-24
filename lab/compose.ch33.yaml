@@ -1,0 +1,9 @@
+# Chapter 33: the workbench of Chapter 31, with a Rust compiler. No network.
+#   docker compose -p corvane-bench -f compose.ch31.yaml \
+#     -f compose.ch33.yaml up -d
+services:
+  bench:
+    build: {context: vr, dockerfile: Dockerfile33}
+    image: corvane-bench:ch33
+    volumes:
+      - ../scripts/ch33:/opt/ch33:ro

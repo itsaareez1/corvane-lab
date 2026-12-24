@@ -1,0 +1,12 @@
+# corvane-win01, 18 December 2026. Sysmon event 13 (registry value set). Value cut at 60 characters by the query.
+# Times without a Z are the server's local time, which is UTC.
+
+Time  : 2026-12-18 18:43:33.419
+Image : C:\Windows\system32\services.exe
+Key   : HKLM\System\CurrentControlSet\Services\CorvaneSync\ImagePath
+Value : C:\Program Files\Corvane Tools\Manifest Sync\sync.exe
+
+Time  : 2026-12-18 18:43:32.722
+Image : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Key   : HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\CorvaneUpdater
+Value : powershell.exe -NoProfile -WindowStyle Hidden -EncodedComman

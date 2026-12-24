@@ -1,0 +1,79 @@
+# Tests for Corvane's rule pack. Each rule has at least one line that
+# must raise it ("fires") and one that must not ("quiet"). The quiet
+# lines are the more valuable ones: each is a false alarm that
+# somebody has already paid for.
+- rule: 100101
+  name: C1 Five failed logins in a minute
+  fires: "jump01 sshd-session[41]: Failed password for tidewell from
+    10.10.94.66 port 51000 ssh2"
+  times: 5
+- rule: 100101
+  name: C1 is quiet at four
+  quiet: "jump01 sshd-session[41]: Failed password for tidewell from
+    10.10.94.66 port 51000 ssh2"
+  times: 4
+- rule: 100102
+  name: C2 Somebody may not use sudo and tries
+  fires: "jump01 sudo: tidewell : user NOT in sudoers ; TTY=pts/0 ;
+    PWD=/home/tidewell ; USER=root ; COMMAND=/usr/bin/id"
+- rule: 100103
+  name: C3 A new account was created
+  fires: "jump01 useradd[412]: new user: name=helper, UID=1004,
+    GID=1004, home=/home/helper, shell=/bin/bash, from=/dev/pts/1"
+- rule: 100104
+  name: C4 The warehouse system has stopped
+  fires: "- wms01 wms - - - belts stopped: can't read pick list 07"
+  bare: true
+- rule: 100201
+  name: P1 Copy job's key used from another computer
+  fires: "file01 sshd-session[70]: Accepted publickey for svc-copy from
+    10.10.94.5 port 50000 ssh2: ED25519 SHA256:lab"
+- rule: 100201
+  name: P1 is quiet for the copy job itself
+  quiet: "bkp01 sshd-session[70]: Accepted publickey for svc-copy from
+    10.10.94.20 port 50000 ssh2: ED25519 SHA256:lab"
+- rule: 100202
+  name: P2 Supplier logs in from an unknown address
+  fires: "jump01 sshd-session[41]: Accepted password for tidewell from
+    10.10.94.66 port 51514 ssh2"
+- rule: 100202
+  name: P2 is quiet for the supplier's own computer
+  quiet: "jump01 sshd-session[41]: Accepted publickey for tidewell from
+    10.10.94.77 port 40112 ssh2: ED25519 SHA256:lab"
+- rule: 100203
+  name: P3 Many files renamed at once
+  fires: "file01 files: renamed /srv/share/dispatch/picklist-01.csv"
+  times: 20
+- rule: 100203
+  name: P3 is quiet when dispatch tidies up (false alarm, 1 June)
+  quiet: "file01 files: renamed /srv/share/dispatch/old-1.csv"
+  times: 12
+- rule: 100204
+  name: P4 A backup disappears
+  fires: "bkp01 files: renamed
+    /srv/backups/file01/dispatch-2027-06-01.tgz"
+- rule: 100204
+  name: P4 is quiet when a new backup is written
+  quiet: "bkp01 files: written
+    /srv/backups/file01/dispatch-2027-06-02.tgz"
+- rule: 100205
+  name: P5 A service account changes its cron jobs
+  fires: "bkp01 crontab[512]: (svc-copy) REPLACE (svc-copy)"
+- rule: 100205
+  name: P5 is quiet when Marta changes hers
+  quiet: "bkp01 crontab[512]: (mlindqvist) REPLACE (mlindqvist)"
+- rule: 100206
+  name: P6 A service account uploads with curl
+  fires: "file01 exec: svc-copy: curl -sf -T /tmp/cg.tgz
+    http://files.collector.example/in"
+- rule: 100206
+  name: P6 is quiet for the copy job's scp
+  quiet: "file01 exec: svc-copy: scp -q /tmp/dispatch-231000.tgz
+    bkp01:/srv/backups/file01/"
+- rule: 100207
+  name: P7 The supplier searches files with grep
+  fires: "jump01 exec: tidewell: grep -rlsE PRIVATE KEY|password=
+    /opt /srv"
+- rule: 100207
+  name: P7 is quiet for the supplier's daily look at the disk
+  quiet: "jump01 exec: tidewell: df -h /var"

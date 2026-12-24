@@ -1,0 +1,22 @@
+{
+  "RoleName": "returns-label-writer",
+  "Created": "2027-11-15T09:20:02Z",
+  "AttachedTo": "function returns-label-writer",
+  "Policy": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "Labels",
+        "Effect": "Allow",
+        "Action": "s3:*",
+        "Resource": "*"
+      },
+      {
+        "Sid": "Logs",
+        "Effect": "Allow",
+        "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+        "Resource": "arn:aws:logs:*:*:log-group:/fn/returns-label-writer:*"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+$ORIGIN corvane.example.
+$TTL 5
+@ IN SOA ns.lab.test. host.lab.test. ( 1 60 60 600 5 )
+@ IN NS ns.lab.test.
+@ IN A 198.51.100.77
+@ IN MX 0 corvane-example.mail.protection.outlook.com.
+@ IN TXT "MS=ms48213377"
+selector1._domainkey IN CNAME selector1-corvane-example._domainkey.corvaneltd.onmicrosoft.com.
+www IN A 198.51.100.77
+portal IN A 203.0.113.10
+@ IN TXT "v=spf1 include:spf.protection.outlook.com -all"
+_dmarc IN TXT "v=DMARC1; p=reject; sp=reject; np=reject; rua=mailto:dmarc-reports@corvane.example"
+ses1._domainkey IN TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxXxWUe+Yg11EB8HGwFGEVM3x6IEZ2TNOuXydNKJ88se6XywalyuxDaOHBGnqbJHSIRXwkyzhkessYJ9MxVjo63RFdY7ybv9Le+/GZrYCLGILr8KeGOYdoh/vPeOJ6MuHn1o6TwWGt0ZsptR14uS7j3Tj/oXCURlu4d2jTNv4JzKjWrCpCUjIE1SEoxdn" "rIBzf+y7SztnNaWb3GarkG0pcgoRMDZme7OLZ+ISCSd+jiRrAbvNYp8nmaOeoYrifg09GXwVceW6j+dxbYMJH/iDGzib3UdqCGMlzi5tJeBM3K7OZsgAgW33VeBRfJ40Rhhdh/OIw/L/2L3HaYQt7RKbLQIDAQAB"
+bounce IN TXT "v=spf1 include:amazonses.com -all"
+news IN TXT "v=spf1 include:_spf.harbourlight.example -all"
+hl1._domainkey.news IN TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwMk8FQtNDK4PETEoJYnpODy6SmOVIs35Ab/a773m4CwUB/AgCwhrBe4JJtLDurXZBtkdFW8DM4jWDM+vhE9lTyteVkUP16XPq9auMd8wjkIYR3nWosz9cKyy3QeLEEhf0tB719oSXAm/w2i49YDGHYct1/4Jaq/uLNowi/nOZNZSOquIUYaGiynNYZQ1" "JQF2E4HW6DsOySrNyQluN4JvDGxgo+87+suwEUiIUKjY3hoEO+skyDlxRvHRVmbgN1O5lX9pZACFZvqSU4IdOX/KQYuGxYXyvSVeyP91p4SreUtjUAq0/awSzZczIwOFmN0tY7u5N3M+jqwfn/tYMnypuQIDAQAB"

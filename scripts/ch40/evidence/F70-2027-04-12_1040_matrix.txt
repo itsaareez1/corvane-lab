@@ -1,0 +1,19 @@
+CORV-2027-01  F70  12 April 2027, 10:40
+From 10.10.30.99 (user network).
+Target: our own receiver seg-rx on each network. Nothing was sent to
+any OT device.
+
+# python3 matrix.py policy.csv users rx-tcp.xml rx-udp.xml
+target               proto reached             violations
+seg-rx (mgmt)        tcp   22                  22
+seg-rx (mgmt)        udp   -                   -
+seg-rx (servers)     tcp   22,3306             22,3306
+seg-rx (servers)     udp   -                   -
+seg-rx (monitoring)  tcp   22                  22
+seg-rx (monitoring)  udp   -                   -
+seg-rx (OT)          tcp   all 65535           all 65535
+seg-rx (OT)          udp   all 100             all 100
+
+Rule 22 of fw-core01, as written:
+ip saddr 10.10.30.0/24 ip daddr 10.10.60.0/24 accept
+comment "Brannstad commissioning, remove after go-live (2023-05)"

@@ -1,0 +1,8 @@
+$ORIGIN harbourlight.example.
+$TTL 5
+@ IN SOA ns.lab.test. host.lab.test. ( 1 60 60 600 5 )
+@ IN NS ns.lab.test.
+@ IN A 198.51.100.77
+@ IN MX 10 crm
+crm IN A 198.51.100.80
+_spf IN TXT "v=spf1 ip4:10.10.90.64/26 a:crm.harbourlight.example mx include:_spf.sendpost.example include:_spf.mailbarn.example ~all"

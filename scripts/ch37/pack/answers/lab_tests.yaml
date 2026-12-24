@@ -1,0 +1,23 @@
+# Practical lab, model answers: the tests for L1 to L3.
+- rule: 100501
+  name: L1 The supplier's account runs something new
+  fires: "jump01 exec: tidewell: getent passwd"
+- rule: 100501
+  name: L1 is quiet for the disk check
+  quiet: "jump01 exec: tidewell: df -h /var"
+- rule: 100501
+  name: L1 is quiet for the disk check's shell
+  quiet: "jump01 exec: tidewell: bash -c df -h /var"
+- rule: 100502
+  name: L2 A service account packs files into an archive
+  fires: "file01 exec: svc-copy: tar -czf /tmp/cg.tgz -C /srv/share
+    dispatch"
+- rule: 100502
+  name: L2 is quiet when the backup server fetches
+  quiet: "file01 exec: svc-copy: tar -czf - -C /srv/share dispatch it"
+- rule: 100503
+  name: L3 Somebody searches for set-user-ID programs
+  fires: "jump01 exec: mlindqvist: find / -perm -4000 -type f"
+- rule: 100503
+  name: L3 is quiet for an ordinary search
+  quiet: "file01 exec: mlindqvist: find /srv/share -name old-1.csv"

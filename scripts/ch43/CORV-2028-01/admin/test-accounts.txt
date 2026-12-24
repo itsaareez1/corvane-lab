@@ -1,0 +1,5 @@
+# Test accounts from Priya Nandakumar, 3 February 2028. Lab fixtures.
+# Never copy a line of this file into a note or a report.
+a	test-a@corvane-test.example	-oHd14vTWjQE6kfU
+b	test-b@corvane-test.example	equD_w6wpRwdHXlN
+key	partner-test-1	pk_test_0bbaf4b2155e606c28f3d0c4

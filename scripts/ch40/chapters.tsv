@@ -1,0 +1,29 @@
+# Where and when each group of findings was reported.
+# chapter	reported	area	owner
+11	2027-02-01	Internet-facing servers	Marta Lindqvist
+12	2027-02-03	Internet-facing servers	Marta Lindqvist
+13	2027-03-01	Internet-facing servers	Marta Lindqvist
+15	2027-03-16	Portal, Partner API and shop	Priya Nandakumar
+16	2027-03-17	Portal, Partner API and shop	Priya Nandakumar
+17	2027-03-18	Portal, Partner API and shop	Priya Nandakumar
+18	2027-03-19	Portal, Partner API and shop	Priya Nandakumar
+19	2027-03-22	Portal, Partner API and shop	Priya Nandakumar
+20	2027-03-23	Portal, Partner API and shop	Priya Nandakumar
+21	2027-03-24	Portal, Partner API and shop	Priya Nandakumar
+22	2027-03-25	How software is built	Priya Nandakumar
+23	2027-04-12	Internal network	Marta Lindqvist
+24	2027-04-13	Servers	Marta Lindqvist
+25	2027-04-14	Active Directory	Marta Lindqvist
+26	2027-04-16	Wireless networks	Marta Lindqvist
+27	2027-04-19	E-mail and people	Daniel Okafor
+28	2027-04-21	Cloud accounts	Priya Nandakumar
+29	2027-04-23	Kubernetes	Amir Rahimi
+30	2027-04-27	Drivers' app	Noor Aziz
+31	2027-05-10	Warehouse devices	Sam Whitlow
+32	2027-05-12	Warehouse devices	Sam Whitlow
+33	2027-05-14	Warehouse devices	Sam Whitlow
+34	2027-05-19	Warehouse devices	Sam Whitlow
+35	2027-05-26	Cora, the AI assistant	Ingrid Solheim
+36	2027-06-01	Detection and response	Daniel Okafor
+37	2027-06-03	Detection and response	Daniel Okafor
+38	2027-06-08	Detection and response	Daniel Okafor

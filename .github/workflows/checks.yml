@@ -1,0 +1,41 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+  schedule:
+    # 05:00 UTC on the first day of each month
+    - cron: "0 5 1 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2
+      - run: python3 -B tools/repo_check.py
+
+  first-lab:
+    # Builds the Chapter 2 lab and runs its own checks. Scheduled runs
+    # warn when a pinned image or package has gone away upstream.
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the lab
+        working-directory: lab
+        run: docker compose up -d --build
+      - name: Verify
+        working-directory: lab
+        run: ./verify_lab.sh
+      - name: Stop
+        if: always()
+        working-directory: lab
+        run: docker compose down -v

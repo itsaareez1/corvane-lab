@@ -1,0 +1,12 @@
+id,key,want,text
+B01,ssh.permitrootlogin,no,No SSH login as root
+B02,ssh.passwordauthentication,no,SSH with keys only
+B03,ssh.x11forwarding,no,No X11 forwarding
+B04,sudo.nopasswd_rules,0,No sudo rule without a password
+B05,sudo.log_remote,10.10.50.10,Login and sudo logs go to siem01
+B06,accounts.password_over_365_days,0,No password older than a year
+B07,accounts.uid0,1,Only root has UID 0
+B08,login.encrypt_method,YESCRYPT,Passwords hashed with yescrypt
+B09,patch.unattended_upgrades,yes,Security updates install themselves
+B10,firewall.input_policy,drop,The host firewall drops by default
+B11,services.own_software_as_root,0,Own software has its own account

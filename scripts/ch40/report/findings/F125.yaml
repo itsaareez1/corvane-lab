@@ -1,0 +1,53 @@
+id: F125
+title: Nightly copies of the customer database were open to the internet
+severity: Critical
+cvss: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+score: 7.5
+severity-reason: >-
+  The files are the whole database of the portal, every night, and
+  they were open for almost 173 days. Reading wasn't logged, so nobody
+  can say whether a copy was taken.
+where: AWS production account, S3 bucket corvane-db-exports
+found: 2027-04-21
+status: retested
+summary: >-
+  The bucket that receives the nightly export of the portal's database
+  allowed anyone on the internet to download its files, without an
+  account. The web agency's account had opened it on 30 October 2026
+  to share a price table and never closed it. A second bucket, public
+  on purpose, held an archive of the shop's source code.
+impact: >-
+  Each file holds the customers of the portal, their users, shipments
+  and invoices. The bucket's name can be guessed, and the file names
+  are a word and a date. Because reading wasn't recorded, Corvane had
+  to treat the data as possibly copied. Its lawyer decided on 22 April
+  about the notice to the authority. This was the most serious finding
+  of the year.
+steps:
+  - With the read-only audit role, read the bucket's public access settings and its policy. The block is missing, and the policy allows everyone to get every object.
+  - List the objects. Three nightly exports and the test file that Priya Nandakumar had placed there.
+  - Fetch the test file without signing in to any account. It arrives.
+  - We opened no export, and downloaded none.
+evidence:
+  - F125-2027-04-21_1126_bucket.txt
+  - F125-2027-04-21_1134_closed.txt
+fix:
+  - what: Remove the policy and switch the public access block back on. Done at 11:34, eight minutes after the finding.
+    who: Priya Nandakumar
+    when: done 21 April 2027
+  - what: Switch the block on for the whole account, and raise an alarm when anyone removes it. Done with CHG-0462.
+    who: Priya Nandakumar
+    when: done 21 April 2027
+  - what: Close the agency's account, or cut its rights to what the shop's maintenance needs, with a second factor (F126).
+    who: Priya Nandakumar
+    when: done 21 April 2027
+  - what: Record reading events for buckets that hold customers' data, so that the next question "was it downloaded?" has an answer.
+    who: Priya Nandakumar
+    when: done 21 April 2027
+  - what: One bucket, one purpose. Delete the source archive from the public bucket and keep exports apart from anything that is shared.
+    who: Priya Nandakumar
+    when: done 21 April 2027
+retest: >-
+  21 April 2027, 11:34 and again after CHG-0462. The same request
+  without an account is refused.
+refs: [CWE-732, "Cloud Standard C05", "GDPR Article 33 (Corvane's lawyer decides)"]

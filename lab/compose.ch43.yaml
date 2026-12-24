@@ -1,0 +1,70 @@
+# Chapter 43: the capstone range, "Corvane one year on" in small.
+#   docker compose -f compose.ch43.yaml up -d
+# After the fixes, for the retest in section 43.15:
+#   FIXED=1 docker compose -f compose.ch43.yaml up -d --force-recreate \
+#     portal api kiosk jump01
+# Two networks without a way out: 10.43.0.0/24 stands for the DMZ,
+# 10.43.1.0/24 for Warehouse 1. Needs the image corvane-kali only.
+name: corvane-2028
+x-box: &box
+  image: corvane-kali:latest
+  init: true
+  mem_limit: 512m
+  pids_limit: 200
+  volumes:
+    - ../scripts/ch43/range:/srv/range:ro
+  environment:
+    FIXED: "${FIXED:-0}"
+services:
+  portal:
+    <<: *box
+    container_name: portal28
+    hostname: portal
+    command: python3 /srv/range/app.py
+    environment: {ROLE: portal, FIXED: "${FIXED:-0}"}
+    networks: {dmz: {ipv4_address: 10.43.0.10}}
+  api:
+    <<: *box
+    container_name: api28
+    hostname: api
+    command: python3 /srv/range/app.py
+    environment: {ROLE: api, FIXED: "${FIXED:-0}"}
+    networks: {dmz: {ipv4_address: 10.43.0.11}}
+  kiosk:
+    <<: *box
+    container_name: kiosk28
+    hostname: hk200
+    command: bash /srv/range/kiosk.sh
+    networks:
+      dmz: {ipv4_address: 10.43.0.30}
+      wh: {ipv4_address: 10.43.1.30}
+  jump01:
+    <<: *box
+    container_name: jump28
+    hostname: jump01
+    command: bash /srv/range/jump-setup.sh
+    volumes:
+      - ../scripts/ch43/range:/srv/range:ro
+      - drop:/drop                    # stands in for scp
+    networks: {wh: {ipv4_address: 10.43.1.40}}
+  kali43:
+    image: corvane-kali:latest
+    container_name: kali43
+    hostname: kali
+    init: true
+    command: sleep infinity
+    cap_add: [NET_RAW, NET_ADMIN]     # nmap needs raw sockets
+    volumes:
+      - drop:/drop
+    networks: {dmz: {ipv4_address: 10.43.0.99}}
+volumes:
+  drop:
+networks:
+  dmz:
+    name: corvane_2028_dmz
+    internal: true
+    ipam: {config: [{subnet: 10.43.0.0/24}]}
+  wh:
+    name: corvane_2028_wh
+    internal: true
+    ipam: {config: [{subnet: 10.43.1.0/24}]}

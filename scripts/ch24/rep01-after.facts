@@ -1,0 +1,14 @@
+ssh.maxauthtries=6
+ssh.permitrootlogin=no
+ssh.passwordauthentication=no
+ssh.x11forwarding=no
+login.pass_max_days=99999
+login.encrypt_method=YESCRYPT
+sudo.nopasswd_rules=1
+sudo.log_remote=10.10.50.10
+accounts.password_over_365_days=0
+accounts.uid0=1
+patch.unattended_upgrades=no
+patch.last_apt_run=2026-12-19
+firewall.input_policy=drop
+services.own_software_as_root=0

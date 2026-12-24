@@ -1,0 +1,17 @@
+# jump01: the admins' way in to the management network. Copied from
+# the old jump server in 2019, so the old switch tool still connects.
+Port 22
+HostKey /etc/ssh/ssh_host_rsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key
+PermitRootLogin yes
+PasswordAuthentication yes
+KbdInteractiveAuthentication no
+KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group1-sha1
+HostKeyAlgorithms +ssh-rsa
+PubkeyAcceptedAlgorithms +ssh-rsa
+Ciphers +aes128-cbc,aes256-cbc,3des-cbc
+MACs +hmac-sha1
+X11Forwarding yes
+AllowTcpForwarding yes
+UsePAM yes
+Subsystem sftp /usr/lib/openssh/sftp-server

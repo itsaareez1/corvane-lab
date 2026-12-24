@@ -1,0 +1,9 @@
+# Chapter 15: opens Kali's virtual desktop (noVNC, port 6080) to the
+# host, on 127.0.0.1 only, and gives Kali a small init process so
+# closed desktop programs don't linger as zombies. Use it with
+# compose.yaml and compose.portal.yaml. LAB ONLY.
+services:
+  kali:
+    init: true
+    ports:
+      - "127.0.0.1:6080:6080"

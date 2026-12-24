@@ -1,0 +1,88 @@
+# Chapter 19: the portal's release candidate 2.15.0-rc3 on the test
+# copy, with what a portal task can reach in the test AWS account: the
+# internet through a NAT gateway (your test site stands in for it), the
+# ECS task metadata endpoint, and an internal service in the same VPC.
+# Use it on top of compose.yaml, compose.portal.yaml, compose.ch17.yaml
+# and compose.ch18.yaml:
+#   docker compose -f compose.yaml -f compose.portal.yaml \
+#     -f compose.ch17.yaml -f compose.ch18.yaml -f compose.ch19.yaml \
+#     up -d portal-app-1 portal-app-2 portal-meta portal-rates tester
+# Start without this file to go back to 2.15.0-rc2. LAB ONLY.
+
+networks:
+  portal_egress:       # the NAT gateway's way out to the internet
+    name: corvane_portal_egress
+    internal: true
+    ipam:
+      config:
+        - subnet: 203.0.113.0/24
+  portal_meta:         # the link-local address ECS gives every task
+    name: corvane_portal_meta
+    internal: true
+    ipam:
+      config:
+        - subnet: 169.254.170.0/24
+
+x-portal-rc3: &portal-rc3
+  build: ./portal-rc3
+  image: corvane-portal:2.15-rc3
+
+services:
+  portal-app-1:
+    <<: *portal-rc3
+    environment:
+      # What ECS sets in every Fargate task (values for this lab).
+      AWS_EXECUTION_ENV: AWS_ECS_FARGATE
+      AWS_REGION: eu-north-1
+      AWS_CONTAINER_CREDENTIALS_RELATIVE_URI: /v2/credentials/eca8cfdd-e286-4682-a88a-b94251294311
+      ECS_CONTAINER_METADATA_URI_V4: http://169.254.170.2/v4/d69e58dd416a548a740d6e4f1aae295f-3773477802
+    networks:
+      portal_egress:
+        ipv4_address: 203.0.113.21
+      portal_meta:
+        ipv4_address: 169.254.170.21
+  portal-app-2:
+    <<: *portal-rc3
+    environment:
+      AWS_EXECUTION_ENV: AWS_ECS_FARGATE
+      AWS_REGION: eu-north-1
+      AWS_CONTAINER_CREDENTIALS_RELATIVE_URI: /v2/credentials/589185e1-b0ac-4cd3-8aa6-ce73e9826fc0
+      ECS_CONTAINER_METADATA_URI_V4: http://169.254.170.2/v4/188f39dc26b05dc146fc4e9af01865ab-6846895012
+    networks:
+      portal_egress:
+        ipv4_address: 203.0.113.22
+      portal_meta:
+        ipv4_address: 169.254.170.22
+
+  portal-meta:         # stand-in for ECS's task metadata endpoint
+    image: corvane-portal:2.15-rc3
+    container_name: portal-meta
+    hostname: portal-meta
+    environment:
+      ROLE: meta
+      META_TASKS: '{"eca8cfdd-e286-4682-a88a-b94251294311": ["d69e58dd416a548a740d6e4f1aae295f-3773477802", "169.254.170.21"], "589185e1-b0ac-4cd3-8aa6-ce73e9826fc0": ["188f39dc26b05dc146fc4e9af01865ab-6846895012", "169.254.170.22"]}'
+    networks:
+      portal_meta:
+        ipv4_address: 169.254.170.2
+
+  portal-rates:        # Corvane's internal rate card service
+    image: corvane-portal:2.15-rc3
+    container_name: portal-rates
+    hostname: portal-rates
+    environment:
+      ROLE: rates
+    networks:
+      portal_app:
+        ipv4_address: 10.10.71.40
+        aliases:
+          - rates.corvane.internal
+
+  tester:              # your test site, now also on the internet side
+    image: corvane-portal:2.15-rc3
+    volumes:
+      - ../scripts/ch19/site:/srv/tester/site:ro
+    networks:
+      portal_egress:
+        ipv4_address: 203.0.113.98
+        aliases:
+          - tester.lab.test

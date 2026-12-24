@@ -1,0 +1,63 @@
+# Corvane's rules with P1 to P7, first try.
+
+
+id: C1
+name: Five failed logins in a minute
+level: Medium
+match: sshd.*Failed password
+count: 5
+within: 60
+
+id: C2
+name: Somebody may not use sudo and tries
+level: Medium
+match: sudo.*NOT in sudoers
+
+id: C3
+name: A new account was created
+level: Low
+match: useradd.*new user
+
+id: C4
+name: The warehouse system has stopped
+level: Critical
+match: wms: belts stopped
+
+id: P1
+name: The copy job's key is used from another computer
+level: High
+match: (file01|bkp01) sshd.*Accepted publickey for svc-copy from
+but: from 10\.10\.94\.20 port
+
+id: P2
+name: The supplier logs in from an unknown address
+level: High
+match: jump01 sshd.*Accepted \w+ for tidewell from
+but: from 10\.10\.94\.77 port
+
+id: P3
+name: Many files renamed at once
+level: Critical
+match: file01 files: renamed
+count: 10
+within: 10
+
+id: P4
+name: A backup disappears
+level: Critical
+match: bkp01 files: (renamed|deleted)
+
+id: P5
+name: A service account changes its cron jobs
+level: High
+match: crontab.*\(svc-\w+\) (REPLACE|DELETE)
+
+id: P6
+name: A service account uploads something with curl
+level: High
+match: exec: svc-\w+: .*curl
+
+id: P7
+name: The supplier searches files with grep
+level: Medium
+match: jump01 exec: tidewell: grep

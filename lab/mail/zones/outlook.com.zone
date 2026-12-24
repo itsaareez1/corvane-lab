@@ -1,0 +1,7 @@
+$ORIGIN outlook.com.
+$TTL 5
+@ IN SOA ns.lab.test. host.lab.test. ( 1 60 60 600 5 )
+@ IN NS ns.lab.test.
+@ IN TXT "v=spf1 include:spf.protection.outlook.com -all"
+spf.protection IN TXT "v=spf1 ip4:10.10.90.32/28 -all"
+corvane-example.mail.protection IN A 10.10.90.25

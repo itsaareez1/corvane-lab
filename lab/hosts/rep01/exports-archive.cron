@@ -1,0 +1,2 @@
+# Keep a copy of the exports. O. Strand, 2024-08
+*/5 * * * * root cd /srv/exports && tar czf /var/backups/exports/exports.tgz *

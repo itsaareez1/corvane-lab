@@ -1,0 +1,6 @@
+#!/bin/sh
+# Git pre-commit hook: refuse a commit that adds a secret (Chapter 22).
+# Install it in a clone with:
+#   cp pre-commit .git/hooks/ && chmod 755 .git/hooks/pre-commit
+exec gitleaks git --pre-commit --staged --redact --no-banner \
+  --no-color -v

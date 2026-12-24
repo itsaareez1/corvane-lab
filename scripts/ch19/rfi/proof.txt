@@ -1,0 +1,1 @@
+<?php echo "RFI ran on " . php_uname("n") . " as uid " . getmyuid() . "\n"; ?>

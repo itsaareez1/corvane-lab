@@ -1,0 +1,43 @@
+id,severity,chapter,finding,stage
+F21,High,15,Export ignores customer_id: any customer's shipments,requirements
+F22,Medium,15,Staff customer search open to any signed-in user,requirements
+F23,Medium,15,Account enumeration by reset answer and sign-in timing,requirements
+F24,Medium,15,Missing security headers; clickjacking,build
+F25,Critical,16,Admin callback accepts alg none ID tokens,code
+F26,Medium,16,ID token nonce never checked,code
+F27,Critical,16,Add-user sets role and customer_id from the request,requirements
+F28,High,16,Invoice PDFs by number (IDOR),requirements
+F29,Medium,16,No limit on sign-in or MFA attempts,requirements
+F30,Medium,16,Password reset leaves sessions and old links alive,requirements
+F31,Medium,16,Support resets any user's MFA with no reason or log,requirements
+F32,Critical,17,SQL injection in shipment search,code
+F33,High,17,NoSQL injection on public tracking,code
+F34,High,17,OS command injection in the carrier check,code
+F35,High,17,XXE in booking file upload,code
+F36,High,18,Stored XSS in carrier notes,code
+F37,High,18,Reflected XSS on the tracking error page,code
+F38,High,18,DOM XSS in the search message,code
+F39,High,18,DOM XSS in the search box value,code
+F40,Medium,18,CORS reflects any origin with credentials,build
+F41,Medium,18,Third-party script without integrity check,build
+F42,Medium,18,Tracking attempt limit only in the browser,requirements
+F43,Medium,18,No alerting; WAF rate rule in count mode,operations
+F44,Critical,19,SSRF in the webhook check,design
+F45,High,19,Path traversal in proof of delivery,code
+F46,Critical,19,Template injection in notification emails,code
+F47,Low,19,Carrier check reaches internal networks,design
+F48,Medium,19,Rate card service has no authentication,design
+F49,High,20,Partner API v1 still live; checks keys only,design
+F50,Critical,20,Token signing secret corvane2024 cracked offline,build
+F51,Medium,20,Admin route checks no scope,requirements
+F52,High,20,PATCH writes any column of a booking,requirements
+F53,High,20,GraphQL aliases defeat the guess limit,design
+F54,Medium,20,Carrier costs and margins in API answers,requirements
+F55,High,21,Return URL marks an order paid,requirements
+F56,High,21,One voucher redeemed many times at once,requirements
+F57,High,21,Negative quantity lowers the total,requirements
+F58,High,21,SVG logo runs script on the portal,requirements
+F59,Critical,21,Label Service deserializes Java objects,design
+F60,Medium,21,Edge cache serves account pages to anyone,design
+F61,Medium,21,Catalogue prices cached across companies,design
+F62,High,21,Live updates show any company's orders,requirements

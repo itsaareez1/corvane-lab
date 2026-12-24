@@ -1,0 +1,11 @@
+# Tests from the review of INC-2027-003, 4 June.
+- rule: 100301
+  name: K1 A login key was added or changed
+  fires: "jump01 files: written /home/tidewell/.ssh/authorized_keys"
+- rule: 100301
+  name: K1 is quiet when ssh notes a server it has seen
+  quiet: "jump01 files: written /home/tidewell/.ssh/known_hosts"
+- rule: 100302
+  name: K2 Somebody asks sudo what they may do, and may not
+  fires: "jump01 sudo: tidewell : command not allowed ;
+    PWD=/home/tidewell ; USER=root ; COMMAND=list"

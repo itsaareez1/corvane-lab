@@ -1,0 +1,23 @@
+Return-Path: <bounce@freemail.example>
+Delivered-To: test@corvane.example
+Received: from mail.freemail.example (unknown [10.10.90.90])
+	by mx01.corvane.example (Postfix) with ESMTP id 8915AE0DFF
+	for <test@corvane.example>; Fri, 16 Apr 2027 20:44:49 +0000 (UTC)
+Authentication-Results: mx01.corvane.example;
+	dkim=none;
+	spf=fail (mx01.corvane.example: domain of bounce@freemail.example does not
+ designate 10.10.90.90 as permitted sender)
+ smtp.mailfrom=bounce@freemail.example;
+	dmarc=fail reason="No valid SPF,
+ No valid DKIM" header.from=frostline.example (policy=none)
+From: Berit Aune <berit@frostline.example>
+To: test@corvane.example
+Subject: Quick question
+Message-ID: <inlet.1797972289@freemail.example>
+X-Ref: inlet
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+X-Spam-Status: No, score=5.90
+
+(The text was removed before the export.)

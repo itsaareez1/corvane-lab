@@ -1,0 +1,30 @@
+id: F214
+title: "A label kiosk outside the inventory stands in two networks and gives away the label service's password"
+severity: High
+cvss: AV:A/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:N
+score: 8.2
+where: 10.43.0.30 and 10.43.1.30, HK-200 kiosk at the returns desk (Halvring Returns)
+found: 2028-02-08
+supplier: Halvring Returns
+summary: >-
+  A device that Halvring installed on 14 November answers in the DMZ
+  and in Warehouse 1's network. Its web server lists a folder with a
+  backup of its configuration, and anybody who can reach it can
+  download the file. The file holds the user name and password with
+  which the kiosk signs in to the label service. Corvane's inventory
+  doesn't know the device.
+evidence: evidence/net/kiosk-config-keys.json
+impact: >-
+  The label service prints every label in the warehouse. Whoever
+  reads the file can use it as the kiosk does. The kiosk is also a
+  path from the DMZ to the warehouse network that no firewall rule
+  describes. We read what the device offers to anybody and tried
+  nothing with the password; Halvring agreed to that on 9 February.
+fix: >-
+  Remove the backup and change the password. Let the kiosk talk to
+  the label service only, from one network. Put it into the
+  inventory with an owner, and get from Halvring a plan for updates.
+retest: >-
+  20 March 2028: the backup is gone, the password changed, and the
+  kiosk answers only the label service. It still has an address in
+  both networks, and there is no plan for updates. Partly fixed.

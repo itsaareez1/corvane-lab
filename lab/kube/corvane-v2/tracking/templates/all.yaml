@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: tracking}
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: Secret
+metadata: {name: tracking-db}
+stringData:
+  password: {{ .Values.database.password }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: tracking}
+spec:
+  replicas: {{ .Values.replicas }}
+  selector: {matchLabels: {app: tracking}}
+  template:
+    metadata: {labels: {app: tracking}}
+    spec:
+      serviceAccountName: tracking
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: widget
+          image: {{ .Values.image }}
+          env:
+            - {name: NAME, value: {{ .Values.name }}}
+            - name: DB_PASSWORD
+              valueFrom: {secretKeyRef: {name: tracking-db, key: password}}
+          ports: [{containerPort: 8080}]
+          resources: {limits: {cpu: 500m, memory: 256Mi}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: tracking}
+spec:
+  type: NodePort
+  selector: {app: tracking}
+  ports: [{port: 8080, nodePort: {{ .Values.nodePort }}}]

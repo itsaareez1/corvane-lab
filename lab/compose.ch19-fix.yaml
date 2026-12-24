@@ -1,0 +1,16 @@
+# Chapter 19, practical lab: run the portal with your fixed copy of
+# portal.py from scripts/ch19/work. Use it on top of the other five
+# files:
+#   docker compose -f compose.yaml -f compose.portal.yaml \
+#     -f compose.ch17.yaml -f compose.ch18.yaml -f compose.ch19.yaml \
+#     -f compose.ch19-fix.yaml up -d portal-app-1 portal-app-2
+# Leave it out to go back to 2.15.0-rc3. LAB ONLY.
+x-fixed: &fixed
+  volumes:
+    - ../scripts/ch19/work/portal.py:/srv/portal/portal.py:ro
+
+services:
+  portal-app-1:
+    <<: *fixed
+  portal-app-2:
+    <<: *fixed

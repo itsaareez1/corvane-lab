@@ -1,0 +1,11 @@
+# Facts about the document. The builder reads them; nothing else does.
+client: Corvane Logistics Ltd.
+engagement: CORV-2027-01
+title: Security Testing 2027, Final Report
+version: "1.0"
+date: 30 July 2027
+status-day: "2027-07-16"
+firm: "[your firm]"
+lead: "[your name], lead tester"
+reviewer: "[your colleague], reviewer"
+class: Confidential. For the people named on this page only.

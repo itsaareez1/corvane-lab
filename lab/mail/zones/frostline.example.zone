@@ -1,0 +1,7 @@
+$ORIGIN frostline.example.
+$TTL 5
+@ IN SOA ns.lab.test. host.lab.test. ( 1 60 60 600 5 )
+@ IN NS ns.lab.test.
+@ IN TXT "v=spf1 ip4:10.10.90.32/28 include:_spf.harbourlight.example ~all"
+_dmarc IN TXT "v=DMARC1; p=none; rua=mailto:it@frostline.example"
+fl1._domainkey IN TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2aSBxRkWBOY8mOK4llxHCwvM88Dl/Wm6hrkEUMqATInxa4ZwAU3zN5f3/PkoOlfrhVjI6Z1wWY+Wyo9CoTACGzKDHarhPIdATKem5G+ZIk2ovsoVZWEXNFROxdgZiPy2do9om6WbOCXRCn+00X6Qt1A4Nc3ADwORL2kYceymb4Nr0Du5xdQ3TCyF7QrW" "tcrk5tZrdzWYp6wtuYEJhanwf/7gfDEeLm0b94yJ6BX60arh3HoNOlY/X7UBGQadnyZxx/PwDtozNcizBeDW29GV38xlnA8t858un3ZhTJndm3qkIFyadjvkiCaQktoShQAAxvxdqpFYzVa82aEMc7RcewIDAQAB"

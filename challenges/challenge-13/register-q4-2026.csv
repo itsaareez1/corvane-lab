@@ -1,0 +1,15 @@
+id,finding,asset,exposure,priority,kev,reported,owner_closed,retest,exception_approved,exception_until
+V01,TLS 1.0 and 1.1 enabled,vpn01,internet,P2,no,2026-10-05,2026-10-20,2026-10-21 pass,,
+V02,VPN appliance firmware flaw,vpn01,internet,P1,yes,2026-10-12,2026-10-22,2026-10-23 pass,,
+V03,SMB signing not required,file01,internal,P3,no,2026-10-14,2026-11-30,,,
+V04,Domain controller patch missing,dc01,internal,P1,yes,2026-11-02,2026-11-12,2026-11-13 pass,,
+V05,Database default account enabled,db01,internal,P2,no,2026-10-20,2026-11-15,2026-11-16 fail,,
+V06,Outdated CMS plugin,web01,internet,P2,no,2026-11-09,,,2026-12-01,2027-01-31
+V07,SSH password logins allowed,sftp01,internet,P3,no,2026-09-01,,,2026-12-05,2027-02-28
+V08,Unsupported browser version,ws02,internal,P4,no,2026-10-01,,,,
+V09,Local admin password reused,ws01,internal,P3,no,2026-10-03,2026-12-30,2026-12-31 pass,,
+V10,Log collector API without TLS,siem01,internal,P2,no,2026-11-20,2026-12-19,2026-12-21 pass,,
+V11,Apache path traversal,ftp01,internet,P1,yes,2026-12-01,2026-12-12,2026-12-14 pass,,
+V12,Printer web page without password,lbl-prn01,DMZ,P3,no,2026-12-10,,,,
+V13,VPN web portal flaw,vpn01,internet,P2,yes,2026-12-20,,,,
+V14,Server header shows versions,web01,internet,P4,no,2026-06-15,,,2026-06-20,2026-11-30

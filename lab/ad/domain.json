@@ -1,0 +1,3234 @@
+{
+ "domain": "corp.corvane.example",
+ "netbios": "CORVANE",
+ "root": "Corvane",
+ "ous": [
+  "Staff",
+  "Admins",
+  "Service Accounts",
+  "Groups",
+  "Workstations",
+  "Servers"
+ ],
+ "groups": [
+  {
+   "name": "Management"
+  },
+  {
+   "name": "Dispatch"
+  },
+  {
+   "name": "Finance"
+  },
+  {
+   "name": "Sales"
+  },
+  {
+   "name": "HR"
+  },
+  {
+   "name": "Customer-Support"
+  },
+  {
+   "name": "Warehouse-1"
+  },
+  {
+   "name": "Warehouse-2"
+  },
+  {
+   "name": "Warehouse-3"
+  },
+  {
+   "name": "Reporting"
+  },
+  {
+   "name": "Development"
+  },
+  {
+   "name": "IT"
+  },
+  {
+   "name": "IT-Helpdesk",
+   "desc": "Service desk"
+  },
+  {
+   "name": "Server-Admins",
+   "desc": "Manage member servers and their policies"
+  },
+  {
+   "name": "App-Support",
+   "desc": "Application owners, incl. supplier accounts"
+  },
+  {
+   "name": "Entra-Sync",
+   "desc": "Directory sync service accounts"
+  }
+ ],
+ "users": [
+  {
+   "sam": "isolberg",
+   "first": "Ingrid",
+   "last": "Solberg",
+   "dept": "Management",
+   "title": "CEO",
+   "ou": "Staff",
+   "groups": [
+    "Management"
+   ],
+   "password": "g7DfaPuYzO5Zlz-7a"
+  },
+  {
+   "sam": "hachterberg",
+   "first": "Helen",
+   "last": "Achterberg",
+   "dept": "Management",
+   "title": "CFO",
+   "ou": "Staff",
+   "groups": [
+    "Management",
+    "Finance"
+   ],
+   "password": "lwMlrsRNeOQvte-7a"
+  },
+  {
+   "sam": "dokafor",
+   "first": "Daniel",
+   "last": "Okafor",
+   "dept": "IT",
+   "title": "Head of Information Security",
+   "ou": "Staff",
+   "groups": [
+    "IT"
+   ],
+   "password": "q8W07P2qBGokU4-7a"
+  },
+  {
+   "sam": "mlindqvist",
+   "first": "Marta",
+   "last": "Lindqvist",
+   "dept": "IT",
+   "title": "IT Operations Manager",
+   "ou": "Staff",
+   "groups": [
+    "IT",
+    "Domain Admins"
+   ],
+   "password": "v1w8ozDyk3YDx6-7a"
+  },
+  {
+   "sam": "swhitlow",
+   "first": "Sam",
+   "last": "Whitlow",
+   "dept": "IT",
+   "title": "Warehouse Systems Engineer",
+   "ou": "Staff",
+   "groups": [
+    "IT",
+    "App-Support"
+   ],
+   "password": "VYuN1hX24m3Xdu-7a"
+  },
+  {
+   "sam": "pnandakumar",
+   "first": "Priya",
+   "last": "Nandakumar",
+   "dept": "Development",
+   "title": "Lead Developer",
+   "ou": "Staff",
+   "groups": [
+    "Development"
+   ],
+   "password": "EqHgrWAyKfWlrL-7a"
+  },
+  {
+   "sam": "kberg",
+   "first": "Kristin",
+   "last": "Berg",
+   "dept": "Dispatch",
+   "title": "Dispatcher",
+   "ou": "Staff",
+   "groups": [
+    "Dispatch"
+   ],
+   "password": "efZPNJVXGAeFon-7a"
+  },
+  {
+   "sam": "tberg",
+   "first": "Tomas",
+   "last": "Berg",
+   "dept": "Customer Support",
+   "title": "Support Agent",
+   "ou": "Staff",
+   "groups": [
+    "Customer-Support"
+   ],
+   "password": "chtLOWGQfIbLOh-7a"
+  },
+  {
+   "sam": "arahman",
+   "first": "Aisha",
+   "last": "Rahman",
+   "dept": "Customer Support",
+   "title": "Support Lead",
+   "ou": "Staff",
+   "groups": [
+    "Customer-Support"
+   ],
+   "password": "NivCaibaOvOxGs-7a"
+  },
+  {
+   "sam": "leide",
+   "first": "Lars",
+   "last": "Eide",
+   "dept": "Reporting",
+   "title": "Analyst",
+   "ou": "Staff",
+   "groups": [
+    "Reporting"
+   ],
+   "password": "Gy0EDn00yDl5Er-7a"
+  },
+  {
+   "sam": "kmoen",
+   "first": "Kari",
+   "last": "Moen",
+   "dept": "Reporting",
+   "title": "Analyst",
+   "ou": "Staff",
+   "groups": [
+    "Reporting"
+   ],
+   "password": "pMbESYqOQLJjnx-7a"
+  },
+  {
+   "sam": "ibakke",
+   "first": "Ina",
+   "last": "Bakke",
+   "dept": "Finance",
+   "title": "Accounts Payable Clerk",
+   "ou": "Staff",
+   "groups": [
+    "Finance"
+   ],
+   "password": "fjordTorsk+91-kaffe"
+  },
+  {
+   "sam": "nfoss",
+   "first": "Nils",
+   "last": "Foss",
+   "dept": "IT",
+   "title": "Systems Administrator",
+   "ou": "Staff",
+   "groups": [
+    "IT",
+    "Server-Admins"
+   ],
+   "password": "ViqTMBr8wp7KHA-7a"
+  },
+  {
+   "sam": "ehaug",
+   "first": "Eline",
+   "last": "Haug",
+   "dept": "IT",
+   "title": "Service Desk Lead",
+   "ou": "Staff",
+   "groups": [
+    "IT",
+    "IT-Helpdesk"
+   ],
+   "password": "1PH3bVmDiP01s3-7a"
+  },
+  {
+   "sam": "jlien",
+   "first": "Jonas",
+   "last": "Lien",
+   "dept": "IT",
+   "title": "Service Desk Technician",
+   "ou": "Staff",
+   "groups": [
+    "IT",
+    "IT-Helpdesk"
+   ],
+   "password": "kjzLtnqw3LmNyq-7a"
+  },
+  {
+   "sam": "okvam",
+   "first": "Oda",
+   "last": "Kvam",
+   "dept": "IT",
+   "title": "Service Desk Technician",
+   "ou": "Staff",
+   "groups": [
+    "IT",
+    "IT-Helpdesk"
+   ],
+   "password": "Rs0rm1ggoqAfaD-7a"
+  },
+  {
+   "sam": "bsharma",
+   "first": "Berit",
+   "last": "Sharma",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "ViazQLntK3rIzh-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "erasmussen",
+   "first": "Elin",
+   "last": "Rasmussen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "9Aq4e0m6yHKuPm-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "gberge",
+   "first": "Guro",
+   "last": "Berge",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "NkPv2AyT3iSdla-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "pmartinsen",
+   "first": "Pawel",
+   "last": "Martinsen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "7TGvmlWsgnDmTp-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "ejohnsen",
+   "first": "Eirik",
+   "last": "Johnsen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "mglEKjYTHiFeyp-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "ttangen",
+   "first": "Trond",
+   "last": "Tangen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "I8d30D7jkDEmP9-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "egundersen",
+   "first": "Emma",
+   "last": "Gundersen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "T7KPs5H9eo9nKR-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "tchen",
+   "first": "Terje",
+   "last": "Chen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "b2kyULKsCW5WdS-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "hkristiansen",
+   "first": "Hilde",
+   "last": "Kristiansen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "PkKLmqfqcBj23M-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "kholmen",
+   "first": "Knut",
+   "last": "Holmen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "APEsikj4QOR5bd-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "bengen",
+   "first": "Bente",
+   "last": "Engen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "SOJZYG1PgHZWjq-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "tfjeld",
+   "first": "Tove",
+   "last": "Fjeld",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "PExTMmuP9Vl2tX-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "sknudsen",
+   "first": "Stian",
+   "last": "Knudsen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "dewqDD8Ccv5UkA-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "tgundersen",
+   "first": "Trond",
+   "last": "Gundersen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "8MDOAwFCrQxvLh-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "eantonsen",
+   "first": "Emma",
+   "last": "Antonsen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "f6hC0CfQHmFWE9-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "abakken",
+   "first": "Anne",
+   "last": "Bakken",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "H8ltMOWYrz7Z45-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "mjacobsen",
+   "first": "Maja",
+   "last": "Jacobsen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "5yexIJ1Bwz4792-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "rwang",
+   "first": "Rolf",
+   "last": "Wang",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "qc4i6FwQKfxLM5-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "achen",
+   "first": "Anders",
+   "last": "Chen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "ZGQBiZbgQgHJil-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "uheggen",
+   "first": "Unni",
+   "last": "Heggen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "FROhFLZgxMbyGT-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "anowak",
+   "first": "Anders",
+   "last": "Nowak",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "Fk1wSSZ0X0Cxi4-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "tsunde",
+   "first": "Tone",
+   "last": "Sunde",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "GmFl4JJ5BP8hbD-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "umyhre",
+   "first": "Unni",
+   "last": "Myhre",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "UTRQ5H076Z39Qm-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "plie",
+   "first": "Pawel",
+   "last": "Lie",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "yzFY1yuv9bJckk-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "lhussain",
+   "first": "Lucia",
+   "last": "Hussain",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "Hz1UnpNdz3Q8LE-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "tnowak",
+   "first": "Tone",
+   "last": "Nowak",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "FygGSMKa1F0LMm-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "mandersen",
+   "first": "Mina",
+   "last": "Andersen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "Ha6y3LeJ24gsGi-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "meilertsen",
+   "first": "Mona",
+   "last": "Eilertsen",
+   "dept": "Dispatch",
+   "ou": "Staff",
+   "password": "WY3rjpCsJeo1xm-7a",
+   "groups": [
+    "Dispatch"
+   ]
+  },
+  {
+   "sam": "bjensen",
+   "first": "Bente",
+   "last": "Jensen",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "sb5BzxxzHsuOBM-7a",
+   "groups": [
+    "Finance"
+   ]
+  },
+  {
+   "sam": "htveit",
+   "first": "Hans",
+   "last": "Tveit",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "VUB9RPvHyHtbFU-7a",
+   "groups": [
+    "Finance"
+   ]
+  },
+  {
+   "sam": "culriksen",
+   "first": "Carlos",
+   "last": "Ulriksen",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "CizQllssiiLwpQ-7a",
+   "groups": [
+    "Finance"
+   ]
+  },
+  {
+   "sam": "ajacobsen",
+   "first": "Anders",
+   "last": "Jacobsen",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "MngcjTYMpxThcD-7a",
+   "groups": [
+    "Finance"
+   ],
+   "last_logon": "2025-08-02",
+   "pwd_set": "2024-01-15"
+  },
+  {
+   "sam": "earnesen",
+   "first": "Eirik",
+   "last": "Arnesen",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "8T0JiWBztou9GI-7a",
+   "groups": [
+    "Finance"
+   ],
+   "last_logon": "2025-04-04",
+   "pwd_set": "2024-12-15"
+  },
+  {
+   "sam": "mknudsen",
+   "first": "Mei",
+   "last": "Knudsen",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "1Fzc5sfw6EEp5V-7a",
+   "groups": [
+    "Finance"
+   ]
+  },
+  {
+   "sam": "tstrandberg",
+   "first": "Terje",
+   "last": "Strandberg",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "txqZ9K9zU7K5kg-7a",
+   "groups": [
+    "Finance"
+   ]
+  },
+  {
+   "sam": "rjensen",
+   "first": "Rolf",
+   "last": "Jensen",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "TNJzeAlGLUOF6z-7a",
+   "groups": [
+    "Finance"
+   ]
+  },
+  {
+   "sam": "jtveit",
+   "first": "Jens",
+   "last": "Tveit",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "9buafefOmlBULl-7a",
+   "groups": [
+    "Finance"
+   ]
+  },
+  {
+   "sam": "tbakken",
+   "first": "Turid",
+   "last": "Bakken",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "cBI80QvekugXTH-7a",
+   "groups": [
+    "Finance"
+   ],
+   "last_logon": "2025-09-11",
+   "pwd_set": "2024-03-15"
+  },
+  {
+   "sam": "ekarlsen",
+   "first": "Elin",
+   "last": "Karlsen",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "E55F7u4p0wQr07-7a",
+   "groups": [
+    "Finance"
+   ],
+   "last_logon": "2025-01-25",
+   "pwd_set": "2024-01-15"
+  },
+  {
+   "sam": "mmartinsen",
+   "first": "Marius",
+   "last": "Martinsen",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "P8qAbtm1ZNdpSo-7a",
+   "groups": [
+    "Finance"
+   ]
+  },
+  {
+   "sam": "clund",
+   "first": "Carlos",
+   "last": "Lund",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "L4v8V62oHSZQvi-7a",
+   "groups": [
+    "Finance"
+   ]
+  },
+  {
+   "sam": "hjacobsen",
+   "first": "Hege",
+   "last": "Jacobsen",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "Qm0DdnVVYhjEvG-7a",
+   "groups": [
+    "Finance"
+   ]
+  },
+  {
+   "sam": "jheggen",
+   "first": "Johan",
+   "last": "Heggen",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "eHZOsdPTEyYItU-7a",
+   "groups": [
+    "Finance"
+   ]
+  },
+  {
+   "sam": "jjensen",
+   "first": "Jin",
+   "last": "Jensen",
+   "dept": "Finance",
+   "ou": "Staff",
+   "password": "SyEJ2IRr05AJHP-7a",
+   "groups": [
+    "Finance"
+   ]
+  },
+  {
+   "sam": "aolsen",
+   "first": "Arne",
+   "last": "Olsen",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "ME8JpqGcgIGOY2-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "ckowalski",
+   "first": "Carlos",
+   "last": "Kowalski",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "ReajPJr9OlzUYu-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "flund",
+   "first": "Fatima",
+   "last": "Lund",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "Oc3n1uPpG5LZSz-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "ekowalski",
+   "first": "Eirik",
+   "last": "Kowalski",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "rCVzfEVWtQLX90-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "jruud",
+   "first": "Johan",
+   "last": "Ruud",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "1LKUAM8jqwulx4-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "fjohnsen",
+   "first": "Fatima",
+   "last": "Johnsen",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "rnhoUAwlCzXmUN-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "hnowak",
+   "first": "Hans",
+   "last": "Nowak",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "nyGyq7RXifWMzM-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "flie",
+   "first": "Finn",
+   "last": "Lie",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "np1PJW3xi4KdIK-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "esharma",
+   "first": "Erik",
+   "last": "Sharma",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "Ppl9gKFbyvVMVt-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "shelland",
+   "first": "Siv",
+   "last": "Helland",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "XYNtXUDwHzwM7k-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "hmartinsen",
+   "first": "Hanna",
+   "last": "Martinsen",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "rls2MIyd78ehSB-7a",
+   "groups": [
+    "Sales"
+   ],
+   "last_logon": "2025-02-04",
+   "pwd_set": "2024-10-15"
+  },
+  {
+   "sam": "mruud",
+   "first": "Magnus",
+   "last": "Ruud",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "adGVsrXJrJIJqr-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "slie",
+   "first": "Svein",
+   "last": "Lie",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "KJ5mI0Ya2Vp8Z3-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "iaas",
+   "first": "Ivar",
+   "last": "Aas",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "TwmtkDwqQSoavd-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "vsvendsen",
+   "first": "Vidar",
+   "last": "Svendsen",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "mhRjmt5CofcGk9-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "whaugland",
+   "first": "Wenche",
+   "last": "Haugland",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "BmYE1Vs9c1J1iu-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "pkowalski",
+   "first": "Per",
+   "last": "Kowalski",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "x0CqaVAM5wAEUm-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "okristiansen",
+   "first": "Omar",
+   "last": "Kristiansen",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "Spring2027!",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "riversen",
+   "first": "Roy",
+   "last": "Iversen",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "TygcXYwrsK3usp-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "lruud",
+   "first": "Liv",
+   "last": "Ruud",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "gkHqUTGgjbCmj2-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "teilertsen",
+   "first": "Tove",
+   "last": "Eilertsen",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "bJnayu3aMxQVRN-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "tmartinsen",
+   "first": "Terje",
+   "last": "Martinsen",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "lT4BCX6tQxxKct-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "akarlsen",
+   "first": "Astrid",
+   "last": "Karlsen",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "DNGSnacJqmsPuQ-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "rengen",
+   "first": "Rune",
+   "last": "Engen",
+   "dept": "Sales",
+   "ou": "Staff",
+   "password": "BDGBhfHc8YYW0l-7a",
+   "groups": [
+    "Sales"
+   ]
+  },
+  {
+   "sam": "nchen",
+   "first": "Nora",
+   "last": "Chen",
+   "dept": "HR",
+   "ou": "Staff",
+   "password": "HXcr5zKjlX4u7A-7a",
+   "groups": [
+    "HR"
+   ]
+  },
+  {
+   "sam": "lknudsen",
+   "first": "Lene",
+   "last": "Knudsen",
+   "dept": "HR",
+   "ou": "Staff",
+   "password": "jGQUQKynLyVjAm-7a",
+   "groups": [
+    "HR"
+   ]
+  },
+  {
+   "sam": "ifjeld",
+   "first": "Ivar",
+   "last": "Fjeld",
+   "dept": "HR",
+   "ou": "Staff",
+   "password": "6temeKyO4Qx6E2-7a",
+   "groups": [
+    "HR"
+   ]
+  },
+  {
+   "sam": "jaas",
+   "first": "Johan",
+   "last": "Aas",
+   "dept": "HR",
+   "ou": "Staff",
+   "password": "EpPpHWb7oAeuul-7a",
+   "groups": [
+    "HR"
+   ]
+  },
+  {
+   "sam": "bstrandberg",
+   "first": "Bjarne",
+   "last": "Strandberg",
+   "dept": "HR",
+   "ou": "Staff",
+   "password": "RnXU04yxHZdXHY-7a",
+   "groups": [
+    "HR"
+   ]
+  },
+  {
+   "sam": "hchen",
+   "first": "Hege",
+   "last": "Chen",
+   "dept": "HR",
+   "ou": "Staff",
+   "password": "5yvCxsbCHJqq4U-7a",
+   "groups": [
+    "HR"
+   ]
+  },
+  {
+   "sam": "mtveit",
+   "first": "Magnus",
+   "last": "Tveit",
+   "dept": "HR",
+   "ou": "Staff",
+   "password": "NF5Bkf9ixkd0mR-7a",
+   "groups": [
+    "HR"
+   ]
+  },
+  {
+   "sam": "reilertsen",
+   "first": "Rolf",
+   "last": "Eilertsen",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "kODsv5vcdEvqOJ-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "taas",
+   "first": "Terje",
+   "last": "Aas",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "JBIowfeZdMwG1h-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "fsunde",
+   "first": "Frida",
+   "last": "Sunde",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "ExxYp5BFowq1No-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "rstrandberg",
+   "first": "Rune",
+   "last": "Strandberg",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "0BBNU0PUplHtSS-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "hsande",
+   "first": "Hege",
+   "last": "Sande",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "vO8O6w6XaQzkAf-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "isolheim",
+   "first": "Ivar",
+   "last": "Solheim",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "cRDcKkzKP0BoOi-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "kpedersen",
+   "first": "Karin",
+   "last": "Pedersen",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "8vhK0uJJ8STtvW-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "kolsen",
+   "first": "Kjell",
+   "last": "Olsen",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "B6dsOAoaVFoGBB-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "bjacobsen",
+   "first": "Berit",
+   "last": "Jacobsen",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "VtgRtn0uzGPaOa-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "efjeld",
+   "first": "Ewa",
+   "last": "Fjeld",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "mtot1Hi5pUk7gW-7a",
+   "groups": [
+    "Customer-Support"
+   ],
+   "last_logon": "2025-08-24",
+   "pwd_set": "2024-08-15"
+  },
+  {
+   "sam": "handersen",
+   "first": "Harald",
+   "last": "Andersen",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "vja3u2HeSsksF6-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "yheggen",
+   "first": "Yngve",
+   "last": "Heggen",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "AijOOVNcUYe93X-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "rarnesen",
+   "first": "Ragnhild",
+   "last": "Arnesen",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "QXn2gXyPsvjut5-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "fhelland",
+   "first": "Fatima",
+   "last": "Helland",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "OERp6G1XslUVMH-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "rsande",
+   "first": "Ravi",
+   "last": "Sande",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "iLVN9FPBwvHraY-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "yulriksen",
+   "first": "Yngve",
+   "last": "Ulriksen",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "GIwOwJ59m5KgH0-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "olie",
+   "first": "Omar",
+   "last": "Lie",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "7TS7INXDZjafTa-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "sheggen",
+   "first": "Stian",
+   "last": "Heggen",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "hIwoI3HA5sH7un-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "mjohnsen",
+   "first": "Maren",
+   "last": "Johnsen",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "r8Tj9jEMW4MyMh-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "vnygaard",
+   "first": "Vidar",
+   "last": "Nygaard",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "U7MAYp7q5zzm0i-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "rbirkeland",
+   "first": "Roy",
+   "last": "Birkeland",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "Gams5WT3oVWt2k-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "aruud",
+   "first": "Astrid",
+   "last": "Ruud",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "MyFWaUYzzSyl21-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "cdahl",
+   "first": "Camilla",
+   "last": "Dahl",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "heHlvw3h3Q0NJz-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "gantonsen",
+   "first": "Grete",
+   "last": "Antonsen",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "RvaxHWaOYYZ3YX-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "rkristiansen",
+   "first": "Roy",
+   "last": "Kristiansen",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "moMbyBOfhQ00YN-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "tdahl",
+   "first": "Terje",
+   "last": "Dahl",
+   "dept": "Customer Support",
+   "ou": "Staff",
+   "password": "FruxLBp5yA646B-7a",
+   "groups": [
+    "Customer-Support"
+   ]
+  },
+  {
+   "sam": "tolsen",
+   "first": "Thea",
+   "last": "Olsen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "2DsHpB53mEHn3t-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "kkowalski",
+   "first": "Kjell",
+   "last": "Kowalski",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "Q1qp3bDKbD0nnD-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "fjensen",
+   "first": "Finn",
+   "last": "Jensen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "QOiNSyiyLNlG5M-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "bgundersen",
+   "first": "Bente",
+   "last": "Gundersen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "4sVMIA2gAML9cH-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "lbakken",
+   "first": "Linda",
+   "last": "Bakken",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "40XgDbxIccZBB6-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "sbye",
+   "first": "Sara",
+   "last": "Bye",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "OoAhGWeZ0e3Llw-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "gjohnsen",
+   "first": "Geir",
+   "last": "Johnsen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "JYXcFpYbOoLdVM-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "ihaugland",
+   "first": "Inger",
+   "last": "Haugland",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "5y42r7GggyJPNh-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "julriksen",
+   "first": "Julie",
+   "last": "Ulriksen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "840JJHQUliSavY-7a",
+   "groups": [
+    "Warehouse-1"
+   ],
+   "last_logon": "2025-04-28",
+   "pwd_set": "2024-06-15"
+  },
+  {
+   "sam": "ustrandberg",
+   "first": "Unni",
+   "last": "Strandberg",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "rSJuahMkTGSS5l-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "mholmen",
+   "first": "Magnus",
+   "last": "Holmen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "YE2IqI4pgWzhhK-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "jsvendsen",
+   "first": "Jin",
+   "last": "Svendsen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "q5aBAmdiUnFFc8-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "dandersen",
+   "first": "Dag",
+   "last": "Andersen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "hUrBGxdtWq4eNf-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "fstrandberg",
+   "first": "Finn",
+   "last": "Strandberg",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "t9UTjpszEHNNzh-7a",
+   "groups": [
+    "Warehouse-1"
+   ],
+   "last_logon": "2025-01-05",
+   "pwd_set": "2024-02-15"
+  },
+  {
+   "sam": "orasmussen",
+   "first": "Omar",
+   "last": "Rasmussen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "LpxgzjE4mCEA27-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "lnowak",
+   "first": "Lene",
+   "last": "Nowak",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "HujJ4CWZuWljrw-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "ljensen",
+   "first": "Lucia",
+   "last": "Jensen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "ScEsI13bYUDmfL-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "kstrandberg",
+   "first": "Kjell",
+   "last": "Strandberg",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "8ze5gqsJvlxIEJ-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "skowalski",
+   "first": "Solveig",
+   "last": "Kowalski",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "6ENhBHuRmUG32g-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "jholmen",
+   "first": "Johan",
+   "last": "Holmen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "T2HLL5lwF8fsZT-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "kbye",
+   "first": "Karin",
+   "last": "Bye",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "hYfhH2KBlEp46A-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "lsolheim",
+   "first": "Lene",
+   "last": "Solheim",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "YyS5rhXQYs9h5y-7a",
+   "groups": [
+    "Warehouse-1"
+   ],
+   "last_logon": "2025-01-02",
+   "pwd_set": "2024-05-15"
+  },
+  {
+   "sam": "tulriksen",
+   "first": "Tone",
+   "last": "Ulriksen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "VsTrYTJG1W1cXF-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "tkristiansen",
+   "first": "Trond",
+   "last": "Kristiansen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "prF1L5nFuALMSM-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "mvik",
+   "first": "Mona",
+   "last": "Vik",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "g6RK0b8bkXbjQr-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "htangen",
+   "first": "Henrik",
+   "last": "Tangen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "LSRNJd0bJHNTjS-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "ssolheim",
+   "first": "Silje",
+   "last": "Solheim",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "68F6amXDzwvJfJ-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "mstrandberg",
+   "first": "Maren",
+   "last": "Strandberg",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "4dWUBTd6dJ7epI-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "gtangen",
+   "first": "Guro",
+   "last": "Tangen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "tgQQR1oiVmLW3m-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "parnesen",
+   "first": "Petter",
+   "last": "Arnesen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "YXVDTzCYq8mGJn-7a",
+   "groups": [
+    "Warehouse-1"
+   ],
+   "last_logon": "2025-09-19",
+   "pwd_set": "2024-08-15"
+  },
+  {
+   "sam": "esolheim",
+   "first": "Eva",
+   "last": "Solheim",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "ZNKANhhgchcWyR-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "emyhre",
+   "first": "Emma",
+   "last": "Myhre",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "b3Y8xmPYIWD2D8-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "hiversen",
+   "first": "Harald",
+   "last": "Iversen",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "u8BDsma9BJQxlm-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "ibakken",
+   "first": "Inger",
+   "last": "Bakken",
+   "dept": "Warehouse 1",
+   "ou": "Staff",
+   "password": "Xg4nmMYprasHD7-7a",
+   "groups": [
+    "Warehouse-1"
+   ]
+  },
+  {
+   "sam": "jfjeld",
+   "first": "Jens",
+   "last": "Fjeld",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "26OB2N4MInBMaf-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "rmartinsen",
+   "first": "Roy",
+   "last": "Martinsen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "7aTdMPEi2M9PiH-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "kengen",
+   "first": "Knut",
+   "last": "Engen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "SAEJgyECXm6ZF7-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "llunde",
+   "first": "Lene",
+   "last": "Lunde",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "jNF4BgwMiwvicS-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "pmyhre",
+   "first": "Per",
+   "last": "Myhre",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "jVFdv2PzqIxQ3e-7a",
+   "groups": [
+    "Warehouse-2"
+   ],
+   "last_logon": "2025-08-12",
+   "pwd_set": "2024-06-15"
+  },
+  {
+   "sam": "tholmen",
+   "first": "Tove",
+   "last": "Holmen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "vJFOCfNpvB1rrv-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "lberge",
+   "first": "Liv",
+   "last": "Berge",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "clrdr3YUf4Infs-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "rheggen",
+   "first": "Rune",
+   "last": "Heggen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "loqrXnBtGMdrni-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "tfredriksen",
+   "first": "Terje",
+   "last": "Fredriksen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "QkI9TIXM5LH2nW-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "rhelland",
+   "first": "Ravi",
+   "last": "Helland",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "gvfdwCA6acmQfh-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "mwang",
+   "first": "Mina",
+   "last": "Wang",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "9ut91uCb7DjbnQ-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "phaugland",
+   "first": "Pawel",
+   "last": "Haugland",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "NOSF7GuTqJaDzQ-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "oolsen",
+   "first": "Odd",
+   "last": "Olsen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "oPZIKsCYiPSlPA-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "opedersen",
+   "first": "Ola",
+   "last": "Pedersen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "pv34pqpqzb35fF-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "ystrandberg",
+   "first": "Yngve",
+   "last": "Strandberg",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "UVWyahdI4UxP7X-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "pulriksen",
+   "first": "Petter",
+   "last": "Ulriksen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "96R2z0Xi6mXq1z-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "hberge",
+   "first": "Henrik",
+   "last": "Berge",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "fjMWwrJcXpX98j-7a",
+   "groups": [
+    "Warehouse-2"
+   ],
+   "last_logon": "2025-09-02",
+   "pwd_set": "2024-09-15"
+  },
+  {
+   "sam": "bfredriksen",
+   "first": "Bente",
+   "last": "Fredriksen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "I2MNYkGahkvXYa-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "ajohnsen",
+   "first": "Arne",
+   "last": "Johnsen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "xjnJbtdKxMDvYL-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "ithorsen",
+   "first": "Ida",
+   "last": "Thorsen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "BLTkIDUpzKkUHf-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "ksunde",
+   "first": "Karin",
+   "last": "Sunde",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "tgom8k88fg258s-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "tengen",
+   "first": "Tove",
+   "last": "Engen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "1rtiYhDPrQbR03-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "ivik",
+   "first": "Inger",
+   "last": "Vik",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "9YkhNJFHwcsSGz-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "hbakken",
+   "first": "Hege",
+   "last": "Bakken",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "Nmhub5OpriJ6DW-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "dholmen",
+   "first": "Dag",
+   "last": "Holmen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "2XMdUlHiG33hvO-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "pbirkeland",
+   "first": "Petter",
+   "last": "Birkeland",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "QGyCQfJsjfKhAq-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "mulriksen",
+   "first": "Marius",
+   "last": "Ulriksen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "3P2JH5jWBYnJri-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "mfredriksen",
+   "first": "Magnus",
+   "last": "Fredriksen",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "qOEmf0HiSuV0Mt-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "jberge",
+   "first": "Jens",
+   "last": "Berge",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "U1xLVAoogUAwip-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "dsande",
+   "first": "Dag",
+   "last": "Sande",
+   "dept": "Warehouse 2",
+   "ou": "Staff",
+   "password": "BUUqSoLOMUl7l7-7a",
+   "groups": [
+    "Warehouse-2"
+   ]
+  },
+  {
+   "sam": "rkarlsen",
+   "first": "Ravi",
+   "last": "Karlsen",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "00TcTsRLc0qw5r-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "sruud",
+   "first": "Solveig",
+   "last": "Ruud",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "7LgValc3uyWKn6-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "ythorsen",
+   "first": "Yngve",
+   "last": "Thorsen",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "Pu3CsBMkYc3WzU-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "tgarcia",
+   "first": "Trond",
+   "last": "Garcia",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "RaogEM1tPsqfLU-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "pfredriksen",
+   "first": "Per",
+   "last": "Fredriksen",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "9W1g3L5xDhcYEr-7a",
+   "groups": [
+    "Warehouse-3"
+   ],
+   "last_logon": "2025-09-10",
+   "pwd_set": "2024-06-15"
+  },
+  {
+   "sam": "usvendsen",
+   "first": "Unni",
+   "last": "Svendsen",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "Y8Jc30ZhxDzgKz-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "jbye",
+   "first": "Jin",
+   "last": "Bye",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "v288q8nmTfXydm-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "hbye",
+   "first": "Henrik",
+   "last": "Bye",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "BQBeetVgMQxoKE-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "ewang",
+   "first": "Erik",
+   "last": "Wang",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "sE7iyA2qQFzeil-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "cruud",
+   "first": "Carlos",
+   "last": "Ruud",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "Spring2027!",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "sulriksen",
+   "first": "Solveig",
+   "last": "Ulriksen",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "IB2nfHkyd7jnwf-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "ymartinsen",
+   "first": "Yngve",
+   "last": "Martinsen",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "8Zmavk0ZYwZXiH-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "cstrandberg",
+   "first": "Carlos",
+   "last": "Strandberg",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "EjJU91Fc5YK3nW-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "karnesen",
+   "first": "Karin",
+   "last": "Arnesen",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "TTNdRASSzHPl9F-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "raas",
+   "first": "Rolf",
+   "last": "Aas",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "fUzWqsZOvdplHW-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "hsolheim",
+   "first": "Harald",
+   "last": "Solheim",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "Spring2027!",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "hsunde",
+   "first": "Henrik",
+   "last": "Sunde",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "bZH5QxqrZC7W0L-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "hbirkeland",
+   "first": "Harald",
+   "last": "Birkeland",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "nUYwjpTAMxfwJ5-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "jbakken",
+   "first": "Julie",
+   "last": "Bakken",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "huYkLcGc3888hb-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "hstrandberg",
+   "first": "Harald",
+   "last": "Strandberg",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "DZPCOnpevoaQr4-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "lpedersen",
+   "first": "Lucia",
+   "last": "Pedersen",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "j0HLflSvMQQJ2c-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "ssande",
+   "first": "Siv",
+   "last": "Sande",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "gn2DMWASXEHEvS-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "tbye",
+   "first": "Trond",
+   "last": "Bye",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "UymwmMbgaw1BrI-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "oruud",
+   "first": "Ola",
+   "last": "Ruud",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "1HBYvSdUyk9NC7-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "aheggen",
+   "first": "Anita",
+   "last": "Heggen",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "heQDO9bt71BfT2-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "jgundersen",
+   "first": "Julie",
+   "last": "Gundersen",
+   "dept": "Warehouse 3",
+   "ou": "Staff",
+   "password": "c0TkMI9gF56BNX-7a",
+   "groups": [
+    "Warehouse-3"
+   ]
+  },
+  {
+   "sam": "lthorsen",
+   "first": "Linda",
+   "last": "Thorsen",
+   "dept": "Reporting",
+   "ou": "Staff",
+   "password": "n8tXfoIv6w1oTw-7a",
+   "groups": [
+    "Reporting"
+   ]
+  },
+  {
+   "sam": "cgundersen",
+   "first": "Carlos",
+   "last": "Gundersen",
+   "dept": "Reporting",
+   "ou": "Staff",
+   "password": "ocnckpmJsa9kTy-7a",
+   "groups": [
+    "Reporting"
+   ]
+  },
+  {
+   "sam": "dmyhre",
+   "first": "Dag",
+   "last": "Myhre",
+   "dept": "Reporting",
+   "ou": "Staff",
+   "password": "XfZzd2v4boeOjm-7a",
+   "groups": [
+    "Reporting"
+   ]
+  },
+  {
+   "sam": "asvendsen",
+   "first": "Anita",
+   "last": "Svendsen",
+   "dept": "Reporting",
+   "ou": "Staff",
+   "password": "hTj48dXX3bDvWK-7a",
+   "groups": [
+    "Reporting"
+   ]
+  },
+  {
+   "sam": "esunde",
+   "first": "Emma",
+   "last": "Sunde",
+   "dept": "Reporting",
+   "ou": "Staff",
+   "password": "vBAG6A43Iv88WG-7a",
+   "groups": [
+    "Reporting"
+   ],
+   "last_logon": "2025-08-02",
+   "pwd_set": "2024-02-15"
+  },
+  {
+   "sam": "lchen",
+   "first": "Lucia",
+   "last": "Chen",
+   "dept": "Development",
+   "ou": "Staff",
+   "password": "hw8Do6Zk17hLoe-7a",
+   "groups": [
+    "Development"
+   ]
+  },
+  {
+   "sam": "aaas",
+   "first": "Anita",
+   "last": "Aas",
+   "dept": "Development",
+   "ou": "Staff",
+   "password": "KZWpBe2yVgMVhY-7a",
+   "groups": [
+    "Development"
+   ]
+  },
+  {
+   "sam": "jhussain",
+   "first": "Jan",
+   "last": "Hussain",
+   "dept": "Development",
+   "ou": "Staff",
+   "password": "YWNAjjduJVpsWf-7a",
+   "groups": [
+    "Development"
+   ]
+  },
+  {
+   "sam": "solsen",
+   "first": "Silje",
+   "last": "Olsen",
+   "dept": "Development",
+   "ou": "Staff",
+   "password": "0eLSbxSzyhYxOZ-7a",
+   "groups": [
+    "Development"
+   ]
+  },
+  {
+   "sam": "fnowak",
+   "first": "Finn",
+   "last": "Nowak",
+   "dept": "Development",
+   "ou": "Staff",
+   "password": "gDiSFdvpjMQx7y-7a",
+   "groups": [
+    "Development"
+   ]
+  },
+  {
+   "sam": "ikarlsen",
+   "first": "Ida",
+   "last": "Karlsen",
+   "dept": "Development",
+   "ou": "Staff",
+   "password": "hHB47IsPzR3qKE-7a",
+   "groups": [
+    "Development"
+   ]
+  },
+  {
+   "sam": "ikowalski",
+   "first": "Ivar",
+   "last": "Kowalski",
+   "dept": "Development",
+   "ou": "Staff",
+   "password": "vFHRct9krkgAcH-7a",
+   "groups": [
+    "Development"
+   ]
+  },
+  {
+   "sam": "ebye",
+   "first": "Elin",
+   "last": "Bye",
+   "dept": "Development",
+   "ou": "Staff",
+   "password": "jABbnZQvn3NikG-7a",
+   "groups": [
+    "Development"
+   ]
+  },
+  {
+   "sam": "rtveit",
+   "first": "Randi",
+   "last": "Tveit",
+   "dept": "Development",
+   "ou": "Staff",
+   "password": "GYr97tGbxBr2mJ-7a",
+   "groups": [
+    "Development"
+   ]
+  },
+  {
+   "sam": "mnygaard",
+   "first": "Mona",
+   "last": "Nygaard",
+   "dept": "IT",
+   "ou": "Staff",
+   "password": "HUsfWru6sFdSbW-7a",
+   "groups": [
+    "IT"
+   ]
+  },
+  {
+   "sam": "btangen",
+   "first": "Berit",
+   "last": "Tangen",
+   "dept": "IT",
+   "ou": "Staff",
+   "password": "PuhEgOFjz4WI1q-7a",
+   "groups": [
+    "IT"
+   ]
+  },
+  {
+   "sam": "jdahl",
+   "first": "Jin",
+   "last": "Dahl",
+   "dept": "IT",
+   "ou": "Staff",
+   "password": "J8JNDLNJNJ2Xui-7a",
+   "groups": [
+    "IT"
+   ]
+  },
+  {
+   "sam": "ahaugland",
+   "first": "Astrid",
+   "last": "Haugland",
+   "dept": "IT",
+   "ou": "Staff",
+   "password": "BZ6Zk7JQ4s4BZw-7a",
+   "groups": [
+    "IT"
+   ]
+  },
+  {
+   "sam": "prasmussen",
+   "first": "Petter",
+   "last": "Rasmussen",
+   "dept": "IT",
+   "ou": "Staff",
+   "password": "BZ2AcnxmvITCXq-7a",
+   "groups": [
+    "IT"
+   ]
+  },
+  {
+   "sam": "ehelland",
+   "first": "Elin",
+   "last": "Helland",
+   "dept": "IT",
+   "ou": "Staff",
+   "password": "nod7kGxVZyaqjH-7a",
+   "groups": [
+    "IT"
+   ]
+  },
+  {
+   "sam": "gmartinsen",
+   "first": "Geir",
+   "last": "Martinsen",
+   "dept": "IT",
+   "ou": "Staff",
+   "password": "dld6zVC87qzmqZ-7a",
+   "groups": [
+    "IT"
+   ]
+  },
+  {
+   "sam": "ylund",
+   "first": "Yngve",
+   "last": "Lund",
+   "dept": "IT",
+   "ou": "Staff",
+   "password": "tde5EpMPUZHDda-7a",
+   "groups": [
+    "IT"
+   ]
+  },
+  {
+   "sam": "thelland",
+   "first": "Tone",
+   "last": "Helland",
+   "dept": "IT",
+   "ou": "Staff",
+   "password": "3w4BOR8aFxkM9I-7a",
+   "groups": [
+    "IT"
+   ]
+  },
+  {
+   "sam": "adm-mlindqvist",
+   "first": "Marta",
+   "last": "Lindqvist (admin)",
+   "groups": [
+    "Domain Admins"
+   ],
+   "pwd_set": "2026-11-02",
+   "ou": "Admins",
+   "dept": "IT",
+   "password": "DIoTjqyfol55KI-7aZz-438"
+  },
+  {
+   "sam": "adm-nfoss",
+   "first": "Nils",
+   "last": "Foss (admin)",
+   "groups": [
+    "Domain Admins"
+   ],
+   "pwd_set": "2026-09-14",
+   "ou": "Admins",
+   "dept": "IT",
+   "password": "PYdQV1lPbhYY3n-7aZz-402"
+  },
+  {
+   "sam": "adm-ostrand",
+   "first": "Olav",
+   "last": "Strand (contractor)",
+   "groups": [
+    "Domain Admins"
+   ],
+   "pwd_set": "2024-08-05",
+   "last_logon": "2024-11-27",
+   "never_expires": true,
+   "ou": "Admins",
+   "dept": "IT",
+   "password": "v0Z4WMjMa5S3dA-7aZz-557"
+  },
+  {
+   "sam": "adm-tidewell",
+   "first": "Tidewell",
+   "last": "Support",
+   "groups": [
+    "Domain Admins"
+   ],
+   "pwd_set": "2023-02-20",
+   "last_logon": "2025-06-11",
+   "never_expires": true,
+   "ou": "Admins",
+   "dept": "IT",
+   "password": "Vx188PbBLUShOR-7aZz-262"
+  },
+  {
+   "sam": "svc-wms",
+   "first": "WMS",
+   "last": "service",
+   "desc": "Tidewell WMS application pool",
+   "password": "Tidewell2019!",
+   "groups": [
+    "App-Support"
+   ],
+   "spn": [
+    "http/wms.corp.corvane.example",
+    "MSSQLSvc/wms01.corp.corvane.example:1433"
+   ],
+   "pwd_set": "2019-05-20",
+   "never_expires": true,
+   "ou": "Service Accounts",
+   "dept": "IT"
+  },
+  {
+   "sam": "svc-sql",
+   "first": "SQL",
+   "last": "service",
+   "desc": "SQL Server on wms01",
+   "groups": [],
+   "spn": [
+    "MSSQLSvc/wms01.corp.corvane.example:14330"
+   ],
+   "pwd_set": "2025-10-06",
+   "never_expires": true,
+   "ou": "Service Accounts",
+   "dept": "IT",
+   "password": "UEdY7VSpmzahha-7aZz-892"
+  },
+  {
+   "sam": "svc-backup",
+   "first": "Backup",
+   "last": "service",
+   "desc": "Backup agent on all servers",
+   "groups": [
+    "Domain Admins",
+    "Backup Operators"
+   ],
+   "spn": [
+    "backup/bkp01.corp.corvane.example"
+   ],
+   "pwd_set": "2021-03-08",
+   "never_expires": true,
+   "ou": "Service Accounts",
+   "dept": "IT",
+   "password": "BkGeXtVtqypi8F-7aZz-185"
+  },
+  {
+   "sam": "svc-print",
+   "first": "Print",
+   "last": "service",
+   "desc": "Scan-to-folder on the office printers",
+   "password": "Printer2021!",
+   "groups": [],
+   "no_preauth": true,
+   "spn": [
+    "scan/prn01.corp.corvane.example"
+   ],
+   "delegate_to": [
+    "cifs/file01.corp.corvane.example",
+    "cifs/file01"
+   ],
+   "pwd_set": "2021-08-30",
+   "never_expires": true,
+   "ou": "Service Accounts",
+   "dept": "IT"
+  },
+  {
+   "sam": "svc-entra",
+   "first": "Entra Connect",
+   "last": "sync",
+   "desc": "Directory sync to Microsoft Entra ID",
+   "groups": [
+    "Entra-Sync"
+   ],
+   "pwd_set": "2022-04-11",
+   "never_expires": true,
+   "ou": "Service Accounts",
+   "dept": "IT",
+   "password": "6PcTAfRVskwLpf-7aZz-618"
+  },
+  {
+   "sam": "kiosk-wh1",
+   "first": "Kiosk",
+   "last": "Warehouse 1",
+   "desc": "Shared kiosk login, pw Pallet-Kiosk-1 (do not change)",
+   "password": "Pallet-Kiosk-1",
+   "groups": [
+    "Warehouse-1"
+   ],
+   "pwd_set": "2023-10-02",
+   "never_expires": true,
+   "ou": "Service Accounts",
+   "dept": "IT"
+  },
+  {
+   "sam": "pt-audit",
+   "first": "Penetration",
+   "last": "Test",
+   "ou": "Staff",
+   "dept": "Dispatch",
+   "title": "Test account",
+   "password": "Audit-Halden-0414",
+   "groups": [
+    "Dispatch"
+   ],
+   "desc": "Test account until 30 April 2027, see D. Okafor"
+  }
+ ],
+ "computers": [
+  {
+   "name": "PC-001",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-002",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-003",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-004",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-005",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-006",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-007",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-008",
+   "ou": "Workstations",
+   "os": "Windows 10 Enterprise",
+   "ver": "10.0 (19045)"
+  },
+  {
+   "name": "PC-009",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-010",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-011",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-012",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-013",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-014",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-015",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-016",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-017",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-018",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-019",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-020",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-021",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-022",
+   "ou": "Workstations",
+   "os": "Windows 10 Enterprise",
+   "ver": "10.0 (19045)"
+  },
+  {
+   "name": "PC-023",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-024",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-025",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-026",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-027",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-028",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-029",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-030",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-031",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-032",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-033",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-034",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-035",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-036",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-037",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-038",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-039",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-040",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-041",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-042",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-043",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-044",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-045",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-046",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-047",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "PC-048",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26200)"
+  },
+  {
+   "name": "LBL-PC01",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "LBL-PC02",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "LBL-PC03",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "LBL-PC04",
+   "ou": "Workstations",
+   "os": "Windows 11 Enterprise",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "APP01",
+   "ou": "Servers",
+   "os": "Windows Server 2025 Datacenter",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "TIME01",
+   "ou": "Servers",
+   "os": "Windows Server 2025 Datacenter",
+   "ver": "10.0 (26100)"
+  },
+  {
+   "name": "WMS01",
+   "ou": "Servers",
+   "os": "Windows Server 2019 Standard",
+   "ver": "10.0 (17763)",
+   "unconstrained": true
+  },
+  {
+   "name": "PRN01",
+   "ou": "Servers",
+   "os": "Windows Server 2019 Standard",
+   "ver": "10.0 (17763)"
+  },
+  {
+   "name": "SQL02",
+   "ou": "Servers",
+   "os": "Windows Server 2012 R2 Standard",
+   "ver": "6.3 (9600)",
+   "last_logon": "2025-02-03"
+  }
+ ],
+ "acls": [
+  {
+   "who": "App-Support",
+   "right": "WriteMembers",
+   "on": "group:Entra-Sync"
+  },
+  {
+   "who": "Entra-Sync",
+   "right": "GetChanges",
+   "on": "domain"
+  },
+  {
+   "who": "Entra-Sync",
+   "right": "GetChangesAll",
+   "on": "domain"
+  },
+  {
+   "who": "IT-Helpdesk",
+   "right": "GenericAll",
+   "on": "ou:Staff"
+  },
+  {
+   "who": "Server-Admins",
+   "right": "EditGPO",
+   "on": "gpo:Server Baseline"
+  }
+ ],
+ "gpos": [
+  {
+   "name": "Workstation Local Admin",
+   "guid": "{7A2C1D54-0B6E-4F39-9C11-5E8D3A60F201}",
+   "link": [
+    "Workstations"
+   ],
+   "cpassword": {
+    "user": "corvadmin",
+    "password": "Halden-Lokal-13",
+    "changed": "2013-09-17 08:12:44"
+   }
+  },
+  {
+   "name": "Server Baseline",
+   "guid": "{2F9B6E13-84C7-4D2A-B0A5-91C3D7E4F602}",
+   "link": [
+    "Servers",
+    "Domain Controllers"
+   ]
+  },
+  {
+   "name": "Map Drives",
+   "guid": "{C41E8A7B-3D52-4E90-A6F8-0B7D2C915E03}",
+   "link": [
+    "Staff"
+   ]
+  }
+ ],
+ "logon_script": {
+  "name": "map-drives.bat",
+  "lines": [
+   "@echo off",
+   "rem Corvane drive letters. Eline, 2016",
+   "net use S: \\\\FILE02\\Common /persistent:no",
+   "net use T: \\\\file01\\Templates$ /persistent:no"
+  ]
+ },
+ "policy": {
+  "min_length": 8,
+  "history": 24,
+  "max_age": 90,
+  "min_age": 1,
+  "complexity": true,
+  "lockout": 0
+ },
+ "krbtgt_set": "2019-06-03"
+}

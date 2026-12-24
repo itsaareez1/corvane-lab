@@ -1,0 +1,19 @@
+From: Nordfrakt operations
+To: Marta Lindqvist
+Date: 18 December 2026, 15:41
+Subject: Upload failures this afternoon
+
+Our 15:30 manifest upload to your SFTP server failed three times
+with "connection closed" before it went through at about 15:34.
+Was anything changed on your side?
+
+----------------------------------------------------------------
+
+From: The freelance tester
+To: Daniel Okafor
+Date: 19 December 2026, 09:12
+Subject: Re: sftp01 yesterday
+
+Not me. I finished with sftp01 well before the 15:00 cut-off: my
+Hydra run was over by 14:33, and you'll see that in the attached
+logs and manifest. Must have been something on your side.

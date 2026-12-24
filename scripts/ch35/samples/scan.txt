@@ -1,0 +1,63 @@
+# Nmap 7.993 scan initiated Wed Dec 23 13:38:05 2026 as: /usr/lib/nmap/nmap -n -Pn -sT -sV --version-light -p 22,80,6333,8000,8080 -oN scan.txt assist01 llm01 vector01
+Nmap scan report for assist01 (10.10.93.10)
+Host is up (0.00015s latency).
+
+PORT     STATE  SERVICE  VERSION
+22/tcp   closed ssh
+80/tcp   closed http
+6333/tcp closed unknown
+8000/tcp closed http-alt
+8080/tcp open   http     BaseHTTPServer 0.6 (Python 3.13.5)
+
+Nmap scan report for llm01 (10.10.93.20)
+Host is up (0.00021s latency).
+
+PORT     STATE  SERVICE    VERSION
+22/tcp   closed ssh
+80/tcp   closed http
+6333/tcp closed unknown
+8000/tcp open   http-alt?
+8080/tcp closed http-proxy
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port8000-TCP:V=7.993%I=2%D=12/23%Time=6B2BCEC2%P=aarch64-unknown-linux-
+SF:gnu%r(GenericLines,55,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nServer:\x2
+SF:0llama\.cpp\r\nConnection:\x20close\r\nContent-Length:\x200\r\n\r\n")%r
+SF:(GetRequest,EC,"HTTP/1\.1\x20404\x20Not\x20Found\r\nServer:\x20llama\.c
+SF:pp\r\nAccess-Control-Allow-Origin:\x20\r\nContent-Type:\x20application/
+SF:json;\x20charset=utf-8\r\nConnection:\x20close\r\nContent-Length:\x2074
+SF:\r\n\r\n{\"error\":{\"message\":\"File\x20Not\x20Found\",\"type\":\"not
+SF:_found_error\",\"code\":404}}")%r(FourOhFourRequest,EC,"HTTP/1\.1\x2040
+SF:4\x20Not\x20Found\r\nServer:\x20llama\.cpp\r\nAccess-Control-Allow-Orig
+SF:in:\x20\r\nContent-Type:\x20application/json;\x20charset=utf-8\r\nConne
+SF:ction:\x20close\r\nContent-Length:\x2074\r\n\r\n{\"error\":{\"message\"
+SF::\"File\x20Not\x20Found\",\"type\":\"not_found_error\",\"code\":404}}")
+SF:%r(Socks5,55,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nServer:\x20llama\.c
+SF:pp\r\nConnection:\x20close\r\nContent-Length:\x200\r\n\r\n");
+
+Nmap scan report for vector01 (10.10.93.30)
+Host is up (0.00018s latency).
+
+PORT     STATE  SERVICE    VERSION
+22/tcp   closed ssh
+80/tcp   closed http
+6333/tcp open   unknown
+8000/tcp closed http-alt
+8080/tcp closed http-proxy
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port6333-TCP:V=7.993%I=2%D=12/23%Time=6B2BCEC7%P=aarch64-unknown-linux-
+SF:gnu%r(GenericLines,6B,"HTTP/1\.1\x20408\x20Request\x20Timeout\r\nconten
+SF:t-length:\x200\r\nconnection:\x20close\r\ndate:\x20Wed,\x2023\x20Dec\x2
+SF:02026\x2013:38:15\x20GMT\r\n\r\n")%r(GetRequest,12A,"HTTP/1\.0\x20200\x
+SF:20OK\r\ncontent-length:\x20112\r\ncontent-type:\x20application/json\r\n
+SF:vary:\x20Origin,\x20Access-Control-Request-Method,\x20Access-Control-Re
+SF:quest-Headers\r\ndate:\x20Wed,\x2023\x20Dec\x202026\x2013:38:15\x20GMT\
+SF:r\n\r\n{\"title\":\"qdrant\x20-\x20vector\x20search\x20engine\",\"versi
+SF:on\":\"1\.21\.0\",\"commit\":\"59dc45d1027ff33546093a6448b28a53d719544b
+SF:\"}")%r(SSLSessionReq,67,"HTTP/1\.1\x20400\x20Bad\x20Request\r\ncontent
+SF:-length:\x200\r\nconnection:\x20close\r\ndate:\x20Wed,\x2023\x20Dec\x20
+SF:2026\x2013:38:15\x20GMT\r\n\r\n")%r(TLSSessionReq,67,"HTTP/1\.1\x20400\
+SF:x20Bad\x20Request\r\ncontent-length:\x200\r\nconnection:\x20close\r\nda
+SF:te:\x20Wed,\x2023\x20Dec\x202026\x2013:38:15\x20GMT\r\n\r\n");
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Dec 23 13:38:31 2026 -- 3 IP addresses (3 hosts up) scanned in 25.19 seconds

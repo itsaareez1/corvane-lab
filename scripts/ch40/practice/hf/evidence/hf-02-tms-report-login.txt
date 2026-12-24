@@ -1,0 +1,7 @@
+HF-2027-01  HF-02  27 July 2027, 16:14, with Stian Berge present
+\\file01\Felles\IT\scripts\nightly-report.ps1, line 7 (password cut):
+  $conn = "Server=tms01;Database=TMS;User Id=report;Password=[CUT]"
+
+1> SELECT @@VERSION; SELECT IS_MEMBER('db_owner');
+Microsoft SQL Server 2022 (RTM-CU14)
+1

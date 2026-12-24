@@ -1,0 +1,6 @@
+HF-2027-01  HF-01  27 July 2027, 13:12
+wms 10.70.20.20, account tidewell, one try by hand (rule 7).
+
+Login page: "Welcome, Tidewell Support. Role: Supplier (all sites)"
+Menu shows: Stock corrections, Label printing, Users (read).
+Password not recorded here. Reported by telephone at 13:20.

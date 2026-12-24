@@ -1,0 +1,5 @@
+# address,label,seen-from,how-you-know (never scanned: phase 2)
+10.10.40.5,vpn01 inside leg,10.10.20.5,SNMP interface table
+10.10.40.30,server (ARP),10.10.20.5,vpn01 ARP table via SNMP
+10.10.40.32,server (ARP),10.10.20.5,vpn01 ARP table via SNMP
+10.10.50.20,syslog,10.10.20.53,ns01 zone transfer

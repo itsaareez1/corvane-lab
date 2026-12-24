@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<!-- Range Challenge 18: try one snippet with a value of your own.
+     Open harness.html#s02=VALUE in a browser, with VALUE URL-encoded.
+     LAB ONLY: these functions are written to be tested. -->
+<meta charset="utf-8">
+<title>Challenge 18 harness</title>
+<div id="el"></div>
+<p id="out"></p>
+<script src="snippets.js"></script>
+<script>
+const [id, ...rest] = location.hash.slice(1).split("=");
+const v = decodeURIComponent(rest.join("="));
+if (snippets[id]) snippets[id](document.getElementById("el"), v);
+</script>

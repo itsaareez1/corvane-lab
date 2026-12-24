@@ -1,0 +1,6 @@
+$ORIGIN amazonses.com.
+$TTL 5
+@ IN SOA ns.lab.test. host.lab.test. ( 1 60 60 600 5 )
+@ IN NS ns.lab.test.
+@ IN TXT "v=spf1 ip4:10.10.90.48/28 -all"
+lab1._domainkey IN TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyu49I6B1zefaoEboQYDGfjG1+LlhDk6RfcpCg5lESnPI9Q9LTJ653DLL3cgRG1FspBIJ/nbKk6c786XvTvdnSLs5Rm37ceXndePJfXrlxPGqBcIYz+2cE+LEeyQX9OpMiQklAP8nVYg8Rzyd/6+JPOqRsZ7bIuCdN3u659HgWyDAPVOiyXV7m1BM4JnU" "+gdUxDXPL7aWoMtM/Af3ZypkkhtB/HlxRaz/l/IaZxW4KRfZ2dYY1ooXdhIo9D2wirMlaB/7j3dv+fn2zQ9SB73NhfLFsDmc0/VtCzPTUmbYPCmkW+AONjKCxdbXD0GMDscl1D/ZgcmObEHGNDFQXCvySwIDAQAB"

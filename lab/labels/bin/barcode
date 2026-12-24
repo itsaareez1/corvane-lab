@@ -1,0 +1,10 @@
+#!/bin/bash
+# barcode SYMBOLOGY DATA: draws DATA as a text barcode, the lab's
+# stand-in for the barcode program the print servers use. LAB ONLY.
+[ "$1" = "--type" ] && shift
+printf '%s' "$2" | od -An -tu1 | tr -s ' ' '\n' | grep . |
+  while read -r n; do
+    [ $((n % 2)) = 0 ] && printf '|' || printf '||'
+    printf ' '
+  done
+echo

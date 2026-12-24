@@ -1,0 +1,14 @@
+# Retest of 20 and 21 March 2028: the eleven new findings and F49.
+# id	result	retested	ref	note	fixed
+F211	retested	2028-03-20	portal 2.16.3	the owner is checked; the second test account gets "not found"	2028-03-01
+F212	retested	2028-03-20	portal 2.16.3	a wrong number gives a plain "bad request"	2028-03-01
+F213	retested	2028-03-20	API 2.4.1	only pickup day and note can be changed	2028-03-06
+F49	retested	2028-03-20	CHG-0531	the gateway's route to version 1 is gone	2028-02-11
+F214	partly	2028-03-20	CHG-0533	backup removed, password changed, kiosk answers the label service only; it still stands in two networks, and Halvring has no patch plan	-
+F215	retested	2028-03-21	CHG-0529	the script belongs to root and the group can't write it	2028-02-14
+F216	retested	2028-03-21	CHG-0530	svc-returns out of Server Operators, with a managed password; installers' accounts deleted	2028-02-21
+F217	retested	2028-03-20	CHG-0527	public access blocked on 14 February, 11:52; links in mails are signed and last seven days	2028-02-14
+F218	open	-	-	planned with the storage clean-up in April	-
+F219	retested	2028-03-21	CHG-0532	subdomain policy is reject	2028-02-22
+F220	open	-	-	a report button and two short sessions for the warehouse offices are planned for April	-
+F221	partly	2028-03-21	-	the service desk lead owns the inventory since 1 March; both errors corrected; no check against a scan yet	-

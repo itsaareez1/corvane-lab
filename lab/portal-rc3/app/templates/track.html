@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track a delivery · Corvane</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 0; color: #1d2733;
+  background: #f4f6f8; }
+header { background: #12365a; color: #fff; padding: .8rem 1.5rem;
+  font-weight: 700; font-size: 1.15rem; }
+main { max-width: 760px; margin: 2rem auto; background: #fff;
+  padding: 1.5rem 2rem; border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+label { display: block; margin: .7rem 0; }
+input { display: block; margin-top: .25rem; padding: .45rem;
+  width: 20rem; max-width: 100%; }
+button { background: #12365a; color: #fff; border: 0;
+  padding: .5rem 1rem; border-radius: 4px; cursor: pointer; }
+dl { display: grid; grid-template-columns: 10rem 1fr; gap: .4rem; }
+dt { font-weight: 600; }
+.err { color: #b3261e; }
+footer { text-align: center; font-size: .8rem; color: #5c6b7a; }
+#map { margin-top: 1rem; }
+</style>
+</head>
+<body>
+<header>Corvane · Track a delivery</header>
+<main>
+  <p>Enter the reference from your delivery notice and the postcode
+    it's going to.</p>
+  <form id="f">
+    <label>Reference <input name="ref" placeholder="CVN-2612-00000"
+      required></label>
+    <label>Delivery postcode <input name="postcode" required></label>
+    <button>Track</button>
+  </form>
+  <div id="res"></div>
+  <div id="map"></div>
+</main>
+<footer>Corvane Logistics Ltd · portal {{ version }}</footer>
+<script src="https://cdn.lab.test/waymark/3.2/widget.js"
+  integrity="sha384-/Du2K8LfZtzI7ubkLBeS9k1vtuR/l7ZuUA+4fgQfm8HcIW5QeldesqmN6NQxMkB0"
+  crossorigin="anonymous"></script>
+<script>
+"use strict";
+const esc = (t) => { const d = document.createElement("div");
+  d.textContent = t == null ? "" : String(t); return d.innerHTML; };
+// 2.15: delivery emails link here with ?ref= filled in.
+const form = document.getElementById("f");
+form.ref.value = new URLSearchParams(location.search).get("ref") || "";
+// 2.15: after five wrong postcodes, make people wait a minute.
+const LIMIT = 5, WAIT_MS = 60000;
+const tries = () => JSON.parse(localStorage.getItem("track") ||
+  '{"n": 0, "until": 0}');
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const out = document.getElementById("res");
+  if (Date.now() < tries().until) {
+    out.innerHTML = '<p class="err">Too many tries. Please wait a' +
+      " minute.</p>"; return;
+  }
+  const data = Object.fromEntries(new FormData(e.target));
+  const res = await fetch("/api/track", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data) });
+  const body = await res.json().catch(() => ({}));
+  if (res.status !== 200) {
+    const t = tries(); t.n += 1;
+    if (t.n >= LIMIT) { t.n = 0; t.until = Date.now() + WAIT_MS; }
+    localStorage.setItem("track", JSON.stringify(t));
+    out.innerHTML = `<p class="err">${esc(body.error)}</p>`; return;
+  }
+  localStorage.removeItem("track");
+  const s = body.shipment;
+  out.innerHTML = `<h2>${esc(s.ref)}: ${esc(s.status)}</h2><dl>
+    <dt>Deliver to</dt><dd>${esc(s.consignee)}, ${esc(s.destination)}</dd>
+    <dt>Delivery notes</dt><dd>${esc(s.delivery)}</dd></dl><ul>` +
+    (s.events || []).map((v) =>
+      `<li>${esc(v.at)} ${esc(v.place)}: ${esc(v.text)}</li>`).join("") +
+    "</ul>";
+  // The map vendor's widget draws the route from the event places.
+  // If the browser refused the widget, the page works without a map.
+  if (window.Waymark) Waymark.route(document.getElementById("map"),
+    (s.events || []).map((v) => v.place));
+};
+</script>
+</body>
+</html>

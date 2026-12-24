@@ -1,0 +1,9 @@
+# Chapter 34: the workbench of Chapter 31 with four tools for devices.
+#   docker compose -p corvane-bench -f compose.ch31.yaml \
+#     -f compose.ch34-bench.yaml up -d
+services:
+  bench:
+    build: {context: vr, dockerfile: Dockerfile34}
+    image: corvane-bench:ch34
+    volumes:
+      - ../scripts/ch34:/opt/ch34:ro

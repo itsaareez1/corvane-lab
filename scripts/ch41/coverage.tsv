@@ -1,0 +1,15 @@
+# What the 2027 tests looked at, for each control that has no finding.
+# "No finding" means different things in each line, and the matrix
+# must say which.
+# iso	tested	note
+5.2	partly	Three findings name work that nobody owns; the security organization itself was not reviewed
+5.14	partly	Mail rules were reviewed (findings sit under 8.20); rules for other transfers were not looked at
+5.16	partly	Accounts were reviewed in the directory and the portal; the joiner and leaver process was not
+5.25	partly	Seen once, on 4 June, when it worked; no finding
+5.28	partly	Seen once, in June; the incident's evidence was handled well
+5.30	partly	One restore has never been timed (the finding sits under 8.13); continuity plans were not reviewed
+5.35	yes	The test is this control at work. Its findings sit under other controls
+6.3	partly	Six test calls and one drill; no review of the training programme
+7.4	no	Not in any test
+8.30	partly	Three suppliers' code was tested; how Corvane directs their work was not reviewed
+5.31	no	No test checked which laws apply. One finding (F187) names a duty from law

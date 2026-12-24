@@ -1,0 +1,12 @@
+# Findings in things that a supplier built, installed or runs.
+# supplier	what	findings
+Harbourlight Digital	the shop and its pipeline; the agency's cloud account	55 56 57 58 60 61 62 63 66 67 69 125 126
+Lindsoft	Label Service	59
+Contractors (2023, 2024)	wms-sync; the reporting server rep01	17 18 83 84 85 86 87 88 89
+Label system supplier	the label server app01	92 93 95 96
+Tidewell Systems	the warehouse system's remote access	74 188 203 207 209
+The app agency	Corvane Driver 1.8.0	145 146 147 148 149 150 151 152
+Sortvik Automation	the gate's programs	153 154 155 156 161 162 163 164
+Tyngdal (closed 2021)	the weighing box TV200	157 158 159
+Brannstad	the belt gateways BeltLink 200	165 166 167 168 169 172 173 174
+Waymark and others	third-party script, the carrier's tool, model files	41 183 184

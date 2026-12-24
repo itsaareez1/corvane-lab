@@ -1,0 +1,28 @@
+id: F217
+title: "The storage for return labels is open to the internet"
+severity: High
+cvss: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+score: 7.5
+where: cloud storage corvane-returns-labels (export of 14 February 2028)
+found: 2028-02-14
+summary: >-
+  The storage was created on 15 November with a rule that lets
+  anybody read and list its content, so that links in mails to
+  consumers would work. Every protection against public access was
+  switched off, and no record was kept of who read what.
+evidence: evidence/cloud/bucket-policy.json
+impact: >-
+  6,412 labels, each with a consumer's name and home address, could
+  be listed and downloaded by anybody for three months. Nothing
+  shows that somebody did, and nothing could show it. Whether this
+  has to be reported to the data protection authority and to the
+  customers is for Corvane and its lawyer to decide; we reported the
+  facts by phone at 11:20 on the day.
+fix: >-
+  Block public access (done at 11:52 on 14 February). Give mails a
+  signed link that ends after some days. Switch on the record of
+  access. Add a check to the pipeline that refuses storage open to
+  everybody.
+retest: >-
+  20 March 2028: public access is blocked, links are signed and end
+  after seven days, access is recorded. Closed.

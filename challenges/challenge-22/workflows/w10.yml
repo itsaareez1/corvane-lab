@@ -1,0 +1,16 @@
+# w10: name the build after the run and the commit.
+name: w10 build id
+on:
+  push:
+    branches: ['**']
+env:
+  NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+jobs:
+  build-id:
+    runs-on: self-hosted
+    steps:
+      - name: Build id
+        run: |
+          id="${{ github.run_number }}-${{ github.sha }}"
+          echo "build $id"
+          sh -c "echo build id is $id"

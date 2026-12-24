@@ -1,0 +1,3 @@
+/^pilot[0-4][0-9]@corvane\.example$/   ok
+/^(test|report|dmarc-reports)@corvane\.example$/   ok
+/^test@nordlast\.example$/   ok

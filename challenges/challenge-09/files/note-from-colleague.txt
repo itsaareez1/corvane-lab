@@ -1,0 +1,20 @@
+From: a colleague at your firm
+To: you
+Subject: carrier file drop model, first draft
+Date: Thu, 14 Jan 2027 17:52 +0100
+
+Hi,
+
+Attached is my first go at a threat model of the carrier file drop
+(sftp01 and the import into the WMS), in Threat Dragon format. Marta
+asked for it before phase 1 starts, and she wants to send it to
+Daniel on Monday.
+
+I did it from the diagram on Marta's whiteboard and the Chapter 4
+notes. Eight threats so far. I marked Velox and the uptime monitor
+as out of scope, because neither is Corvane's to fix.
+
+Can you review it before it goes out? I'm mostly worried I've missed
+something obvious.
+
+Thanks

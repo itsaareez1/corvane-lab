@@ -1,0 +1,12 @@
+# Proof for CHG-0463, on kube01 only. Mounts the node's disk read-only
+# to read one test file, and is deleted right afterwards.
+apiVersion: v1
+kind: Pod
+metadata: {name: pt-proof}
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: c
+      image: registry.corvane.example/tracking:1.4.0
+      volumeMounts: [{name: node, mountPath: /node, readOnly: true}]
+  volumes: [{name: node, hostPath: {path: /}}]

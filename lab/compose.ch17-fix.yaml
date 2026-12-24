@@ -1,0 +1,15 @@
+# Chapter 17, practical lab: runs both portal-app containers with your
+# fixed copy of 2.15's portal.py, and the LDAP practice app with your
+# fixed ldaplab.py (both in ../scripts/ch17/work/), in place of the
+# ones in the image. Use it on top of compose.ch17.yaml; start without
+# it to go back. LAB ONLY.
+services:
+  portal-app-1:
+    volumes:
+      - ../scripts/ch17/work/portal.py:/srv/portal/portal.py:ro
+  portal-app-2:
+    volumes:
+      - ../scripts/ch17/work/portal.py:/srv/portal/portal.py:ro
+  ldap-lab:
+    volumes:
+      - ../scripts/ch17/work/ldaplab.py:/srv/ldaplab/ldaplab.py:ro

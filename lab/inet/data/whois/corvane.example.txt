@@ -1,0 +1,24 @@
+Domain Name: CORVANE.EXAMPLE
+Registry Domain ID: D402113-EXAMPLE
+Registrar WHOIS Server: whois.osint.test
+Updated Date: 2026-01-19T06:01:12Z
+Creation Date: 2004-02-17T09:12:44Z
+Registry Expiry Date: 2027-02-17T09:12:44Z
+Registrar: Northgate Domains Ltd.
+Registrar IANA ID: 9999
+Registrar Abuse Contact Email: abuse@northgate-domains.example
+Domain Status: clientTransferProhibited
+Domain Status: clientDeleteProhibited
+Registrant Name: REDACTED FOR PRIVACY
+Registrant Organization: Corvane Logistics Ltd.
+Registrant City: Port Halden
+Registrant Country: XH
+Registrant Email: Please query the RDAP service of the registrar
+Name Server: NS-1192.AWSDNS-21.ORG
+Name Server: NS-385.AWSDNS-48.COM
+Name Server: NS-1846.AWSDNS-38.CO.UK
+Name Server: NS-721.AWSDNS-25.NET
+DNSSEC: unsigned
+>>> Last update of WHOIS database: 2027-01-18T07:00:00Z <<<
+
+Training data: fictional record served by the Corvane lab.

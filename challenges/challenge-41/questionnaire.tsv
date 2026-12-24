@@ -1,0 +1,15 @@
+# Supplier questionnaire of a customer of Halden Freight AS.
+# Answered by Stian Berge on 12 May 2027.
+# no	question	answer
+Q01	Passwords have at least 12 characters	yes
+Q02	Every account with administrator rights in a cloud service uses a second factor	yes
+Q03	Suppliers sign a security agreement before they get access	yes
+Q04	Personal data of staff can be read only by those who need it for their work	yes
+Q05	Backups are made every day, and a restore is tested once a year	yes
+Q06	Security updates for systems that face the internet are installed within 30 days	yes
+Q07	All staff get security training once a year	yes
+Q08	Administration pages of network devices can't be reached from the internet	yes
+Q09	Wireless networks use WPA2 or newer	yes
+Q10	Security logs are kept for at least 90 days	yes
+Q11	Passwords and codes aren't written into scripts, files or labels	yes
+Q12	Visitors are accompanied on the premises	yes

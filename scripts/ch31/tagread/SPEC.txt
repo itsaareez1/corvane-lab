@@ -1,0 +1,11 @@
+Gate scan, version 2                        Sortvik Automation, March 2019
+
+  "TG"          2 bytes
+  fields        1 byte    how many fields follow
+  each field    1 byte    kind: 1 reference, 2 lane, 3 destination, 4 box
+                1 byte    length of the data
+                0-255     the data
+  checksum      2 bytes   CRC-16 of everything before it
+
+  Reference: 15 characters at most, longer ones are cut.
+  Destination: 31 characters at most. The label printer sees to that.

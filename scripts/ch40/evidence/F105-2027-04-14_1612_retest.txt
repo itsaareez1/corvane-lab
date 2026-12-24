@@ -1,0 +1,5 @@
+CORV-2027-01  F105 retest  14 April 2027, 16:12  after CHG-0455
+
+PS marta> .\ca-audit.ps1 | Select-String 'CA:|RemoteAccess|FAIL'
+CA: CORVANE Issuing CA on dc01.corp.corvane.example
+ok   RemoteAccess

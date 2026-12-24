@@ -1,0 +1,12 @@
+# Secrets found during CORV-2027-01. None of them may appear in a
+# report, a letter, a slide or an e-mail. check.py and build.py look
+# for each line as it stands. Keep this file out of every delivery.
+corvane2024
+Portal-Prod-Db-2024
+Tidewell2023
+Rapport-0824
+Etikett-0611!
+corvadmin
+Corv-RW-2019
+wmssync-dev
+730518

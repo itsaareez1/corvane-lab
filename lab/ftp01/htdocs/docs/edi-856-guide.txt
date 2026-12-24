@@ -1,0 +1,3 @@
+Corvane Logistics - EDI 856 (Advance Ship Notice) guide
+Send the ASN before the truck leaves your dock.
+Use the SSCC from the label in the MAN segment.

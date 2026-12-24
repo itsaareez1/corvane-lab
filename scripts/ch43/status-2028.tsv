@@ -1,0 +1,214 @@
+# Status of the 210 findings of CORV-2027-01 as at Friday 18 February
+# 2028, the last day of testing. For accepted findings the day is the
+# day the exception ends.
+id	status	day	ref	note
+F1	retested	2027-02-22	retired	ftp01 retired
+F2	retested	2027-02-03	CHG-0389	
+F3	retested	2027-02-22	retired	ftp01 retired
+F4	retested	2027-02-12	CHG-0398	
+F5	retested	2027-09-14	Corvane's register	September retest
+F6	retested	2027-02-09		
+F7	retested	2027-02-22	retired	ftp01 retired
+F8	retested	2027-09-14	Corvane's register	September retest
+F9	retested	2027-02-22	retired	ftp01 retired
+F10	retested	2028-02-16		retested in February 2028
+F11	retested	2027-02-09		
+F12	retested	2028-02-16		retested in February 2028
+F13	open		CHG-0412	change planned since February 2027
+F14	retested	2027-09-14		September retest
+F15	retested	2027-09-14	Corvane's register	September retest
+F16	retested	2027-09-14	Corvane's register	September retest
+F17	retested	2028-02-16		retested in February 2028
+F18	retested	2028-02-16		retested in February 2028
+F19	retested	2027-09-14	Corvane's register	September retest
+F20	retested	2028-02-16		retested in February 2028
+F21	retested	2027-03-18	2.15.0-rc1	
+F22	retested	2027-03-18	2.15.0-rc1	
+F23	retested	2028-02-16		retested in February 2028
+F24	retested	2027-03-22	2.15.0-rc3	
+F25	retested	2027-03-18	2.15.0-rc1	
+F26	retested	2027-03-18	2.15.0-rc1	
+F27	retested	2027-03-18	2.15.0-rc1	
+F28	retested	2027-03-18	2.15.0-rc1	
+F29	retested	2028-02-16		retested in February 2028
+F30	retested	2027-09-14	2.15.0-rc1	September retest
+F31	retested	2028-02-16		retested in February 2028
+F32	retested	2027-03-19	2.15.0-rc2	
+F33	retested	2027-03-19	2.15.0-rc2	
+F34	retested	2027-03-19	2.15.0-rc2	
+F35	retested	2027-03-19	2.15.0-rc2	
+F36	retested	2027-03-22	2.15.0-rc3	
+F37	retested	2027-03-22	2.15.0-rc3	
+F38	retested	2027-03-22	2.15.0-rc3	
+F39	retested	2027-03-22	2.15.0-rc3	
+F40	retested	2027-03-22	2.15.0-rc3	
+F41	retested	2027-03-22	2.15.0-rc3	
+F42	retested	2027-03-22	2.15.0-rc3	
+F43	retested	2028-02-16		retested in February 2028
+F44	retested	2027-03-23	2.15.0-rc4	
+F45	retested	2027-03-23	2.15.0-rc4	
+F46	retested	2027-03-23	2.15.0-rc4	
+F47	retested	2027-03-23	2.15.0-rc4	
+F48	retested	2028-02-16		retested in February 2028
+F49	open			closed in March 2027; answers again through the returns gateway since 15 November
+F50	retested	2027-03-23	2.15.0-rc5	secret changed 23 March
+F51	retested	2027-03-24	2.15.0-rc5	
+F52	retested	2027-03-24	2.15.0-rc5	
+F53	retested	2027-03-24	2.15.0-rc5	
+F54	retested	2027-03-24	2.15.0-rc5	
+F55	retested	2027-03-25	2.15.0-rc6	by the pipeline's abuse test
+F56	retested	2027-09-14	2.15.0-rc6	September retest
+F57	retested	2027-03-25	2.15.0-rc6	by the pipeline's abuse test
+F58	retested	2027-03-25	2.15.0-rc6	by the pipeline's abuse test
+F59	retested	2027-09-14	Label Service 1.4.1	September retest
+F60	retested	2027-03-25	2.15.0-rc6	application only; the edge's own rule not seen
+F61	retested	2027-03-25	2.15.0-rc6	by the pipeline's abuse test
+F62	retested	2027-09-14	2.15.0-rc6	September retest
+F63	retested	2027-09-14	Corvane's register	September retest
+F64	retested	2027-09-14	Corvane's register	September retest
+F65	retested	2027-09-14		September retest
+F66	retested	2027-09-14		September retest
+F67	retested	2028-02-16		retested in February 2028
+F68	partly			portal releases are signed since October; the shop's aren't
+F69	retested	2027-09-14		September retest
+F70	retested	2027-04-13	CHG-0450	
+F71	retested	2027-04-13	CHG-0450	
+F72	retested	2028-02-16		retested in February 2028
+F73	retested	2028-02-16		retested in February 2028
+F74	open			new tunnel waits for Tidewell's hardware, promised for April
+F75	retested	2028-02-16		retested in February 2028
+F76	retested	2027-04-13	CHG-0450	
+F77	retested	2027-04-13	CHG-0450	
+F78	retested	2028-02-16		retested in February 2028
+F79	retested	2027-09-14	CHG-0450	September retest
+F80	retested	2028-02-16		retested in February 2028
+F81	retested	2028-02-16		retested in February 2028
+F82	retested	2028-02-16		retested in February 2028
+F83	retested	2027-04-13	CHG-0453	
+F84	retested	2027-04-13	CHG-0453	
+F85	retested	2027-04-13	CHG-0453	
+F86	retested	2027-04-13	CHG-0453	
+F87	retested	2027-04-13	CHG-0453	
+F88	retested	2027-09-14	CHG-0453	September retest
+F89	retested	2027-04-13	CHG-0453	
+F90	retested	2027-04-13	CHG-0453	
+F91	retested	2028-02-16		retested in February 2028
+F92	retested	2027-04-13	CHG-0454	
+F93	retested	2027-04-13	CHG-0454	
+F94	retested	2027-04-13	CHG-0454	
+F95	retested	2027-04-13	CHG-0454	
+F96	retested	2027-04-13	CHG-0454	
+F97	retested	2027-04-13	CHG-0454	
+F98	retested	2027-04-14	CHG-0455	cloud half closed 16 April, not seen
+F99	retested	2027-04-14	CHG-0455	
+F100	retested	2027-04-14	CHG-0455	
+F101	partly		CHG-0524	managed in Warehouses 1 and 2; 23 PCs in Warehouse 3 keep the 2013 password
+F102	retested	2027-04-14	CHG-0455	
+F103	retested	2027-04-14	CHG-0455	
+F104	retested	2027-04-14	CHG-0455	
+F105	retested	2027-04-14	CHG-0455	
+F106	retested	2027-09-14	CHG-0455	September retest
+F107	retested	2027-04-14	CHG-0455	
+F108	partly			NTLM off for servers; eleven old scanners still need it
+F109	retested	2028-02-16		retested in February 2028
+F110	retested	2027-04-16	CHG-0458	three old scanners replaced 28 June per the register
+F111	retested	2028-02-16		retested in February 2028
+F112	retested	2027-04-16	CHG-0458	
+F113	retested	2027-04-16	CHG-0458	
+F114	retested	2027-04-16	CHG-0458	
+F115	retested	2027-09-14		September retest
+F116	retested	2027-04-16	CHG-0458	
+F117	retested	2028-02-16		retested in February 2028
+F118	retested	2027-09-14	Corvane's register	September retest
+F119	retested	2027-09-14	Corvane's register	September retest
+F120	retested	2027-04-19	CHG-0459	
+F121	retested	2027-04-19	CHG-0459	
+F122	retested	2028-02-16		retested in February 2028
+F123	retested	2027-09-14	CHG-0461	September retest
+F124	retested	2028-02-16		retested in February 2028
+F125	retested	2027-04-21	CHG-0462	
+F126	retested	2027-04-21	CHG-0462	
+F127	retested	2027-04-21	CHG-0462	
+F128	retested	2027-04-21	CHG-0462	
+F129	retested	2027-04-21	CHG-0462	
+F130	retested	2027-09-14	Corvane's register	September retest
+F131	retested	2027-04-21	CHG-0462	
+F132	retested	2027-04-21	CHG-0462	
+F133	retested	2027-04-21	CHG-0462	
+F134	retested	2027-04-21		
+F135	retested	2027-09-14		September retest
+F136	retested	2027-04-23	CHG-0463	
+F137	retested	2027-04-23	CHG-0463	
+F138	retested	2027-04-23	CHG-0463	
+F139	retested	2027-04-23	CHG-0463	
+F140	retested	2027-04-23	CHG-0463	
+F141	retested	2027-04-23	CHG-0463	
+F142	retested	2027-09-14	CHG-0463	September retest
+F143	retested	2028-02-16		retested in February 2028
+F144	retested	2027-04-23	CHG-0463	
+F145	retested	2027-04-27	CHG-0466	
+F146	retested	2027-04-27	CHG-0466	
+F147	retested	2027-04-27	CHG-0466	
+F148	retested	2027-04-27	CHG-0466	
+F149	retested	2027-04-27	CHG-0466	
+F150	retested	2027-04-27	CHG-0466	
+F151	retested	2027-04-27	CHG-0466	
+F152	retested	2027-09-14	CHG-0466	September retest
+F153	retested	2027-05-10	tagread 2.4	on the bench; on the gate since 17 May
+F154	retested	2027-05-10	tagread 2.4	on the bench; on the gate since 17 May
+F155	retested	2027-05-10	tagread 2.4	on the bench; on the gate since 17 May
+F156	retested	2027-09-14	tagread 2.4	September retest
+F157	retested	2027-09-14	CHG-0472	September retest
+F158	accepted	2028-06-30	EXC-2027-04	the box is replaced in June 2028
+F159	accepted	2028-06-30	EXC-2027-04	the box is replaced in June 2028
+F160	retested	2028-02-16		retested in February 2028
+F161	retested	2027-05-14	CHG-0473	on the bench; on the gate since 17 May
+F162	retested	2027-05-14	CHG-0473	on the bench; on the gate since 17 May
+F163	retested	2027-05-14	CHG-0473	on the bench; on the gate since 17 May
+F164	retested	2027-09-14	CHG-0473	September retest
+F165	retested	2027-09-14	firmware 2.4.0	September retest
+F166	accepted	2028-12-31	EXC-2027-06	belt network closed off on all six belts
+F167	retested	2027-09-14	firmware 2.4.0	September retest
+F168	open			one cloud password for all gateways; per-device keys promised with firmware 3.0
+F169	retested	2027-05-20	firmware 2.4.0	on the bench
+F170	retested	2027-09-14	CHG-0474	September retest
+F171	retested	2027-09-14	CHG-0475	September retest
+F172	retested	2027-09-14	firmware 2.4.0	September retest
+F173	retested	2028-02-16		retested in February 2028
+F174	accepted	2028-12-31	EXC-2027-06	belt network closed off on all six belts
+F175	retested	2027-05-20	CHG-0475	on the rig; live since 25 May
+F176	retested	2027-09-14	version 2.0	September retest
+F177	retested	2027-09-14	CHG-0476	September retest
+F178	retested	2027-05-26	version 2.0	on the test copy; live since 2 June
+F179	retested	2027-05-26	version 2.0	on the test copy; live since 2 June
+F180	retested	2027-05-26	version 2.0	on the test copy; live since 2 June
+F181	retested	2027-05-26	version 2.0	on the test copy; live since 2 June
+F182	retested	2027-09-14	Corvane's register	September retest
+F183	retested	2027-09-14	version 2.0	September retest
+F184	retested	2028-02-16		retested in February 2028
+F185	accepted	2028-09-30	EXC-2027-07	a person decides claims over EUR 100
+F186	retested	2028-02-16		retested in February 2028
+F187	retested	2028-02-16		retested in February 2028
+F188	retested	2027-06-04	CHG-0481	
+F189	retested	2027-06-03	CHG-0478	
+F190	retested	2027-09-14	CHG-0478	September retest
+F191	retested	2027-06-03	CHG-0477	
+F192	retested	2027-06-03	CHG-0480	on the bench: 7 of 10 steps alert
+F193	retested	2027-09-14		September retest
+F194	retested	2027-09-14	Corvane's register	September retest
+F195	retested	2028-02-16		retested in February 2028
+F196	retested	2028-02-16		retested in February 2028
+F197	retested	2027-09-14		September retest
+F198	retested	2027-06-03	CHG-0479	
+F199	retested	2027-06-03	CHG-0480	
+F200	retested	2027-09-14	Corvane's register	September retest
+F201	retested	2027-09-14	Corvane's register	September retest
+F202	retested	2027-06-03	CHG-0480	
+F203	retested	2027-09-14	CHG-0481	September retest
+F204	retested	2027-09-14	Corvane's register	September retest
+F205	retested	2027-06-07	CHG-0480	
+F206	retested	2028-02-16		retested in February 2028
+F207	retested	2027-09-14	Corvane's register	September retest
+F208	retested	2027-09-14	Corvane's register	September retest
+F209	partly			four of six suppliers have answered
+F210	retested	2027-09-14	Corvane's register	September retest

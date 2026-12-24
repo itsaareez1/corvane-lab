@@ -1,0 +1,17 @@
+exe
+scr
+bat
+vbs
+cmd
+js
+jse
+wsf
+hta
+lnk
+iso
+img
+vhd
+html
+htm
+svg
+ps1

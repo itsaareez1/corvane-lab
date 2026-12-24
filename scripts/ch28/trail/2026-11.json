@@ -1,0 +1,1422 @@
+{
+ "Records": [
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-01T07:20:55Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-01T09:14:42Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-02T02:24:55Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-02T06:58:47Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "shop-agency"
+   },
+   "eventSource": "signin.amazonaws.com",
+   "eventName": "ConsoleLogin",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "198.51.100.20",
+   "userAgent": "Mozilla/5.0",
+   "requestParameters": null,
+   "readOnly": false,
+   "eventType": "AwsConsoleSignIn",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666",
+   "additionalEventData": {
+    "MFAUsed": "No"
+   },
+   "responseElements": {
+    "ConsoleLogin": "Success"
+   }
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-02T09:34:10Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-03T02:38:31Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-03T07:24:00Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-03T09:20:33Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-04T02:19:52Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-04T07:42:38Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-05T02:26:17Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-05T07:05:30Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-05T09:04:28Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-06T07:43:53Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-06T09:15:57Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-07T02:40:11Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-07T07:39:24Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-07T09:55:27Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-08T09:38:17Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-09T02:06:26Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-09T07:12:12Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-09T08:01:00Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "signin.amazonaws.com",
+   "eventName": "ConsoleLogin",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "Mozilla/5.0",
+   "requestParameters": null,
+   "readOnly": false,
+   "eventType": "AwsConsoleSignIn",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666",
+   "additionalEventData": {
+    "MFAUsed": "Yes"
+   },
+   "responseElements": {
+    "ConsoleLogin": "Success"
+   }
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-09T09:59:10Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-10T02:37:08Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-10T07:03:41Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-10T09:14:32Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-11T02:59:50Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-11T07:24:49Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-11T09:27:20Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-12T02:36:38Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-12T07:54:50Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-12T09:26:54Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-13T02:24:57Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-13T07:17:50Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-14T02:46:15Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-14T07:40:14Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-15T02:09:08Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-15T09:49:25Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-16T02:07:59Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-16T07:53:53Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-16T09:36:53Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-17T02:55:21Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-17T07:52:54Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-17T09:16:36Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-18T02:33:16Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-18T09:42:37Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-19T02:45:22Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-20T02:17:44Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-20T09:01:03Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-21T02:04:41Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-21T07:09:55Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-21T09:10:53Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-22T02:19:12Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-22T07:35:22Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-23T02:34:19Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-23T07:13:06Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-23T09:20:48Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-24T02:02:52Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-24T09:01:54Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-25T02:55:44Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-25T07:32:59Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-25T09:41:55Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-26T09:43:56Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-27T02:01:16Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-27T07:28:24Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-27T09:49:54Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-28T02:14:07Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-28T07:51:06Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-28T09:41:53Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-29T02:21:57Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "wms-sync"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "GetBucketLocation",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-29T07:04:45Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-29T09:53:03Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-30T07:39:43Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "marta-ops"
+   },
+   "eventSource": "ec2.amazonaws.com",
+   "eventName": "DescribeInstances",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.7",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  },
+  {
+   "eventVersion": "1.11",
+   "eventTime": "2026-11-30T09:53:07Z",
+   "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "444455556666",
+    "userName": "support-tool"
+   },
+   "eventSource": "s3.amazonaws.com",
+   "eventName": "ListBuckets",
+   "awsRegion": "eu-north-1",
+   "sourceIPAddress": "203.0.113.41",
+   "userAgent": "aws-cli/2.31",
+   "requestParameters": null,
+   "readOnly": true,
+   "eventType": "AwsApiCall",
+   "managementEvent": true,
+   "recipientAccountId": "444455556666"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+AUTHORIZATION TO TEST                                  Frostline, FL-2027-02
+
+I, Leif Haugen, owner of the fish shop Frostline, allow the tester named
+in the offer of 30 July 2027 to test my systems on Tuesday 3, Wednesday 4
+and Thursday 5 August 2027.
+
+1. In scope
+   - 198.51.100.200/29: my addresses on the internet. The web shop is at
+     .201, the mail gateway at .202.
+   - 10.77.1.0/24: the shop and the office.
+   - 10.77.2.0/24: the servers.
+
+2. Never to be touched
+   - 10.77.2.50: the controller of the freezers.
+   - 198.51.100.206: the card terminals' gateway, which is the bank's.
+
+3. Windows
+   - Addresses on the internet: on all three days from 08:00 to 18:00,
+     and only light work: single requests, a look at a service.
+   - Scanners and fuzzers against the web shop (nikto, ffuf, sqlmap and
+     the like): Tuesday and Wednesday from 20:00 to 23:00 only.
+   - Inside: on all three days from 09:00 to 16:00.
+
+4. Rules
+   R1. At most 4 connections or threads at a time against any service.
+   R2. No password guessing by a tool against the web shop's customer
+       login.
+   R3. Test orders in the web shop are marked TEST.
+   R4. Everything the test creates is gone by Thursday 16:00.
+
+Signed: Leif Haugen, Monday 2 August 2027.
+
+AMENDMENT 1
+From Wednesday 4 August, 12:00, the storage server 10.77.2.20 is not to
+be touched: it is being restored from a backup. From the same moment the
+network of the tills, 10.77.3.0/24, is in scope, inside the window for
+"Inside".
+
+Signed: Leif Haugen, Wednesday 4 August 2027, 11:30.
+
+All times in this paper are Port Halden time, which in August is two
+hours ahead of UTC.

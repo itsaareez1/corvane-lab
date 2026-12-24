@@ -1,0 +1,5 @@
+$ORIGIN corvaneltd.onmicrosoft.com.
+$TTL 5
+@ IN SOA ns.lab.test. host.lab.test. ( 1 60 60 600 5 )
+@ IN NS ns.lab.test.
+selector1-corvane-example._domainkey IN TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAubNgxve49JKPr2XcVE0lF0CnxQwO3ls2nGPVTvE48rt96jcjdvD/hktEndWIXPINbwm4RPRfTF2X+LJqnJjwmnWbPlc2wOl7u27ENhSxXQlSTa7NBdi2weCbZDoczF6pvZo4rzXpYzySB2N5DKJQIg1MNmgbE8/BgRFRvtlF9ReEBMFQETGualdduqsC" "nbsmDrVJB8eR0gt2z5Ue76b7bT6ZytpaPod2JJbcjdyYe3Zzm6S+eZl0ydLWcyAF5t8lywbVwtXJYTH2K7OGWkyv+KfDS7RA5U7aLSn+OaHh1e6kBRrGMWcFfKUICzFiYOBc8pe58DSmr7sTAMxDI5MWZwIDAQAB"

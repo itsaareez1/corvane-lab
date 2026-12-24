@@ -1,0 +1,11 @@
+[Unit]
+Description=Customer report service (CHG-0217)
+After=network.target
+
+[Service]
+EnvironmentFile=/etc/reports/reportd.env
+ExecStart=/opt/reports/bin/reportd
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,22 @@
+# Chapters 31 to 33: a workbench without any network.
+#   docker compose -p corvane-bench -f compose.ch31.yaml up -d
+# Needs the image (vr/Dockerfile) and vr/fetch.sh first.
+name: corvane-bench
+services:
+  bench:
+    build: vr
+    image: corvane-bench:latest
+    container_name: bench
+    hostname: bench
+    init: true
+    network_mode: none          # nothing gets in, nothing gets out
+    cap_drop: [ALL]
+    mem_limit: 2g               # a runaway test stops here
+    pids_limit: 400
+    volumes:
+      - tools:/opt/tools:ro
+      - ../scripts/ch31:/opt/ch31:ro
+      - home:/home/analyst
+volumes:
+  tools: {name: corvane_vr_tools, external: true}
+  home: {name: corvane_bench_home}

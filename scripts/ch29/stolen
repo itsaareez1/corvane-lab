@@ -1,0 +1,7 @@
+#!/bin/bash
+# kubectl with the token that lies in the widget's container.
+D=/var/run/secrets/kubernetes.io/serviceaccount
+T=$(./widget cat $D/token 2> /dev/null) || {
+  echo "no token in the widget"; exit 1; }
+exec kubectl --kubeconfig /keys/pt-widget.yaml --token "$T" \
+  -n tracking "$@"

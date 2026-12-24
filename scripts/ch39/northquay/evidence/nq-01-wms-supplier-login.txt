@@ -1,0 +1,3 @@
+Training fixture for Chapter 39 of the handbook.
+It stands for an evidence file of engagement NQ-2027-01:
+the login page of wms01 and the account list.

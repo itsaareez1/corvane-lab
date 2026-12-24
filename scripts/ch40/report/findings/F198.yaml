@@ -1,0 +1,42 @@
+id: F198
+title: The monitoring system stored the servers' messages without understanding them
+severity: High
+cvss-reason: >-
+  A missing control, not a flaw that an attacker uses. There is
+  nothing to attack, so there is no vector. Rated High because every
+  alarm about the servers depended on it.
+where: siem01 (Wazuh), messages from file01, bkp01 and jump01
+found: 2027-06-03
+status: retested
+summary: >-
+  Since its installation in 2024 the monitoring system received the
+  servers' messages in a format that it stored as plain text and
+  couldn't take apart into fields such as account, address and
+  program. Its own rules, and every rule that Corvane had written
+  about those fields, had never been able to fire.
+impact: >-
+  For three years a wrong login on the file server, the backup server
+  or the jump server would have raised no alarm, although the screens
+  showed messages arriving every day. The night of 4 June showed the
+  difference: with the fix one day old, the visitor on the jump server
+  was noticed within minutes.
+steps:
+  - On the copy of the monitoring system, count for each server the messages that arrived and those that were understood.
+  - All three servers send messages. None is understood.
+  - Look at one stored message. The fields for account and address are empty.
+evidence:
+  - F198-2027-06-03_feeds.txt
+fix:
+  - what: Let the servers send the format that the monitoring system reads. Done with CHG-0479.
+    who: Marta Lindqvist
+    when: done 3 June 2027
+  - what: For every source that is connected, look at one message as the monitoring system sees it and check that its fields are filled. Add this to the checklist for new sources.
+    who: Alma Dahl
+    when: by 31 July 2027
+  - what: Keep a test for every rule, and let no rule into the system whose test fails (CHG-0480).
+    who: Alma Dahl
+    when: done 3 June 2027
+retest: >-
+  3 June 2027, after CHG-0479. Of 56 messages from the file server, 42
+  are understood; the rest are notes of the logging service itself.
+refs: ["NIST CSF 2.0 DE.CM", "Day notes of 3 June 2027"]

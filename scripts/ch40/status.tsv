@@ -1,0 +1,214 @@
+# Status of each finding as at Friday 16 July 2027.
+# retested: we checked the fix.  fixed: Corvane says so, not checked.
+# partly, accepted, open: as they say.
+id	status	day	ref	note
+F1	retested	2027-02-22	retired	ftp01 retired
+F2	retested	2027-02-03	CHG-0389	
+F3	retested	2027-02-22	retired	ftp01 retired
+F4	retested	2027-02-12	CHG-0398	
+F5	fixed	2027-03-30	Corvane's register	exception ended 31 March; last two carriers moved
+F6	retested	2027-02-09		
+F7	retested	2027-02-22	retired	ftp01 retired
+F8	fixed	2027-03-02	Corvane's register	third zone closed after the retest of 1 March
+F9	retested	2027-02-22	retired	ftp01 retired
+F10	open			
+F11	retested	2027-02-09		
+F12	open			
+F13	open		CHG-0412	change planned since February
+F14	partly			root login off; passwords stay until two carriers have keys
+F15	fixed	2027-03-10	Corvane's register	wms-ts01 registered; owner Sam Whitlow
+F16	fixed	2027-03-02	Corvane's register	
+F17	open			
+F18	open			
+F19	fixed	2027-03-09	Corvane's register	image rebuilt
+F20	open			
+F21	retested	2027-03-18	2.15.0-rc1	
+F22	retested	2027-03-18	2.15.0-rc1	
+F23	open			
+F24	retested	2027-03-22	2.15.0-rc3	
+F25	retested	2027-03-18	2.15.0-rc1	
+F26	retested	2027-03-18	2.15.0-rc1	
+F27	retested	2027-03-18	2.15.0-rc1	
+F28	retested	2027-03-18	2.15.0-rc1	
+F29	open			
+F30	partly		2.15.0-rc1	links still last 24 hours
+F31	open			
+F32	retested	2027-03-19	2.15.0-rc2	
+F33	retested	2027-03-19	2.15.0-rc2	
+F34	retested	2027-03-19	2.15.0-rc2	
+F35	retested	2027-03-19	2.15.0-rc2	
+F36	retested	2027-03-22	2.15.0-rc3	
+F37	retested	2027-03-22	2.15.0-rc3	
+F38	retested	2027-03-22	2.15.0-rc3	
+F39	retested	2027-03-22	2.15.0-rc3	
+F40	retested	2027-03-22	2.15.0-rc3	
+F41	retested	2027-03-22	2.15.0-rc3	
+F42	retested	2027-03-22	2.15.0-rc3	
+F43	open			
+F44	retested	2027-03-23	2.15.0-rc4	
+F45	retested	2027-03-23	2.15.0-rc4	
+F46	retested	2027-03-23	2.15.0-rc4	
+F47	retested	2027-03-23	2.15.0-rc4	
+F48	open			
+F49	retested	2027-03-24	2.15.0-rc5	
+F50	retested	2027-03-23	2.15.0-rc5	secret changed 23 March
+F51	retested	2027-03-24	2.15.0-rc5	
+F52	retested	2027-03-24	2.15.0-rc5	
+F53	retested	2027-03-24	2.15.0-rc5	
+F54	retested	2027-03-24	2.15.0-rc5	
+F55	retested	2027-03-25	2.15.0-rc6	by the pipeline's abuse test
+F56	fixed	2027-03-25	2.15.0-rc6	
+F57	retested	2027-03-25	2.15.0-rc6	by the pipeline's abuse test
+F58	retested	2027-03-25	2.15.0-rc6	by the pipeline's abuse test
+F59	fixed	2027-03-25	Label Service 1.4.1	
+F60	retested	2027-03-25	2.15.0-rc6	application only; the edge's own rule not seen
+F61	retested	2027-03-25	2.15.0-rc6	by the pipeline's abuse test
+F62	fixed	2027-03-25	2.15.0-rc6	
+F63	fixed	2027-03-25	Corvane's register	workflow off, token changed, package deleted
+F64	fixed	2027-03-26	Corvane's register	runner registered anew
+F65	fixed	2027-03-25		
+F66	partly			agency can't push to main; review rule not yet in force
+F67	open			
+F68	open			
+F69	fixed	2027-03-25		
+F70	retested	2027-04-13	CHG-0450	
+F71	retested	2027-04-13	CHG-0450	
+F72	open			planned with the new switch in August
+F73	open			planned with the new switch in August
+F74	open			
+F75	open			telnet check was accepted until 30 April; still in use
+F76	retested	2027-04-13	CHG-0450	
+F77	retested	2027-04-13	CHG-0450	
+F78	open			
+F79	partly		CHG-0450	drops are logged; old rules not yet reviewed
+F80	open			
+F81	open			
+F82	open			
+F83	retested	2027-04-13	CHG-0453	
+F84	retested	2027-04-13	CHG-0453	
+F85	retested	2027-04-13	CHG-0453	
+F86	retested	2027-04-13	CHG-0453	
+F87	retested	2027-04-13	CHG-0453	
+F88	partly		CHG-0453	rep01's side retested; rights on bkp01 not seen
+F89	retested	2027-04-13	CHG-0453	
+F90	retested	2027-04-13	CHG-0453	
+F91	open			
+F92	retested	2027-04-13	CHG-0454	
+F93	retested	2027-04-13	CHG-0454	
+F94	retested	2027-04-13	CHG-0454	
+F95	retested	2027-04-13	CHG-0454	
+F96	retested	2027-04-13	CHG-0454	
+F97	retested	2027-04-13	CHG-0454	
+F98	retested	2027-04-14	CHG-0455	cloud half closed 16 April, not seen
+F99	retested	2027-04-14	CHG-0455	
+F100	retested	2027-04-14	CHG-0455	
+F101	partly		CHG-0455	file gone; the password is still on PCs
+F102	retested	2027-04-14	CHG-0455	
+F103	retested	2027-04-14	CHG-0455	
+F104	retested	2027-04-14	CHG-0455	
+F105	retested	2027-04-14	CHG-0455	
+F106	fixed	2027-04-15	CHG-0455	second change per the register
+F107	retested	2027-04-14	CHG-0455	
+F108	partly			NTLM is recorded now, and still in use
+F109	open			
+F110	retested	2027-04-16	CHG-0458	three old scanners replaced 28 June per the register
+F111	open			
+F112	retested	2027-04-16	CHG-0458	
+F113	retested	2027-04-16	CHG-0458	
+F114	retested	2027-04-16	CHG-0458	
+F115	fixed	2027-04-16		
+F116	retested	2027-04-16	CHG-0458	
+F117	open			
+F118	partly		Corvane's register	quarantine since 14 June; reject planned for September
+F119	fixed	2027-06-14	Corvane's register	
+F120	retested	2027-04-19	CHG-0459	
+F121	retested	2027-04-19	CHG-0459	
+F122	open			
+F123	fixed	2027-04-19	CHG-0461	
+F124	open			
+F125	retested	2027-04-21	CHG-0462	
+F126	retested	2027-04-21	CHG-0462	
+F127	retested	2027-04-21	CHG-0462	
+F128	retested	2027-04-21	CHG-0462	
+F129	retested	2027-04-21	CHG-0462	
+F130	fixed	2027-05-05	Corvane's register	support tool's key replaced
+F131	retested	2027-04-21	CHG-0462	
+F132	retested	2027-04-21	CHG-0462	
+F133	retested	2027-04-21	CHG-0462	
+F134	retested	2027-04-21		
+F135	partly			public access off; owner account unchanged
+F136	retested	2027-04-23	CHG-0463	
+F137	retested	2027-04-23	CHG-0463	
+F138	retested	2027-04-23	CHG-0463	
+F139	retested	2027-04-23	CHG-0463	
+F140	retested	2027-04-23	CHG-0463	
+F141	retested	2027-04-23	CHG-0463	
+F142	partly		CHG-0463	signatures still not checked
+F143	open			
+F144	retested	2027-04-23	CHG-0463	
+F145	retested	2027-04-27	CHG-0466	
+F146	retested	2027-04-27	CHG-0466	
+F147	retested	2027-04-27	CHG-0466	
+F148	retested	2027-04-27	CHG-0466	
+F149	retested	2027-04-27	CHG-0466	
+F150	retested	2027-04-27	CHG-0466	
+F151	retested	2027-04-27	CHG-0466	
+F152	fixed	2027-04-27	CHG-0466	
+F153	retested	2027-05-10	tagread 2.4	on the bench; on the gate since 17 May
+F154	retested	2027-05-10	tagread 2.4	on the bench; on the gate since 17 May
+F155	retested	2027-05-10	tagread 2.4	on the bench; on the gate since 17 May
+F156	partly		tagread 2.4	build settings checked; no customer notice routine
+F157	fixed	2027-05-24	CHG-0472	patched box in place; the belt ran on 1 June
+F158	open			
+F159	open			
+F160	open			
+F161	retested	2027-05-14	CHG-0473	on the bench; on the gate since 17 May
+F162	retested	2027-05-14	CHG-0473	on the bench; on the gate since 17 May
+F163	retested	2027-05-14	CHG-0473	on the bench; on the gate since 17 May
+F164	fixed	2027-05-17	CHG-0473	
+F165	partly		firmware 2.4.0	Telnet gone; the new password follows from the serial
+F166	open		firmware 2.4.0	
+F167	partly		firmware 2.4.0	a password now; the speed topic is still there
+F168	open		firmware 2.4.0	
+F169	retested	2027-05-20	firmware 2.4.0	on the bench
+F170	fixed	2027-05-19	CHG-0474	
+F171	partly		CHG-0475	filter on belt 3 since 25 May; five belts to go
+F172	partly		firmware 2.4.0	two parts updated, two not
+F173	open			
+F174	open			
+F175	retested	2027-05-20	CHG-0475	on the rig; live since 25 May
+F176	partly		version 2.0	code out of the prompt; the code itself unchanged
+F177	fixed	2027-05-26	CHG-0476	
+F178	retested	2027-05-26	version 2.0	on the test copy; live since 2 June
+F179	retested	2027-05-26	version 2.0	on the test copy; live since 2 June
+F180	retested	2027-05-26	version 2.0	on the test copy; live since 2 June
+F181	retested	2027-05-26	version 2.0	on the test copy; live since 2 June
+F182	fixed	2027-06-28	Corvane's register	key set; chats kept 30 days
+F183	fixed	2027-06-02	version 2.0	
+F184	open			
+F185	partly		Corvane's register	a person decides claims over EUR 100 since 1 July
+F186	open			
+F187	open			
+F188	retested	2027-06-04	CHG-0481	
+F189	retested	2027-06-03	CHG-0478	
+F190	fixed	2027-06-01	CHG-0478	
+F191	retested	2027-06-03	CHG-0477	
+F192	retested	2027-06-03	CHG-0480	on the bench: 7 of 10 steps alert
+F193	fixed	2027-06-02		
+F194	fixed	2027-06-30	Corvane's register	paper copies in each warehouse office
+F195	open			waits for the board on 12 August
+F196	open			first timed restore planned for September
+F197	partly			the notice has an owner; paying waits for the board
+F198	retested	2027-06-03	CHG-0479	
+F199	retested	2027-06-03	CHG-0480	
+F200	fixed	2027-06-11	Corvane's register	rule corrected 3 June; change form has its new line
+F201	fixed	2027-06-03	Corvane's register	
+F202	retested	2027-06-03	CHG-0480	
+F203	fixed	2027-06-04	CHG-0481	
+F204	fixed	2027-06-11	Corvane's register	
+F205	retested	2027-06-07	CHG-0480	
+F206	open			
+F207	partly		Corvane's register	proposal written 30 June; no contract changed yet
+F208	partly		Corvane's register	lookups reach the SIEM since 17 June; packets as before
+F209	open			
+F210	fixed	2027-06-18	Corvane's register	

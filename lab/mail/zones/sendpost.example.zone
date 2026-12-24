@@ -1,0 +1,6 @@
+$ORIGIN sendpost.example.
+$TTL 5
+@ IN SOA ns.lab.test. host.lab.test. ( 1 60 60 600 5 )
+@ IN NS ns.lab.test.
+_spf IN TXT "v=spf1 ip4:198.51.100.128/27 include:_eu.sendpost.example ~all"
+_eu IN TXT "v=spf1 ip4:198.51.100.160/27 ~all"

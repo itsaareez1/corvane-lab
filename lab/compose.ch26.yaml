@@ -1,0 +1,102 @@
+# Chapter 26: Corvane's wireless networks, on virtual radios.
+#   docker compose -p corvane-wifi -f compose.ch26.yaml up -d
+#   ../scripts/ch26/radios.sh up
+# The radios come from the Linux kernel's own simulator,
+# mac80211_hwsim. Nothing here transmits: the "air" is memory inside
+# the lab's virtual machine. LAB ONLY: weak on purpose, and every
+# password is published.
+
+x-wifi: &wifi
+  image: corvane-kali
+  network_mode: none
+  cap_add: [NET_ADMIN, NET_RAW]
+  entrypoint: ["bash", "/wifi/start.sh"]
+  volumes: ["./wifi:/wifi:ro", "wifi-pki:/pki"]
+  init: true
+  stop_grace_period: 1s
+
+services:
+  wap07:       # Warehouse 1, loading hall, 2.4 GHz
+    <<: *wifi
+    container_name: wap07
+    hostname: wap07
+    environment: {ROLE: ap, CONF: wap07.conf, MAC: "02:c0:7a:07:00:00"}
+  wap02:       # Warehouse 1, office corridor, 5 GHz; also the CA
+    <<: *wifi
+    container_name: wap02
+    hostname: wap02
+    environment: {ROLE: ap, CONF: wap02.conf, MAC: "02:c0:7a:02:00:00"}
+    volumes: ["./wifi:/wifi:ro", "wifi-pki:/pki"]
+  ap-dispatch: # nobody told IT about this one
+    <<: *wifi
+    container_name: ap-dispatch
+    hostname: ap-dispatch
+    environment: {ROLE: ap, CONF: dispatch.conf, MAC: "02:5e:10:3c:9a:00"}
+  ap-cafe:     # the cafe across the street: not Corvane's
+    <<: *wifi
+    container_name: ap-cafe
+    hostname: ap-cafe
+    environment: {ROLE: ap, CONF: cafe.conf, MAC: "02:88:41:0b:77:00"}
+
+  scan07:      # a handheld scanner
+    <<: *wifi
+    container_name: scan07
+    hostname: scan07
+    environment: {ROLE: sta, CONF: scan07.conf, IP: 10.20.40.107/24,
+                  MAC: "02:a1:00:00:07:01", TALK: scan}
+  lt-kmoen:    # Kari Moen's laptop, set up by IT
+    <<: *wifi
+    container_name: lt-kmoen
+    hostname: lt-kmoen
+    environment: {ROLE: sta, CONF: lt-kmoen.conf, IP: 10.20.30.51/24,
+                  MAC: "02:a1:00:00:51:01"}
+  ph-lheide:   # Lars Eide's own phone, set up by Lars
+    <<: *wifi
+    container_name: ph-lheide
+    hostname: ph-lheide
+    environment: {ROLE: sta, CONF: ph-lheide.conf, IP: 10.20.30.77/24,
+                  MAC: "02:a1:00:00:77:01"}
+  visitor:     # a visitor's tablet on the guest network
+    <<: *wifi
+    container_name: visitor
+    hostname: visitor
+    environment: {ROLE: sta, CONF: visitor.conf, IP: 10.20.90.23/24,
+                  MAC: "02:a1:00:00:23:01"}
+  conv-panel:  # a control panel on the conveyor line (Sam's)
+    <<: *wifi
+    container_name: conv-panel
+    hostname: conv-panel
+    environment: {ROLE: sta, CONF: conv-panel.conf, IP: 10.20.60.12/24,
+                  MAC: "02:a1:00:00:12:01"}
+
+  kali-wifi:   # your test laptop, with an adapter that can monitor
+    <<: *wifi
+    container_name: kali-wifi
+    hostname: kali-wifi
+    working_dir: /root/ch26
+    entrypoint: ["sleep", "infinity"]
+
+  test-ap:     # the practical lab: an access point of your own
+    <<: *wifi
+    container_name: test-ap
+    hostname: test-ap
+    environment: {ROLE: ap, CONF: test-ap.conf, MAC: "02:7e:57:00:01:00"}
+  test-sta:    # and a phone of your own
+    <<: *wifi
+    container_name: test-sta
+    hostname: test-sta
+    environment: {ROLE: sta, CONF: test-sta.conf, IP: 192.168.50.20/24,
+                  MAC: "02:7e:57:00:20:01"}
+
+  bt-lab:      # section 26.10: virtual Bluetooth adapters
+    image: corvane-kali
+    container_name: bt-lab
+    privileged: true          # needs /dev/vhci and the host's
+    network_mode: host        # network: Bluetooth lives only there
+    volumes: ["/dev/vhci:/dev/vhci", "./wifi:/wifi:ro"]
+    entrypoint: ["bash", "/wifi/bt.sh"]
+    init: true
+    stop_grace_period: 1s
+
+volumes:
+  wifi-pki:

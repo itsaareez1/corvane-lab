@@ -1,0 +1,96 @@
+{
+  "rdapConformance": [
+    "rdap_level_0"
+  ],
+  "objectClassName": "ip network",
+  "handle": "NET-203-0-113-0-1",
+  "startAddress": "203.0.113.0",
+  "endAddress": "203.0.113.63",
+  "ipVersion": "v4",
+  "name": "CORVANE-NET-1",
+  "type": "ASSIGNED",
+  "cidr0_cidrs": [
+    {
+      "v4prefix": "203.0.113.0",
+      "length": 26
+    }
+  ],
+  "events": [
+    {
+      "eventAction": "registration",
+      "eventDate": "2021-02-22T00:00:00Z"
+    },
+    {
+      "eventAction": "last changed",
+      "eventDate": "2024-06-03T00:00:00Z"
+    }
+  ],
+  "entities": [
+    {
+      "objectClassName": "entity",
+      "handle": "CORVANE-NET-",
+      "roles": [
+        "registrant"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "Corvane Logistics Ltd."
+          ],
+          [
+            "kind",
+            {},
+            "text",
+            "org"
+          ]
+        ]
+      ]
+    },
+    {
+      "objectClassName": "entity",
+      "roles": [
+        "abuse"
+      ],
+      "vcardArray": [
+        "vcard",
+        [
+          [
+            "version",
+            {},
+            "text",
+            "4.0"
+          ],
+          [
+            "fn",
+            {},
+            "text",
+            "Abuse"
+          ],
+          [
+            "kind",
+            {},
+            "text",
+            "org"
+          ],
+          [
+            "email",
+            {},
+            "text",
+            "abuse@corvane.example"
+          ]
+        ]
+      ]
+    }
+  ],
+  "country": "XH"
+}

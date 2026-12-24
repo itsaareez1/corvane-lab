@@ -1,0 +1,2 @@
+# Operators do restores without waiting for IT
+%operators ALL=(root) NOPASSWD: /usr/bin/tar

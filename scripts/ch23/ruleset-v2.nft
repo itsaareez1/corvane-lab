@@ -1,0 +1,55 @@
+#!/usr/bin/env -S nft -f
+# fw-core01, version 2: Marta's changes after Chapter 23 (CHG-0450).
+# LAB ONLY. Load it with:  nft -f ruleset-v2.nft
+
+flush ruleset
+
+define USERS   = 10.10.30.0/24
+define IT_PCS  = 10.10.30.16/28
+define SERVERS = 10.10.40.0/24
+define MGMT    = 10.10.10.0/24
+define OT      = 10.10.60.0/24
+define DC01    = 10.10.40.10
+define FILE01  = 10.10.40.20
+define DB01    = 10.10.40.30
+define WMS01   = 10.10.40.50
+define JUMP01  = 10.10.10.5
+define SIEM01  = 10.10.50.10
+
+table inet filter {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        iif "lo" accept
+        ct state established,related accept
+        ip saddr $JUMP01 tcp dport 22 accept comment "admin SSH"
+        icmp type echo-request accept
+        log prefix "fw-core01 in drop: " level info
+    }
+
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related accept
+        ct state invalid drop
+        ip saddr $SIEM01 icmp type echo-request accept comment "monitoring"
+
+        # Users to servers
+        ip saddr $USERS ip daddr $DC01 udp dport { 53, 88, 123, 389, 464 } accept comment "users to dc01"
+        ip saddr $USERS ip daddr $DC01 tcp dport { 53, 88, 135, 389, 445, 464, 636, 3268, 3269, 49152-65535 } accept comment "users to dc01"
+        ip saddr $USERS ip daddr $FILE01 tcp dport 445 accept comment "users to file01"
+
+        # Administration: IT PCs to jump01, jump01 to everything
+        ip saddr $IT_PCS ip daddr $JUMP01 tcp dport 22 accept comment "IT to jump01"
+        ip saddr $JUMP01 tcp dport 22 accept comment "jump01 to servers"
+        ip saddr $IT_PCS ip daddr $OT tcp dport 22 accept comment "IT to the OT gateways"
+
+        # Servers
+        ip saddr $SERVERS ip daddr $SIEM01 udp dport 514 accept comment "syslog"
+        ip saddr $WMS01 ip daddr $OT tcp dport 502 accept comment "wms01 to conveyor PLCs"
+
+        # Monitoring
+        ip saddr $SIEM01 udp dport 161 accept comment "SNMP polling"
+        ip saddr $SIEM01 ip daddr $MGMT tcp dport 23 accept comment "switch check, until it moves to SSH (2027-04-30)"
+
+        log prefix "fw-core01 drop: " level info
+    }
+}

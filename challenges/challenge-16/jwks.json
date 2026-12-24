@@ -1,0 +1,11 @@
+{
+ "keys": [
+  {
+   "kty": "RSA",
+   "use": "sig",
+   "kid": "lab-2027-01",
+   "n": "2lJAoRtzwlGUVHhNXJ-dxkm1P-kXC6rVZ8RmCmpv90QhbN_BPjZs2Zwxf1gL7DXIf1IoZWX6Hp37hMq1-pN7COqVOByEHsVCd_f5atuO_j3MWbX91jwxDcyRQ5jpDGd2gqhv3kcXJIOxO8TWUIOymdhg_CmwtJ5wbXBsLYcxf3_aAa7URlmFfUQV6zKtte6l0g9Io879hHh3RXyH6jjraYYpIL1TRk2X-2kGwjF39h497rGXagNyREcKVUJYG6DtznGd9RPwWvmBRymLUgA_jBS0C7QaEe2Zls6T2vYjRz3r2w7dx7fwLZ7VpblVMvM1qaX2dvKo2kJqbSc4AX78mw",
+   "e": "AQAB"
+  }
+ ]
+}

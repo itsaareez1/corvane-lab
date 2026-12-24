@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<feedback>
+ <report_metadata>
+  <org_name>freemail.example</org_name>
+  <email>dmarc@freemail.example</email>
+  <report_id>freemail-1807488000</report_id>
+  <date_range><begin>1807488000</begin><end>1808092799</end></date_range>
+ </report_metadata>
+ <policy_published><domain>corvane.example</domain><adkim>r</adkim><aspf>r</aspf><p>none</p><sp>none</sp><pct>100</pct></policy_published>
+ <record>
+  <row><source_ip>10.10.90.33</source_ip><count>3120</count>
+   <policy_evaluated><disposition>none</disposition><dkim>pass</dkim><spf>pass</spf></policy_evaluated></row>
+  <identifiers><header_from>corvane.example</header_from></identifiers>
+  <auth_results>
+   <dkim><domain>corvane.example</domain><selector>selector1</selector><result>pass</result></dkim>
+   <spf><domain>corvane.example</domain><result>pass</result></spf>
+  </auth_results>
+ </record>
+ <record>
+  <row><source_ip>10.10.90.49</source_ip><count>4467</count>
+   <policy_evaluated><disposition>none</disposition><dkim>fail</dkim><spf>fail</spf></policy_evaluated></row>
+  <identifiers><header_from>corvane.example</header_from></identifiers>
+  <auth_results>
+   <dkim><domain>amazonses.com</domain><selector>lab1</selector><result>pass</result></dkim>
+   <spf><domain>amazonses.com</domain><result>pass</result></spf>
+  </auth_results>
+ </record>
+ <record>
+  <row><source_ip>10.10.90.66</source_ip><count>1610</count>
+   <policy_evaluated><disposition>none</disposition><dkim>fail</dkim><spf>pass</spf></policy_evaluated></row>
+  <identifiers><header_from>corvane.example</header_from></identifiers>
+  <auth_results>
+   <spf><domain>corvane.example</domain><result>pass</result></spf>
+  </auth_results>
+ </record>
+ <record>
+  <row><source_ip>192.0.2.71</source_ip><count>1344</count>
+   <policy_evaluated><disposition>none</disposition><dkim>fail</dkim><spf>fail</spf></policy_evaluated></row>
+  <identifiers><header_from>corvane.example</header_from></identifiers>
+  <auth_results>
+   <spf><domain>mail.invalid</domain><result>none</result></spf>
+  </auth_results>
+ </record>
+</feedback>

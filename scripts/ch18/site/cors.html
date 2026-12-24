@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<title>CORS test</title>
+<p>CORS test: can this page read the portal's API as you?</p>
+<script src="report.js"></script>
+<script>
+(async () => {
+  const r = await fetch(PORTAL + "/api/me", { credentials: "include" });
+  const me = await r.json();
+  await report({ from: location.host, me: r.status,
+                 user: me.user ? me.user.email : "-" });
+  if (r.status !== 200) return;
+  const i = await fetch(PORTAL + "/api/invoices",
+                        { credentials: "include" });
+  const inv = (await i.json()).invoices || [];
+  await report({ invoices: i.status, count: inv.length,
+                 first: inv.length ? inv[0].number : "-" });
+})().catch((e) => report({ from: location.host, error: String(e) }));
+</script>

@@ -1,0 +1,18 @@
+# w04: release notes for a pull request, from its title.
+name: w04 pull request notes
+on:
+  pull_request:
+    branches: [main]
+env:
+  CI_TOKEN: ${{ github.token }}
+  NOTIFY_TOKEN: ${{ secrets.NOTIFY_TOKEN }}
+jobs:
+  notes:
+    runs-on: self-hosted
+    steps:
+      - name: Notes
+        run: |
+          echo 'Notes for: ${{ github.event.pull_request.title }}'
+      - name: Notify
+        run: |
+          echo "notify: pull request ${{ github.event.number }}"

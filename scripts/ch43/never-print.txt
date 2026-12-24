@@ -1,0 +1,5 @@
+# Lab fixtures of Chapter 43 that must not appear in any document.
+-oHd14vTWjQE6kfU
+equD_w6wpRwdHXlN
+pk_test_0bbaf4b2155e606c28f3d0c4
+Lbl-ZXT4eNaLFTNsYg

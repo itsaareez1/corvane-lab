@@ -1,0 +1,23 @@
+<!-- Tuning, 3 June 2027. An exception always comes with a twin. -->
+<group name="corvane,">
+
+  <!-- The exception: the warehouse system fetches a pick list every
+       five seconds. Kept in the archive, no longer an alert. -->
+  <rule id="100401" level="1">
+    <if_sid>5715</if_sid>
+    <hostname>^file01$</hostname>
+    <user>^wms$</user>
+    <srcip>10.10.94.50</srcip>
+    <description>The warehouse system fetched a pick list</description>
+  </rule>
+
+  <!-- The twin: the same account from anywhere else. -->
+  <rule id="100402" level="12">
+    <if_sid>5715</if_sid>
+    <user>^wms$</user>
+    <srcip negate="yes">10.10.94.50</srcip>
+    <description>T2 Warehouse account used from another address</description>
+    <mitre><id>T1078</id></mitre>
+  </rule>
+
+</group>

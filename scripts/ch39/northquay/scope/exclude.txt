@@ -1,0 +1,3 @@
+# Never touch. A line here wins over scope.txt.
+10.60.61.0/24          # refrigeration plant and cold-chain monitoring
+192.0.2.33             # firewall, run by Lysgrunn IT: no consent for it

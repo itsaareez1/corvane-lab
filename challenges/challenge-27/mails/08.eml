@@ -1,0 +1,29 @@
+Return-Path: <drift@frostline.example>
+Delivered-To: test@corvane.example
+Received: from mail.frostline.example (unknown [10.10.90.33])
+	by mx01.corvane.example (Postfix) with ESMTP id 7E307E0E25
+	for <test@corvane.example>; Fri, 16 Apr 2027 20:44:49 +0000 (UTC)
+Authentication-Results: mx01.corvane.example;
+	dkim=pass header.d=frostline.example header.s=fl1 header.b=aNCMC1MP;
+	dmarc=pass (policy=none) header.from=frostline.example;
+	spf=pass (mx01.corvane.example: domain of drift@frostline.example designates
+ 10.10.90.33 as permitted sender) smtp.mailfrom=drift@frostline.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=frostline.example;
+ i=@frostline.example; q=dns/txt; s=fl1; t=1797972289; h=from : to :
+ subject; bh=evJBJCFuPzbab4y8gwOnCej+AbsKlgEqtmonhxGTIPs=;
+ b=aNCMC1MPnAZW/4T5jqRb01DrD1hlW8ZTlHodYX4ZrlheedS8LDKCsrVAOmBUOM0+sNC6K
+ TCzOhl/BMYZCgNboV99INAjjIgMkgb/UR/P0Oi/Fx9AXyHFyM0V7vy8HYaajcyxQdyAWOCc
+ 3ziOhas5sX1IO0bPmEVrPJnkEFc5w/f5mQDiac4/DzDhZ5+7dor6DGx/wSsTiNwRxWfb8DI
+ ScSnC+ItbmsRgkwSBxsckdyeENtJpqscl/ERt7qYEJDtz1Ez+RysPfdEOPFag4/WTsF7fF2
+ TxDM06s9xRCdHHkNMsAbdaiSVOF4knL9HCaYZAMrqLAaz9wHvlsA/Z3IxseA==
+From: Night shift <drift@frostline.example>
+To: test@corvane.example
+Subject: Handover, Thursday
+Message-ID: <heath.1797972289@frostline.example>
+X-Ref: heath
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+X-Spam-Status: No, score=0.10
+
+(The text was removed before the export.)

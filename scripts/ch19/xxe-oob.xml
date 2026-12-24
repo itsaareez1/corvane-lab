@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!DOCTYPE bookings [
+  <!ENTITY ping SYSTEM "https://tester.lab.test/ping.txt">
+]>
+<bookings customer="90002">
+  <booking ref="PO-TEST-1"><collect>2027-03-23</collect>
+    <consignee>&ping;</consignee><postcode>8210</postcode>
+    <pallets>1</pallets></booking>
+</bookings>

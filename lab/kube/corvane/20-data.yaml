@@ -1,0 +1,29 @@
+# Lab stand-in for the database. In production it's outside the cluster.
+apiVersion: v1
+kind: Namespace
+metadata: {name: data}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: partner-db, namespace: data}
+spec:
+  selector: {matchLabels: {app: partner-db}}
+  template:
+    metadata: {labels: {app: partner-db}}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 1
+      securityContext: {runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: db
+          image: registry.corvane.example/partner-api:2.3.3
+          env: [{name: NAME, value: partner-db}, {name: PORT, value: "3306"}]
+          resources: {limits: {cpu: 500m, memory: 256Mi}}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: partner-db, namespace: data}
+spec: {selector: {app: partner-db}, ports: [{port: 3306}]}

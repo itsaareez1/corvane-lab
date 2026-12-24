@@ -1,0 +1,16 @@
+# Read-only export from the directory, Marta Lindqvist, 11 February
+# 2028, 09:10. 241 user and service accounts; these are the service
+# and administrator accounts and every account made since 1 August.
+# account	kind	created	password set	never expires	groups	spn	last sign-in	note
+krbtgt	system	2019-03-04	2027-10-18	no	-	-	-	changed twice since April 2027
+adm-mlindqvist	admin	2021-06-01	2028-01-09	no	Domain Admins	-	2028-02-10	
+adm-backup	admin	2022-02-14	2027-12-02	no	Backup Operators	-	2028-02-11	
+svc-sql	service	2020-09-21	2027-05-03	yes	-	MSSQLSvc/db01	2028-02-11	managed password planned
+svc-labels	service	2022-11-07	2027-06-15	yes	-	HTTP/app01	2028-02-11	
+svc-siem	service	2027-06-03	2027-06-03	yes	Event Log Readers	-	2028-02-11	
+svc-returns	service	2027-11-12	2027-11-12	yes	Server Operators	HTTP/returns01	2028-02-11	made for the returns project
+tmp-halvring1	user	2027-11-08	2027-11-08	yes	Remote Desktop Users	-	2027-11-19	installer, Halvring
+tmp-halvring2	user	2027-11-08	2027-11-08	yes	Remote Desktop Users	-	2027-11-16	installer, Halvring
+sholm-test	user	2028-02-07	2028-02-07	no	-	-	2028-02-11	our test account
+j.aasen	user	2027-08-23	2028-01-30	no	-	-	2028-02-11	
+k.moen2	user	2027-09-13	2028-01-12	no	-	-	2028-02-10	

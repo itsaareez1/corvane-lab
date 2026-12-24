@@ -1,0 +1,27 @@
+# ZAP automation plan: a baseline (passive) scan of the shop on
+# staging, for the pipeline. It follows links for up to a minute and
+# only looks at the answers; it sends no attacks.
+env:
+  contexts:
+    - name: shop
+      urls:
+        - https://portal.corvane.example/shop/
+  parameters:
+    failOnError: true
+    progressToStdout: false
+jobs:
+  - type: passiveScan-config
+    parameters:
+      maxAlertsPerRule: 10
+  - type: spider
+    parameters:
+      context: shop
+      maxDuration: 1
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 3
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: ${GITHUB_WORKSPACE}/reports
+      reportFile: zap

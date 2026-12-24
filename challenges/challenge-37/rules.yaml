@@ -1,0 +1,19 @@
+# Frostline's alarm rules, written by Leif's administrator, 16 June 2027.
+# Each rule: a regular expression, searched in every line of the log.
+# "unless" is an exception: a line that also matches it raises nothing.
+# "count" and "seconds": raise only when that many lines match in that time.
+
+- id: R1
+  name: Somebody packs files with tar
+  match: 'exec: \S+: tar '
+  unless: 'exec: backup: '
+
+- id: R2
+  name: Ten failed logins in a minute
+  match: 'sshd\[\d+\]: Failed password'
+  count: 10
+  seconds: 60
+
+- id: R3
+  name: The backup account logs in at night
+  match: ' 0[0-5]:\d\d:\d\d \S+ sshd.*Accepted \w+ for backup '

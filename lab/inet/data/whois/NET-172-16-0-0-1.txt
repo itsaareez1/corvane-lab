@@ -1,0 +1,8 @@
+NetRange:       172.16.0.0 - 172.31.255.255
+CIDR:           172.16.0.0/12
+NetName:        PRIVATE-ADDRESS-RFC1918
+NetHandle:      NET-172-16-0-0-1
+Organization:   Internet Assigned Numbers Authority
+RegDate:        1996-02-01
+Updated:        2013-08-30
+Comment:        Private address space (RFC 1918). Not routed on the internet; it can't belong to any one organization.

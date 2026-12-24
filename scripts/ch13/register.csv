@@ -1,0 +1,14 @@
+id,finding,asset,priority,kev,reported,status,closed,exception_until,note
+F1,Apache 2.4.49 path traversal,ftp01,P1,yes,2027-02-03,closed,2027-02-22,,asset retired
+F2,LDAP shows a password to anyone,sftp02,P1,no,2027-02-01,closed,2027-02-03,,CHG-0389
+F3,Debian 10 past end of support,ftp01,P1,no,2027-02-03,closed,2027-02-22,,asset retired
+F4,SNMP community public,vpn01,P1,no,2027-02-03,closed,2027-02-12,,CHG-0398
+F5,SMB share open to anyone,sftp02,P2,no,2027-02-03,exception,,2027-03-31,needed until last carrier moves
+F6,Werkzeug debugger on,stg-portal01,P2,no,2027-02-01,closed,2027-02-09,,Priya
+F7,SSH Terrapin,ftp01,P3,no,2027-02-03,closed,2027-02-22,,asset retired
+F8,DNS zone transfer to anyone,ns01,P3,no,2027-02-01,closed,2027-02-16,,CHG-0401
+F9,HTTP TRACE on,ftp01,P3,no,2027-02-03,closed,2027-02-22,,asset retired
+F10,SMB signing not required,sftp02,P3,no,2027-02-03,open,,,
+F11,Login page over HTTP,stg-portal01,P3,no,2027-02-03,closed,2027-02-09,,Priya
+F12,Untrusted certificates,vpn01 stg-portal01,P4,no,2027-02-03,open,,,
+F13,ICMP timestamp replies,all,P4,no,2027-02-03,open,,,CHG-0412 planned

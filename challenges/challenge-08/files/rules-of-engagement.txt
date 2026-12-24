@@ -1,0 +1,13 @@
+Corvane Logistics Ltd: DMZ pre-test, 18 December 2026
+Rules of engagement (extract), agreed by Daniel Okafor
+
+All times are Port Halden local time (UTC+1 in winter).
+
+1. Testing window: 18 December 2026, 08:00 to 18:00.
+2. Source address: 10.10.20.99 only.
+3. In scope: 10.10.20.0/24, except 10.10.20.1 and 10.10.20.250.
+4. sftp01 (10.10.20.22): carriers upload manifests from 15:00.
+   No testing of sftp01 after 15:00.
+5. No denial of service. Password guessing at a low rate only.
+6. The tester keeps a log of every command, and a SHA-256
+   manifest of the logs made at the end of the day.

@@ -1,0 +1,5 @@
+#!/bin/bash
+# The backup server fetches the shares from the file server.
+ssh -i /root/fetch -o StrictHostKeyChecking=accept-new -o LogLevel=ERROR \
+  svc-copy@file01 tar -czf - -C /srv/share dispatch it \
+  > /srv/backups/file01/dispatch-$(date +%F).tgz

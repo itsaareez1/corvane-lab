@@ -1,0 +1,28 @@
+title: A new service starts a program from a folder users can write to
+id: 3c7b1d92-0e55-4d0a-a6f3-8b4c2e9d3705
+status: experimental
+description: >
+  A service was installed whose program isn't below Program Files or
+  Windows. Services run with high rights, so the folder matters
+  (Chapter 24).
+author: Corvane security team
+date: 2027-06-03
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  installed:
+    Provider_Name: 'Service Control Manager'
+    EventID: 7045
+  usual:
+    ImagePath|contains:
+      - ':\Program Files'
+      - ':\Windows\'
+  condition: installed and not usual
+falsepositives:
+  - Installers that unpack to a temporary folder first
+level: medium

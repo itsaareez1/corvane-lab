@@ -1,0 +1,68 @@
+CVN-2611-04888	10231	Brightwell Retail Group	Budapest	Rotterdam	Nordfrakt AS	delivered	2026-11-29T11:46:00Z
+CVN-2611-05517	10577	Mosvik Seafood AS	Port Halden DC2	Rotterdam	Brenner Transport	booked	2026-11-28T18:06:00Z
+CVN-2611-05537	10577	Mosvik Seafood AS	Gothenburg	Bergen	Corvane Fleet	delivered	2026-11-30T11:32:00Z
+CVN-2611-05686	10633	Oostkade Fietsen B.V.	Oslo	Leeds	Corvane Fleet	in_transit	2026-11-29T15:23:00Z
+CVN-2611-06283	90002	Pentest Company B	Leeds	Rotterdam	Nordfrakt AS	booked	2026-11-30T22:57:00Z
+CVN-2612-04832	10231	Brightwell Retail Group	Gothenburg	Manchester	Nordfrakt AS	in_transit	2026-12-07T19:43:00Z
+CVN-2612-04851	10231	Brightwell Retail Group	Oslo	Leeds	Brenner Transport	in_transit	2026-12-13T19:41:00Z
+CVN-2612-04859	10231	Brightwell Retail Group	Hamburg	Northgate DC3	Skagen Linjer	delayed	2026-12-07T09:30:00Z
+CVN-2612-04870	10231	Brightwell Retail Group	Aarhus	Hamburg	Skagen Linjer	delayed	2026-12-02T12:29:00Z
+CVN-2612-04903	10231	Brightwell Retail Group	Budapest	Gothenburg	Brenner Transport	delivered	2026-12-15T12:44:00Z
+CVN-2612-04931	10231	Brightwell Retail Group	Gothenburg	Oslo	Brenner Transport	delayed	2026-12-14T00:24:00Z
+CVN-2612-04952	10388	Dalby Outdoor AB	Port Halden DC2	Bergen	Brenner Transport	delayed	2026-12-14T07:27:00Z
+CVN-2612-04981	10388	Dalby Outdoor AB	Dublin	Port Halden DC1	Brenner Transport	booked	2026-12-18T08:11:00Z
+CVN-2612-05009	10388	Dalby Outdoor AB	Aarhus	Gothenburg	Corvane Fleet	in_transit	2026-12-11T15:03:00Z
+CVN-2612-05017	10388	Dalby Outdoor AB	Port Halden DC2	Manchester	Corvane Fleet	delivered	2026-12-12T23:12:00Z
+CVN-2612-05056	10388	Dalby Outdoor AB	Manchester	Northgate DC3	Nordfrakt AS	delayed	2026-12-03T20:31:00Z
+CVN-2612-05080	10388	Dalby Outdoor AB	Leeds	Northgate DC3	Nordfrakt AS	delivered	2026-12-10T00:50:00Z
+CVN-2612-05119	10412	Halvorsen Interiør AS	Rotterdam	Oslo	Brenner Transport	delivered	2026-12-02T11:50:00Z
+CVN-2612-05140	10412	Halvorsen Interiør AS	Dublin	Manchester	Brenner Transport	booked	2026-12-13T22:10:00Z
+CVN-2612-05164	10412	Halvorsen Interiør AS	Northgate DC3	Dublin	Brenner Transport	in_transit	2026-12-16T09:13:00Z
+CVN-2612-05198	10412	Halvorsen Interiør AS	Manchester	Rotterdam	Nordfrakt AS	booked	2026-12-09T20:37:00Z
+CVN-2612-05211	10467	Kranich Elektro GmbH	Manchester	Budapest	Nordfrakt AS	delivered	2026-12-07T16:53:00Z
+CVN-2612-05250	10467	Kranich Elektro GmbH	Port Halden DC2	Manchester	Brenner Transport	delayed	2026-12-06T21:46:00Z
+CVN-2612-05254	10467	Kranich Elektro GmbH	Leeds	Aarhus	Skagen Linjer	in_transit	2026-12-09T21:20:00Z
+CVN-2612-05260	10467	Kranich Elektro GmbH	Budapest	Northgate DC3	Brenner Transport	in_transit	2026-12-09T20:40:00Z
+CVN-2612-05268	10467	Kranich Elektro GmbH	Hamburg	Northgate DC3	Skagen Linjer	delayed	2026-12-17T18:07:00Z
+CVN-2612-05301	10509	Larkspur Pharmacies Ltd	Northgate DC3	Bergen	Nordfrakt AS	delayed	2026-12-15T14:39:00Z
+CVN-2612-05306	10509	Larkspur Pharmacies Ltd	Budapest	Rotterdam	Nordfrakt AS	in_transit	2026-12-02T17:51:00Z
+CVN-2612-05325	10509	Larkspur Pharmacies Ltd	Budapest	Dublin	Skagen Linjer	delivered	2026-12-14T13:33:00Z
+CVN-2612-05340	10509	Larkspur Pharmacies Ltd	Leeds	Northgate DC3	Skagen Linjer	delayed	2026-12-04T01:12:00Z
+CVN-2612-05366	10509	Larkspur Pharmacies Ltd	Oslo	Gothenburg	Corvane Fleet	booked	2026-12-17T02:46:00Z
+CVN-2612-05397	10509	Larkspur Pharmacies Ltd	Leeds	Northgate DC3	Corvane Fleet	booked	2026-12-11T02:45:00Z
+CVN-2612-05429	10509	Larkspur Pharmacies Ltd	Dublin	Bergen	Skagen Linjer	delivered	2026-12-10T14:43:00Z
+CVN-2612-05453	10577	Mosvik Seafood AS	Port Halden DC2	Port Halden DC1	Nordfrakt AS	booked	2026-12-03T06:54:00Z
+CVN-2612-05484	10577	Mosvik Seafood AS	Budapest	Rotterdam	Brenner Transport	delivered	2026-12-16T18:36:00Z
+CVN-2612-05563	10577	Mosvik Seafood AS	Hamburg	Bergen	Skagen Linjer	delivered	2026-12-10T19:44:00Z
+CVN-2612-05574	10577	Mosvik Seafood AS	Budapest	Aarhus	Nordfrakt AS	delivered	2026-12-10T15:06:00Z
+CVN-2612-05609	10633	Oostkade Fietsen B.V.	Bergen	Port Halden DC1	Nordfrakt AS	delivered	2026-12-15T13:50:00Z
+CVN-2612-05618	10633	Oostkade Fietsen B.V.	Rotterdam	Manchester	Corvane Fleet	in_transit	2026-12-14T16:17:00Z
+CVN-2612-05652	10633	Oostkade Fietsen B.V.	Aarhus	Port Halden DC1	Corvane Fleet	booked	2026-12-10T08:47:00Z
+CVN-2612-05719	10702	Ribe Tekstil A/S	Northgate DC3	Rotterdam	Corvane Fleet	in_transit	2026-12-07T13:55:00Z
+CVN-2612-05723	10702	Ribe Tekstil A/S	Rotterdam	Dublin	Brenner Transport	delivered	2026-12-01T20:02:00Z
+CVN-2612-05751	10702	Ribe Tekstil A/S	Dublin	Hamburg	Skagen Linjer	delivered	2026-12-09T18:45:00Z
+CVN-2612-05755	10702	Ribe Tekstil A/S	Northgate DC3	Budapest	Corvane Fleet	booked	2026-12-15T02:37:00Z
+CVN-2612-05773	10702	Ribe Tekstil A/S	Budapest	Aarhus	Corvane Fleet	booked	2026-12-09T13:37:00Z
+CVN-2612-05800	10745	Sandor Kitchenware Kft	Leeds	Aarhus	Nordfrakt AS	booked	2026-12-07T01:13:00Z
+CVN-2612-05840	10745	Sandor Kitchenware Kft	Port Halden DC1	Rotterdam	Nordfrakt AS	in_transit	2026-12-06T05:28:00Z
+CVN-2612-05880	10745	Sandor Kitchenware Kft	Port Halden DC2	Gothenburg	Brenner Transport	booked	2026-12-06T03:00:00Z
+CVN-2612-05892	10745	Sandor Kitchenware Kft	Manchester	Dublin	Skagen Linjer	delayed	2026-12-15T06:05:00Z
+CVN-2612-05909	10745	Sandor Kitchenware Kft	Port Halden DC1	Oslo	Skagen Linjer	delayed	2026-12-14T05:11:00Z
+CVN-2612-05939	10745	Sandor Kitchenware Kft	Oslo	Hamburg	Skagen Linjer	delivered	2026-12-10T09:25:00Z
+CVN-2612-05969	10745	Sandor Kitchenware Kft	Leeds	Bergen	Corvane Fleet	in_transit	2026-12-03T16:01:00Z
+CVN-2612-06005	10811	Wexford Garden Supplies Ltd	Dublin	Leeds	Corvane Fleet	delayed	2026-12-18T06:08:00Z
+CVN-2612-06033	10811	Wexford Garden Supplies Ltd	Gothenburg	Bergen	Brenner Transport	in_transit	2026-12-14T16:58:00Z
+CVN-2612-06073	10811	Wexford Garden Supplies Ltd	Budapest	Port Halden DC1	Skagen Linjer	delayed	2026-12-13T02:12:00Z
+CVN-2612-06082	10811	Wexford Garden Supplies Ltd	Leeds	Aarhus	Brenner Transport	booked	2026-12-15T11:29:00Z
+CVN-2612-06092	10811	Wexford Garden Supplies Ltd	Port Halden DC2	Port Halden DC1	Brenner Transport	booked	2026-12-08T07:18:00Z
+CVN-2612-06120	10811	Wexford Garden Supplies Ltd	Oslo	Rotterdam	Skagen Linjer	delayed	2026-12-13T12:08:00Z
+CVN-2612-06148	10811	Wexford Garden Supplies Ltd	Port Halden DC2	Oslo	Corvane Fleet	booked	2026-12-12T03:14:00Z
+CVN-2612-06166	90001	Pentest Company A	Gothenburg	Oslo	Skagen Linjer	delivered	2026-12-05T04:25:00Z
+CVN-2612-06194	90001	Pentest Company A	Hamburg	Oslo	Corvane Fleet	in_transit	2026-12-16T12:22:00Z
+CVN-2612-06223	90001	Pentest Company A	Aarhus	Leeds	Corvane Fleet	in_transit	2026-12-07T06:48:00Z
+CVN-2612-06240	90001	Pentest Company A	Port Halden DC1	Port Halden DC2	Nordfrakt AS	booked	2026-12-11T07:30:00Z
+CVN-2612-06255	90001	Pentest Company A	Leeds	Aarhus	Brenner Transport	in_transit	2026-12-08T20:27:00Z
+CVN-2612-06260	90002	Pentest Company B	Budapest	Oslo	Nordfrakt AS	delivered	2026-12-06T09:55:00Z
+CVN-2612-06316	90002	Pentest Company B	Manchester	Oslo	Skagen Linjer	delivered	2026-12-11T08:42:00Z
+CVN-2612-06347	90002	Pentest Company B	Port Halden DC1	Gothenburg	Brenner Transport	delayed	2026-12-09T09:34:00Z
+CVN-2612-06365	90002	Pentest Company B	Hamburg	Aarhus	Skagen Linjer	in_transit	2026-12-04T09:27:00Z

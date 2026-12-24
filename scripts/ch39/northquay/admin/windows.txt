@@ -1,0 +1,13 @@
+# NQ-2027-01 testing windows: rules of engagement 1.1, section 6.
+# A closed line always wins over an open one.
+zone    +02:00                # Port Halden in summer
+#       from              to                what      note
+open    2027-06-28T07:00  2027-07-02T12:00  external  light work by day
+open    2027-06-28T07:00  2027-06-28T15:00  internal  Mikkel on site
+open    2027-06-29T07:00  2027-06-29T15:00  internal  Mikkel on site
+open    2027-06-30T13:00  2027-06-30T15:00  internal  after the ship
+open    2027-07-01T07:00  2027-07-01T15:00  internal  Mikkel on site
+open    2027-07-02T07:00  2027-07-02T12:00  internal  Mikkel on site
+open    2027-06-28T18:00  2027-06-29T05:00  booking   no trucks at night
+open    2027-07-01T18:00  2027-07-02T05:00  booking   no trucks at night
+closed  2027-06-30T05:00  2027-06-30T13:00  all       reefer ship loads

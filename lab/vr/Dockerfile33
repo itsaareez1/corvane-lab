@@ -1,0 +1,9 @@
+# Chapter 33: the workbench of Chapter 31, plus a Rust compiler
+# (three packages from Debian 13, about 57 MB).
+FROM corvane-bench:latest
+USER root
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y \
+      --no-install-recommends rustc libstd-rust-dev \
+ && apt-get clean && rm -rf /var/lib/apt/lists/*
+USER analyst

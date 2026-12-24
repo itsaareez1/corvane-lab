@@ -1,0 +1,36 @@
+# Is a finding's system in scope for PCI DSS at Corvane? By chapter,
+# which is how the register groups findings. Corvane's only card
+# payments are in the shop, which sends the customer to the payment
+# provider's page. Scope decided with Priya Nandakumar, 16 August 2027.
+# A line that starts with a finding's number overrules its chapter's line.
+# chapter	scope	reason
+11	out	DMZ servers: no part in the shop, no path to it
+12	out	DMZ servers
+13	out	DMZ servers
+15	in	The portal: the shop runs inside it and shares its accounts and sessions
+16	in	The portal's sign-in is the shop's sign-in
+17	in	The portal: same application server as the shop
+18	in	The portal: script on its pages runs on the shop's pages too
+19	in	The portal: same application server as the shop
+20	connected	Partner API: shares the database server with the shop
+21	in	The shop itself, the Label Service and the edge in front
+22	in	The pipeline builds and deploys the shop
+23	out	Internal network: no route to the shop's hosting
+24	out	Internal servers
+25	out	Active Directory (staff sign-in to the portal's admin side goes through Entra ID: see F98)
+26	out	Wireless networks
+27	out	E-mail and service desk
+28	in	The AWS account that hosts the portal and the shop
+29	connected	The cluster: its widget reached the Partner API's database port
+30	out	Drivers' app
+31	out	Gate programs
+32	out	Weighing box
+33	out	Gate programs
+34	out	Belt gateways
+35	out	Cora
+36	out	Detection and response on internal servers
+37	out	SIEM for internal servers
+38	out	Forensics
+F98	connected	This account also runs the shop's cloud account
+F134	out	Azure holds nothing of the shop
+F135	out	A supplier's Google project; not the shop's

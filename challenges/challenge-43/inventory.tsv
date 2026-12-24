@@ -1,0 +1,9 @@
+# Corvane's asset inventory, Warehouse 2. Exported 3 April 2028.
+# address	name	what	owner
+10.44.2.1	fw-wh2	Firewall, Warehouse 2	Marta Lindqvist
+10.44.2.10	wms02	Warehouse management, Warehouse 2	Sam Whitlow
+10.44.2.11	print02	Print server	Marta Lindqvist
+10.44.2.12	file02	File server	Marta Lindqvist
+10.44.2.20	scan-gw02	Gateway for the handheld scanners	Sam Whitlow
+10.44.2.31	time02	Time clock at the gate	Eline Haug
+10.44.2.40	jump02	Jump server, Warehouse 2	Marta Lindqvist

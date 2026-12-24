@@ -1,0 +1,24 @@
+# From FIRST's "CVSS v3.1 Examples" (metric tables and base scores as
+# printed there, read on 24 December 2026).
+# cve	AV/AC/PR/UI/S/C/I/A	score	what
+CVE-2013-0375	N/L/L/N/C/L/L/N	6.4	MySQL stored SQL injection
+CVE-2014-3566	N/H/N/R/U/L/N/N	3.1	SSLv3 POODLE
+CVE-2012-1516	N/L/L/N/C/H/H/H	9.9	VMware guest to host escape
+CVE-2009-0783	L/L/H/N/U/L/L/L	4.2	Apache Tomcat XML parser
+CVE-2012-0384	N/L/H/N/U/H/H/H	7.2	Cisco IOS command execution
+CVE-2015-1098	L/L/N/R/U/H/H/H	7.8	Apple iWork denial of service
+CVE-2014-0160	N/L/N/N/U/H/N/N	7.5	OpenSSL Heartbleed
+CVE-2014-6271	N/L/N/N/U/H/H/H	9.8	GNU Bash Shellshock
+CVE-2008-1447	N/H/N/N/C/N/H/N	6.8	DNS Kaminsky bug
+CVE-2014-2005	P/L/N/N/U/H/H/H	6.8	Sophos login screen bypass
+CVE-2010-0467	N/L/N/N/C/L/N/N	5.8	Joomla directory traversal
+CVE-2012-1342	N/L/N/N/C/N/L/N	5.8	Cisco access control bypass
+CVE-2013-6014	A/L/N/N/C/H/N/H	9.3	Juniper proxy ARP denial of service
+CVE-2019-7551	N/L/L/R/C/H/H/H	9.0	Cantemo Portal stored XSS
+CVE-2009-0658	L/L/N/R/U/H/H/H	7.8	Adobe Acrobat buffer overflow
+CVE-2011-1265	A/L/N/N/U/H/H/H	8.8	Windows Bluetooth remote code execution
+CVE-2014-2019	P/L/N/N/U/N/H/N	4.6	Apple iOS security control bypass
+CVE-2015-0970	N/L/N/R/U/H/H/H	8.8	SearchBlox cross-site request forgery
+CVE-2014-0224	N/H/N/N/U/H/H/N	7.4	OpenSSL CCS injection
+CVE-2012-5376	N/L/N/R/C/H/H/H	9.6	Google Chrome sandbox bypass
+CVE-2016-1645	N/L/N/R/U/H/H/H	8.8	Google Chrome PDFium

@@ -1,0 +1,9 @@
+NetRange:       203.0.113.0 - 203.0.113.63
+CIDR:           203.0.113.0/26
+NetName:        CORVANE-NET-1
+NetHandle:      NET-203-0-113-0-1
+Organization:   Corvane Logistics Ltd.
+RegDate:        2021-02-22
+Updated:        2024-06-03
+Country:        XH
+OrgAbuseEmail:  abuse@corvane.example

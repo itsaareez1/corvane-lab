@@ -1,0 +1,91 @@
+function,practice,stream,level,answer,evidence
+Governance,Strategy and Metrics,A,1,some,Daniel's security plan covers vulnerability management (Ch13) but not software
+Governance,Strategy and Metrics,A,2,no,
+Governance,Strategy and Metrics,A,3,no,
+Governance,Strategy and Metrics,B,1,some,Vulnerability management metrics from Ch13; none for software
+Governance,Strategy and Metrics,B,2,no,
+Governance,Strategy and Metrics,B,3,no,
+Governance,Policy and Compliance,A,1,some,Information security policy; no secure development standard
+Governance,Policy and Compliance,A,2,no,
+Governance,Policy and Compliance,A,3,no,
+Governance,Policy and Compliance,B,1,half,Retail customer's test requirement and GDPR are listed
+Governance,Policy and Compliance,B,2,no,
+Governance,Policy and Compliance,B,3,no,
+Governance,Education and Guidance,A,1,no,No security training for developers or the agency
+Governance,Education and Guidance,A,2,no,
+Governance,Education and Guidance,A,3,no,
+Governance,Education and Guidance,B,1,no,No security champion; Priya asks the security team ad hoc
+Governance,Education and Guidance,B,2,no,
+Governance,Education and Guidance,B,3,no,
+Design,Threat Assessment,A,1,some,Portal ranked as most exposed (Ch9); shop and Label Service not ranked
+Design,Threat Assessment,A,2,no,
+Design,Threat Assessment,A,3,no,
+Design,Threat Assessment,B,1,some,One threat model (the portal; Ch9) done by your firm
+Design,Threat Assessment,B,2,no,
+Design,Threat Assessment,B,3,no,
+Design,Security Requirements,A,1,no,No security requirements in tickets; the shop had none
+Design,Security Requirements,A,2,no,
+Design,Security Requirements,A,3,no,
+Design,Security Requirements,B,1,no,Agency and contractor contracts say nothing about security
+Design,Security Requirements,B,2,no,
+Design,Security Requirements,B,3,no,
+Design,Security Architecture,A,1,some,Priya applies some principles; no reference design
+Design,Security Architecture,A,2,no,
+Design,Security Architecture,A,3,no,
+Design,Security Architecture,B,1,some,Stack is known (Python/Flask/ECS/MariaDB); no list of approved components
+Design,Security Architecture,B,2,no,
+Design,Security Architecture,B,3,no,
+Implementation,Secure Build,A,1,most,Portal and shop build and release from CI
+Implementation,Secure Build,A,2,no,No security checks in the pipeline; shared runner
+Implementation,Secure Build,A,3,no,
+Implementation,Secure Build,B,1,some,Portal pins its dependencies; no SBOM; shop pins 2024 versions
+Implementation,Secure Build,B,2,no,
+Implementation,Secure Build,B,3,no,
+Implementation,Secure Deployment,A,1,half,deploy.sh; releases from CI; no verification before deploy
+Implementation,Secure Deployment,A,2,no,
+Implementation,Secure Deployment,A,3,no,
+Implementation,Secure Deployment,B,1,half,Secrets Manager since 2024; a 2024 key still in Git history; org-wide CI secrets
+Implementation,Secure Deployment,B,2,no,
+Implementation,Secure Deployment,B,3,no,
+Implementation,Defect Management,A,1,half,Findings tracked in the vulnerability register (Ch13)
+Implementation,Defect Management,A,2,no,
+Implementation,Defect Management,A,3,no,
+Implementation,Defect Management,B,1,some,Counts by severity; no time-to-fix for software
+Implementation,Defect Management,B,2,no,
+Implementation,Defect Management,B,3,no,
+Verification,Architecture Assessment,A,1,some,Threat model reviewed once (Ch9)
+Verification,Architecture Assessment,A,2,no,
+Verification,Architecture Assessment,A,3,no,
+Verification,Architecture Assessment,B,1,no,
+Verification,Architecture Assessment,B,2,no,
+Verification,Architecture Assessment,B,3,no,
+Verification,Requirements-driven Testing,A,1,some,One security test (the Partner API's spec against its code; after F51)
+Verification,Requirements-driven Testing,A,2,no,
+Verification,Requirements-driven Testing,A,3,no,
+Verification,Requirements-driven Testing,B,1,no,No abuse-case tests
+Verification,Requirements-driven Testing,B,2,no,
+Verification,Requirements-driven Testing,B,3,no,
+Verification,Security Testing,A,1,no,No automated security testing in CI
+Verification,Security Testing,A,2,no,
+Verification,Security Testing,A,3,no,
+Verification,Security Testing,B,1,half,A yearly penetration test of the portal (this engagement)
+Verification,Security Testing,B,2,no,
+Verification,Security Testing,B,3,no,
+Operations,Incident Management,A,1,some,CloudWatch logs; no alerts (F43)
+Operations,Incident Management,A,2,no,
+Operations,Incident Management,A,3,no,
+Operations,Incident Management,B,1,half,Daniel's incident process; not tried for the portal
+Operations,Incident Management,B,2,no,
+Operations,Incident Management,B,3,no,
+Operations,Environment Management,A,1,half,Marta's server checklist (Ch5)
+Operations,Environment Management,A,2,no,
+Operations,Environment Management,A,3,no,
+Operations,Environment Management,B,1,half,Vulnerability management programme (Ch13)
+Operations,Environment Management,B,2,some,Scans on a schedule; patch times not yet measured
+Operations,Environment Management,B,3,no,
+Operations,Operational Management,A,1,some,Customer data known by system; no classification
+Operations,Operational Management,A,2,no,
+Operations,Operational Management,A,3,no,
+Operations,Operational Management,B,1,some,Old systems known (v1 API; ftp01); no plan to retire
+Operations,Operational Management,B,2,no,
+Operations,Operational Management,B,3,no,

@@ -1,0 +1,33 @@
+# Chapter 12: Nessus Essentials, Tenable's free scanner, from Tenable's
+# official image. Start the Corvane lab first.
+#   docker compose -f nessus/compose.yaml up -d
+# Then open https://127.0.0.1:8834 and register with your own
+# Essentials activation code. Nessus needs the internet (the attacker
+# network) to activate and download plugins, and sits in the DMZ at
+# 10.10.20.97 to scan, like Kali. Essentials scans up to 5 addresses.
+name: nessus
+
+services:
+  nessus:
+    image: ${NESSUS_IMAGE:-tenable/nessus:latest-ubuntu}
+    container_name: nessus
+    hostname: nessus
+    ports:
+      - "127.0.0.1:8834:8834"
+    volumes:
+      - nessus_data:/opt/nessus/var/nessus
+    networks:
+      attacker: {}
+      dmz:
+        ipv4_address: 10.10.20.97
+
+networks:
+  attacker:
+    name: corvane_attacker
+    external: true
+  dmz:
+    name: corvane_dmz
+    external: true
+
+volumes:
+  nessus_data:

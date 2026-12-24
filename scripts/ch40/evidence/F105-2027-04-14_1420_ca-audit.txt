@@ -1,0 +1,22 @@
+CORV-2027-01  F105  14 April 2027, 14:20
+Run by Marta Lindqvist, read only.
+No certificate was requested.
+
+PS marta> .\ca-audit.ps1
+CA: CORVANE Issuing CA on dc01.corp.corvane.example
+ok   Administrator
+ok   DirectoryEmailReplication
+ok   DomainController
+ok   DomainControllerAuthentication
+ok   EFS
+ok   EFSRecovery
+ok   KerberosAuthentication
+ok   Machine
+FAIL RemoteAccess
+       requester names the subject
+       good for logging on
+       every user or PC may enroll
+       nobody approves
+ok   SubCA
+ok   User
+ok   WebServer

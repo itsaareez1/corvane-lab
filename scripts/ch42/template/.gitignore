@@ -1,0 +1,5 @@
+never-name.txt
+*.pcap
+*.key
+.env
+notes-private/

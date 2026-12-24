@@ -1,0 +1,2 @@
+# Warehouse 2, from the signed authorization of 29 March 2028.
+10.44.2.0/24           # Warehouse 2 network

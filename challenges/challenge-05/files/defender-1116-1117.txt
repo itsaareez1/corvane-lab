@@ -1,0 +1,14 @@
+# corvane-win01, 18 December 2026. Microsoft Defender Antivirus, events 1116 (detected) and 1117 (action taken)
+# Times without a Z are the server's local time, which is UTC.
+
+Time   : 12/18/2026 6:43:46 PM
+Id     : 1117
+Threat : Virus:DOS/EICAR_Test_File
+Path   : file:_C:\Corvane\eicar-test.txt
+Action : Quarantine
+
+Time   : 12/18/2026 6:43:33 PM
+Id     : 1116
+Threat : Virus:DOS/EICAR_Test_File
+Path   : file:_C:\Corvane\eicar-test.txt
+Action : Not Applicable

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track a delivery · Corvane</title>
+<style>
+body { font-family: system-ui, sans-serif; margin: 0; color: #1d2733;
+  background: #f4f6f8; }
+header { background: #12365a; color: #fff; padding: .8rem 1.5rem;
+  font-weight: 700; font-size: 1.15rem; }
+main { max-width: 760px; margin: 2rem auto; background: #fff;
+  padding: 1.5rem 2rem; border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+label { display: block; margin: .7rem 0; }
+input { display: block; margin-top: .25rem; padding: .45rem;
+  width: 20rem; max-width: 100%; }
+button { background: #12365a; color: #fff; border: 0;
+  padding: .5rem 1rem; border-radius: 4px; cursor: pointer; }
+dl { display: grid; grid-template-columns: 10rem 1fr; gap: .4rem; }
+dt { font-weight: 600; }
+.err { color: #b3261e; }
+footer { text-align: center; font-size: .8rem; color: #5c6b7a; }
+</style>
+</head>
+<body>
+<header>Corvane · Track a delivery</header>
+<main>
+  <p>Enter the reference from your delivery notice and the postcode
+    it's going to.</p>
+  <form id="f">
+    <label>Reference <input name="ref" placeholder="CVN-2612-00000"
+      required></label>
+    <label>Delivery postcode <input name="postcode" required></label>
+    <button>Track</button>
+  </form>
+  <div id="res"></div>
+</main>
+<footer>Corvane Logistics Ltd · portal {{ version }}</footer>
+<script>
+"use strict";
+const esc = (t) => { const d = document.createElement("div");
+  d.textContent = t == null ? "" : String(t); return d.innerHTML; };
+document.getElementById("f").onsubmit = async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  const res = await fetch("/api/track", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data) });
+  const body = await res.json().catch(() => ({}));
+  const out = document.getElementById("res");
+  if (res.status !== 200) {
+    out.innerHTML = `<p class="err">${esc(body.error)}</p>`; return;
+  }
+  const s = body.shipment;
+  out.innerHTML = `<h2>${esc(s.ref)}: ${esc(s.status)}</h2><dl>
+    <dt>Deliver to</dt><dd>${esc(s.consignee)}, ${esc(s.destination)}</dd>
+    <dt>Delivery notes</dt><dd>${esc(s.delivery)}</dd></dl><ul>` +
+    (s.events || []).map((v) =>
+      `<li>${esc(v.at)} ${esc(v.place)}: ${esc(v.text)}</li>`).join("") +
+    "</ul>";
+};
+</script>
+</body>
+</html>

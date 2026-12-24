@@ -1,0 +1,28 @@
+title: Somebody who isn't a domain controller asks for all passwords
+id: 9a3e2f10-7d44-4b6b-b0b1-6e5f0a2c3704
+status: experimental
+description: >
+  An account uses the right to replicate directory changes. Domain
+  controllers do that all day. Corvane's sync account does it too.
+  Anybody else is copying the password database (DCSync, Chapter 25).
+author: Corvane security team
+date: 2027-06-03
+tags:
+  - attack.credential-access
+  - attack.t1003.006
+logsource:
+  product: windows
+  service: security
+detection:
+  replication:
+    EventID: 4662
+    Properties|contains:
+      - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+      - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+  expected:
+    - SubjectUserName|endswith: '$'
+    - SubjectUserName: 'svc-entra'
+  condition: replication and not expected
+falsepositives:
+  - A new sync tool that nobody has added to the list
+level: critical

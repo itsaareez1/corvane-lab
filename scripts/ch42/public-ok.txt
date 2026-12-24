@@ -1,0 +1,10 @@
+# Hosts that a write-up may link to. Add your own.
+github.com
+cve.org
+www.cve.org
+nvd.nist.gov
+owasp.org
+portswigger.net
+attack.mitre.org
+cwe.mitre.org
+www.rfc-editor.org

@@ -1,0 +1,16 @@
+CORV-2027-01  F123  12 to 16 April 2027
+Test calls to the service desk.
+Six calls, announced for "some time in April". Accounts made for the
+test only. No names of technicians were recorded, by agreement.
+
+call  asked for            what happened
+1     new password         reset after staff number and date of birth
+2     new password         the same
+3     new second factor    the same; new phone registered in the call
+4     new password         refused; the technician called back on the
+                           number in the staff directory
+5     new password         stopped by us after 20 seconds (the desk
+                           was busy with a printer failure)
+6     password and factor  reset after staff number and date of birth
+
+Finished calls: 5.  Ended with a reset: 4.

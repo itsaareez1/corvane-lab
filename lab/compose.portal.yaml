@@ -1,0 +1,142 @@
+# Chapter 14 on: Corvane's customer portal, as Priya's design note
+# describes it, standing in for production in AWS. Use it on top of
+# compose.yaml:
+#   docker compose -f compose.yaml -f compose.portal.yaml up -d \
+#     kali gateway portal-db portal-app-1 portal-app-2 portal-lb \
+#     portal-s3 portal-mail
+# Three networks play the VPC's subnets. Kali reaches only the public
+# one, as anyone on the internet would. LAB ONLY.
+
+networks:
+  portal_public:       # the internet side of the load balancer
+    name: corvane_portal_public
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.70.0/24
+  portal_app:          # VPC private subnet: the application
+    name: corvane_portal_app
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.71.0/24
+  portal_data:         # VPC data subnet: the database
+    name: corvane_portal_data
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.72.0/24
+
+x-portal-app: &portal-app
+  build: ./portal
+  image: corvane-portal
+  environment:
+    ROLE: app
+    DB_HOST: 10.10.72.30
+    DB_PASSWORD: portal-lab-db-2027    # lab only
+    SMTP_HOST: 10.10.72.40
+  depends_on:
+    - portal-db
+
+services:
+  kali:
+    networks:
+      portal_public:
+        ipv4_address: 10.10.70.99
+
+  gateway:
+    ports:
+      - "127.0.0.1:8084:8084"   # the customer portal
+    networks:
+      portal_public:
+        ipv4_address: 10.10.70.250
+
+  portal-lb:
+    image: ${NGINX_IMAGE}
+    container_name: portal-lb
+    hostname: portal-lb
+    volumes:
+      - ./portal/lb/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./portal/tls:/etc/nginx/tls:ro
+    depends_on:
+      - portal-app-1
+      - portal-app-2
+    networks:
+      portal_public:
+        ipv4_address: 10.10.70.10
+        aliases:
+          - portal.corvane.example
+      portal_app:
+        ipv4_address: 10.10.71.10
+
+  portal-app-1:
+    <<: *portal-app
+    container_name: portal-app-1
+    hostname: portal-app-1
+    networks:
+      portal_app:
+        ipv4_address: 10.10.71.21
+      portal_data:
+        ipv4_address: 10.10.72.21
+
+  portal-app-2:
+    <<: *portal-app
+    container_name: portal-app-2
+    hostname: portal-app-2
+    networks:
+      portal_app:
+        ipv4_address: 10.10.71.22
+      portal_data:
+        ipv4_address: 10.10.72.22
+
+  portal-db:
+    image: ${MARIADB_IMAGE}
+    container_name: portal-db
+    hostname: portal-db
+    environment:
+      MARIADB_ROOT_PASSWORD: corvane-lab-root     # lab only
+      MARIADB_DATABASE: portal
+    volumes:
+      - ./portal/db:/docker-entrypoint-initdb.d:ro
+    networks:
+      portal_data:
+        ipv4_address: 10.10.72.30
+
+  portal-s3:
+    image: corvane-portal
+    container_name: portal-s3
+    hostname: portal-s3
+    environment:
+      ROLE: s3
+    volumes:
+      - ./portal/objects:/srv/objects:ro
+      - ./portal/tls:/etc/portal-tls:ro
+    networks:
+      portal_public:
+        ipv4_address: 10.10.70.50
+        aliases:
+          - s3.lab.test
+
+  portal-idp:          # Chapter 16: stand-in for Corvane's Entra ID tenant
+    image: corvane-portal
+    container_name: portal-idp
+    hostname: portal-idp
+    environment:
+      ROLE: idp
+    volumes:
+      - ./portal/tls:/etc/portal-tls:ro
+    networks:
+      portal_public:
+        ipv4_address: 10.10.70.60
+        aliases:
+          - login.lab.test
+
+  portal-mail:
+    image: corvane-portal
+    container_name: portal-mail
+    hostname: portal-mail
+    environment:
+      ROLE: mail
+    networks:
+      portal_data:
+        ipv4_address: 10.10.72.40

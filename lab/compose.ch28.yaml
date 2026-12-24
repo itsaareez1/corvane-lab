@@ -1,0 +1,43 @@
+# Chapter 28: a stand-in for Corvane's AWS account.
+#   docker compose -p corvane-cloud -f compose.ch28.yaml up -d
+# LAB ONLY. The network is "internal": no command in this chapter can
+# reach the real AWS, whatever you type, and nothing costs money.
+
+services:
+  aws-lab:     # Moto with Corvane's made-up account in it
+    image: corvane-cloud
+    build: {context: cloud}
+    container_name: aws-lab
+    hostname: aws-lab
+    command: ["/opt/moto/bin/python", "-u", "/cloud/account.py"]
+    environment:
+      MOTO_IAM_LOAD_MANAGED_POLICIES: "true"
+    init: true
+    volumes: ["./cloud:/cloud:ro", "cloud-keys:/keys"]
+    networks: {cloud: {ipv4_address: 10.10.91.10}}
+    stop_grace_period: 1s
+  audit01:     # your test laptop, with the AWS command line and Prowler
+    image: corvane-cloud
+    container_name: audit01
+    hostname: audit01
+    init: true
+    command: ["sleep", "infinity"]
+    environment:
+      AWS_ENDPOINT_URL: http://10.10.91.10:5000
+      AWS_REGION: eu-north-1
+      AWS_CONFIG_FILE: /root/ch28/aws-config
+      AWS_SHARED_CREDENTIALS_FILE: /keys/credentials
+      AWS_PAGER: ""
+    volumes: ["cloud-keys:/keys:ro"]
+    working_dir: /root/ch28
+    networks: {cloud: {ipv4_address: 10.10.91.99}}
+    stop_grace_period: 1s
+
+volumes:
+  cloud-keys: {name: corvane_cloud_keys}
+
+networks:
+  cloud:
+    name: corvane_cloud
+    internal: true
+    ipam: {config: [{subnet: 10.10.91.0/24}]}

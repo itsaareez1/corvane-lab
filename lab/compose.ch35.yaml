@@ -1,0 +1,77 @@
+# Chapter 35: Cora, Corvane's assistant, as a copy for testing.
+#   ai/fetch35.sh          the two models, once (2.3 GB)
+#   docker compose -p corvane-ai -f compose.ch35.yaml up -d --build
+# The network has no way out. LAB ONLY: deliberately weak.
+name: corvane-ai
+x-model: &model
+  image: ghcr.io/ggml-org/llama.cpp@sha256:f023d5250214d4f28efa3edba6d095d8fe60cd8717d18f195135bf51827c4170
+  networks: [ai]
+  volumes: ["models:/models:ro"]
+  cap_drop: [ALL]
+  stop_grace_period: 1s
+x-py: &py
+  image: corvane-net:latest
+  user: root
+  init: true
+  cap_drop: [ALL]
+  mem_limit: 256m
+  stop_grace_period: 1s
+networks:
+  ai:
+    name: corvane_ai
+    internal: true
+    ipam: {config: [{subnet: 10.10.93.0/24}]}
+volumes:
+  models: {external: true, name: corvane_models}
+services:
+  llm01:                         # the language model
+    <<: *model
+    container_name: llm01
+    hostname: llm01
+    networks: {ai: {ipv4_address: 10.10.93.20}}
+    command: >-
+      -m /models/granite-4.2-3b-Q4_K_M.gguf --host 0.0.0.0 --port 8000
+      -c 8192 -np 1 -t 4 --jinja --no-webui
+    healthcheck: {test: [NONE]}
+  embed01:                       # turns text into numbers
+    <<: *model
+    container_name: embed01
+    hostname: embed01
+    networks: {ai: {ipv4_address: 10.10.93.21}}
+    command: >-
+      -m /models/all-MiniLM-L6-v2-Q8_0.gguf --host 0.0.0.0 --port 8000
+      --embeddings -c 512 -t 2 --no-webui
+    healthcheck: {test: [NONE]}
+  vector01:                      # the vector database
+    image: qdrant/qdrant@sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23
+    container_name: vector01
+    hostname: vector01
+    networks: {ai: {ipv4_address: 10.10.93.30}}
+    environment: {QDRANT__TELEMETRY_DISABLED: "true"}
+    stop_grace_period: 1s
+  carrier01:                     # Nordfrakt's MCP server
+    <<: *py
+    container_name: carrier01
+    hostname: carrier01
+    networks: {ai: {ipv4_address: 10.10.93.40}}
+    volumes: ["./ai/carrier.py:/opt/carrier.py:ro"]
+    entrypoint: ["python3", "/opt/carrier.py"]
+  assist01:                      # Cora
+    <<: *py
+    container_name: assist01
+    hostname: assist01
+    networks: {ai: {ipv4_address: 10.10.93.10, aliases: [assist.corvane.example]}}
+    environment: {CORA: "${CORA:-1.3}", PYTHONDONTWRITEBYTECODE: "1"}
+    volumes: ["./ai/cora:/opt/cora:ro"]
+    entrypoint: ["python3", "/opt/cora/cora.py"]
+    depends_on: [llm01, embed01, vector01, carrier01]
+  kali-ai:                       # you
+    image: corvane-kali-ai
+    build: ./ai
+    container_name: kali-ai
+    hostname: kali-ai
+    cap_add: [NET_RAW, NET_ADMIN]
+    init: true
+    command: sleep infinity
+    networks: {ai: {ipv4_address: 10.10.93.99, aliases: [collector.example]}}
+    volumes: ["../scripts/ch35:/opt/ch35:ro", "models:/models:ro"]

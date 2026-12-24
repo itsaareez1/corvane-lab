@@ -1,0 +1,6 @@
+#!/bin/bash
+# marta HOST COMMAND: run a command on a server with Marta's login.
+# In an incident Marta types and you advise. In the lab you are both.
+h=$1; shift
+exec ssh -i ~/.ssh/marta -o LogLevel=ERROR \
+  -o StrictHostKeyChecking=accept-new "mlindqvist@$h" "$@"

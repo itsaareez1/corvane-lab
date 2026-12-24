@@ -1,0 +1,7 @@
+HF-2027-01  HF-03  27 July 2027, 10:24, as pt-hf1 (ordinary user)
+Listing only. No file was opened.
+
+\\file01\Felles\Sjaforer   212 files (*.pdf, *.jpg)
+Access: HALDEN\Domain Users  Read
+        HALDEN\HR            Modify
+Domain Users: 171 members, 31 of them in OU=AirCargo

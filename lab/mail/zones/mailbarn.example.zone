@@ -1,0 +1,5 @@
+$ORIGIN mailbarn.example.
+$TTL 5
+@ IN SOA ns.lab.test. host.lab.test. ( 1 60 60 600 5 )
+@ IN NS ns.lab.test.
+_spf IN TXT "v=spf1 ip4:198.51.100.192/27 ~all"

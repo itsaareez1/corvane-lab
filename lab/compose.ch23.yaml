@@ -1,0 +1,186 @@
+# Chapter 23: Corvane's internal network, phase two of the engagement.
+# fw-core01 routes between the user, server, management, monitoring
+# and OT networks; every other host sends traffic for those networks
+# through it. kali-corp is your test laptop on the user network, and
+# seg-rx is the segmentation receiver Marta and Sam plug in for you.
+# Use it on top of the base lab:
+#   docker compose -f compose.yaml -f compose.ch23.yaml up -d --build
+# LAB ONLY: deliberately weak. Every password here is published.
+
+x-sw: &sw
+  SW_PASSWORD: Sw1tch-Halden-19            # lab only
+
+networks:
+  mgmt:                # network devices and admin tools
+    name: corvane_mgmt
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24
+  ot:                  # warehouse conveyors (the PLCs come in Ch34)
+    name: corvane_ot
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.10.60.0/24
+
+services:
+  fw-core01:
+    image: corvane-net
+    build:
+      context: ./net
+    container_name: fw-core01
+    hostname: fw-core01
+    environment: {ROLE: fw-core01}
+    cap_add: [NET_ADMIN]
+    sysctls:
+      net.ipv4.ip_forward: 1
+    networks:
+      mgmt:
+        ipv4_address: 10.10.10.254
+      corp:
+        ipv4_address: 10.10.30.254
+      servers:
+        ipv4_address: 10.10.40.254
+      monitoring:
+        ipv4_address: 10.10.50.254
+      ot:
+        ipv4_address: 10.10.60.254
+
+  sw-core01:           # stand-in for the core switch's management
+    image: corvane-net
+    container_name: sw-core01
+    hostname: sw-core01
+    environment: {ROLE: sw-core01, GW: 10.10.10.254, <<: *sw}
+    cap_add: [NET_ADMIN]
+    sysctls:
+      net.ipv4.ip_forward: 0     # a layer 2 switch: it doesn't route
+    depends_on: [fw-core01]
+    networks:
+      mgmt:
+        ipv4_address: 10.10.10.2
+      corp:
+        ipv4_address: 10.10.30.2
+
+  jump01:
+    image: corvane-net
+    container_name: jump01
+    hostname: jump01
+    environment: {ROLE: jump01, GW: 10.10.10.254}
+    cap_add: [NET_ADMIN]
+    depends_on: [fw-core01]
+    networks:
+      mgmt:
+        ipv4_address: 10.10.10.5
+
+  nms01:               # network management: the config archive
+    image: corvane-net
+    container_name: nms01
+    hostname: nms01
+    environment: {ROLE: nms01, GW: 10.10.10.254}
+    cap_add: [NET_ADMIN]
+    depends_on: [fw-core01]
+    networks:
+      mgmt:
+        ipv4_address: 10.10.10.20
+
+  dc01:                # Samba as the Active Directory domain controller
+    image: corvane-net
+    container_name: dc01
+    hostname: dc01
+    domainname: corp.corvane.example
+    environment:
+      ROLE: dc01
+      GW: 10.10.40.254
+      DC_ADMIN_PASSWORD: Lab-DC01-Admin-2027!   # lab only
+    cap_add: [NET_ADMIN, SYS_ADMIN]   # Samba keeps Windows ACLs in xattrs
+    depends_on: [fw-core01]
+    volumes:
+      - dc01-samba:/var/lib/samba
+    networks:
+      servers:
+        ipv4_address: 10.10.40.10
+
+  file01:
+    image: corvane-net
+    container_name: file01
+    hostname: file01
+    environment: {ROLE: file01, GW: 10.10.40.254}
+    cap_add: [NET_ADMIN]
+    depends_on: [fw-core01]
+    networks:
+      servers:
+        ipv4_address: 10.10.40.20
+
+  db01-route:          # gives db01 (the MariaDB image) its route
+    image: corvane-net
+    container_name: db01-route
+    network_mode: "service:db01"
+    cap_add: [NET_ADMIN]
+    depends_on: [db01, fw-core01]
+    entrypoint: ["bash", "-c",
+      "ip route replace 10.10.0.0/16 via 10.10.40.254 && exec sleep infinity"]
+
+  siem01:
+    image: corvane-net
+    container_name: siem01
+    hostname: siem01
+    environment: {ROLE: siem01, GW: 10.10.50.254, <<: *sw}
+    cap_add: [NET_ADMIN]
+    depends_on: [fw-core01]
+    networks:
+      monitoring:
+        ipv4_address: 10.10.50.10
+
+  ws01:                # a user's PC
+    image: corvane-net
+    container_name: ws01
+    hostname: ws01
+    environment: {ROLE: ws01, GW: 10.10.30.254}
+    cap_add: [NET_ADMIN]
+    depends_on: [fw-core01]
+    networks:
+      corp:
+        ipv4_address: 10.10.30.21
+
+  seg-rx:              # the segmentation receiver, on four networks
+    image: corvane-net
+    container_name: seg-rx
+    hostname: seg-rx
+    environment: {ROLE: seg-rx}
+    cap_add: [NET_ADMIN, NET_RAW]
+    sysctls:             # answer every UDP probe, not one a second
+      net.ipv4.icmp_ratelimit: 0
+    depends_on: [fw-core01]
+    networks:
+      servers:
+        ipv4_address: 10.10.40.99
+      mgmt:
+        ipv4_address: 10.10.10.99
+      monitoring:
+        ipv4_address: 10.10.50.99
+      ot:
+        ipv4_address: 10.10.60.99
+
+  kali-corp:           # your test laptop, on the meeting-room port
+    image: corvane-kali
+    container_name: kali-corp
+    hostname: kali-corp
+    cap_add: [NET_ADMIN, NET_RAW]
+    depends_on: [fw-core01]
+    working_dir: /root/ch23
+    entrypoint: ["bash", "-c",
+      "ip route replace 10.10.0.0/16 via 10.10.30.254 && exec sleep infinity"]
+    networks:
+      corp:
+        ipv4_address: 10.10.30.99
+
+  vpn01:               # Chapter 23 adds the supplier's IPsec tunnel
+    image: corvane-net
+    build:
+      context: ./net
+    cap_add: [NET_ADMIN]
+    environment: {ROLE: vpn01}
+
+volumes:
+  dc01-samba:

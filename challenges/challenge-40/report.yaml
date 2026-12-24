@@ -1,0 +1,74 @@
+# Report for Frostline (Leif Haugen), by the firm he found on the
+# internet. Twelve findings, as delivered in May 2027.
+
+- id: R01
+  title: The shop's sign-in page tells which e-mail addresses have accounts
+  cvss: AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N
+  score: 5.3
+  severity: Medium
+
+- id: R02
+  title: The order page shows any customer's order when the number in the address is changed
+  cvss: AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
+  score: 9.8
+  severity: Critical
+
+- id: R03
+  title: The search box runs script from a link (reflected XSS)
+  cvss: AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N
+  score: 6.1
+  severity: Medium
+
+- id: R04
+  title: The cold locker's door code is the same for every customer of the day
+  cvss: AV:P/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N
+  score: 4.6
+  severity: High
+  severity-reason: Anyone who collects one order can empty every locker; the score counts the door, not the fish.
+
+- id: R05
+  title: The shop's server sends no security headers
+  cvss: AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N
+  score: 6.1
+  severity: Critical
+
+- id: R06
+  title: The backup of the shop's database lies in the web folder
+  cvss: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+  score: 7.5
+  severity: High
+
+- id: R07
+  title: The till's network share accepts guests
+  cvss: AV:A/AC:L/PR:N/UI:X/S:U/C:H/I:L/A:N
+  score: 7.1
+  severity: High
+
+- id: R08
+  title: Nobody is told when the freezer's alarm mail bounces
+  severity: Medium
+  cvss-reason: A missing control; there is nothing to attack.
+
+- id: R09
+  title: The administrator's page accepts the password that came with the software
+  cvss: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+  score: 8.9
+  severity: High
+
+- id: R10
+  title: The Wi-Fi for customers reaches the label printer
+  cvss: AV:A/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N
+  score: 5.4
+  severity: Medium
+
+- id: R11
+  title: Anyone can upload a file to the shop's picture folder, and the server runs it
+  cvss: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+  score: 9.8
+  severity: High
+
+- id: R12
+  title: The newsletter form sends mail to any address, with any text
+  cvss: AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N
+  score: 5.3
+  severity: Medium

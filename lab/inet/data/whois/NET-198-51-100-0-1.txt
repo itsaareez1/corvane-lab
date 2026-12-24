@@ -1,0 +1,9 @@
+NetRange:       198.51.100.0 - 198.51.100.255
+CIDR:           198.51.100.0/24
+NetName:        BRIGHTWAVE-SHARED-HOSTING
+NetHandle:      NET-198-51-100-0-1
+Organization:   Brightwave Hosting Ltd.
+RegDate:        2011-09-14
+Updated:        2025-11-02
+Country:        XH
+OrgAbuseEmail:  abuse@brightwave.example

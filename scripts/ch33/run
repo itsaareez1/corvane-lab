@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Run a gate program, as the gate's PC does. QEMU plays the processor.
+  ./run PROGRAM [ARGUMENT] [< INPUT]
+  ./run -cpu NAME ...     choose the processor: max (new), cortex-a53 (old)
+  ./run -tag ...          ARM64: heap memory with tags (section 33.10)"""
+import signal
+import subprocess
+import sys
+
+args, opts, arch = sys.argv[1:], [], "x86_64"
+while args and args[0] in ("-cpu", "-tag"):
+    if args[0] == "-cpu":
+        opts += args[:2]
+        args = args[2:]
+    else:
+        opts += ["-cpu", "max", "-E", "GLIBC_TUNABLES=glibc.mem.tagging=3"]
+        args = args[1:]
+if not args:
+    sys.exit(__doc__)
+if open(args[0], "rb").read(20)[18] == 183:     # ELF: made for ARM64
+    arch = "aarch64"
+p = subprocess.run([f"qemu-{arch}", *opts, *args], env={}, timeout=10,
+                   stdin=None if not sys.stdin.isatty() else
+                   subprocess.DEVNULL,
+                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+for line in p.stdout.split(b"\n")[:-1]:
+    if not line.startswith(b"qemu: uncaught"):
+        print("".join(chr(b) if 31 < b < 127 else "." for b in line))
+if p.returncode < 0:
+    print("CRASH:", signal.strsignal(-p.returncode))

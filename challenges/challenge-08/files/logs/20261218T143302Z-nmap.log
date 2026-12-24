@@ -1,0 +1,15 @@
+# start   2026-12-18T14:33:02Z
+# host    kali 10.10.99.10 10.10.20.99 
+# command nmap -sV -p 443\,8443 -n 10.10.20.15
+Starting Nmap 7.993 ( https://nmap.org ) at 2026-12-18 14:33 +0000
+Nmap scan report for 10.10.20.15
+Host is up (0.000064s latency).
+
+PORT     STATE SERVICE  VERSION
+443/tcp  open  ssl/http nginx 1.29.8
+8443/tcp open  ssl/http nginx 1.29.8
+MAC Address: E2:A4:18:6F:F2:EB (Unknown)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 12.24 seconds
+# end     2026-12-18T14:33:14Z exit 0

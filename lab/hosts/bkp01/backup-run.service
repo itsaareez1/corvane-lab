@@ -1,0 +1,6 @@
+[Unit]
+Description=Nightly backup run
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/backup-run

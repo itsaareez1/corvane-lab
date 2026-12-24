@@ -1,0 +1,3 @@
+Halden Freight, sorter 2
+- diverter 7 sticks after long idle, cycle it twice at start of shift
+- asked for a second scanner at the infeed, offer sent 28 May

@@ -1,0 +1,430 @@
+2026-12-18T14:31:20.094366+00:00 sftp01 systemd-logind[43]: New seat seat0.
+2026-12-18T14:31:20.096460+00:00 sftp01 sshd[46]: Server listening on 0.0.0.0 port 22.
+2026-12-18T14:31:20.096486+00:00 sftp01 sshd[46]: Server listening on :: port 22.
+2026-12-18T14:31:40.390021+00:00 sftp01 sshd-session[50]: Connection closed by 10.10.20.99 port 44669
+2026-12-18T14:32:10.553443+00:00 sftp01 sshd-session[51]: Invalid user nordfrakt from 10.10.20.99 port 43234
+2026-12-18T14:32:10.554398+00:00 sftp01 sshd-session[51]: Received disconnect from 10.10.20.99 port 43234:11: Bye Bye [preauth]
+2026-12-18T14:32:10.554425+00:00 sftp01 sshd-session[51]: Disconnected from invalid user nordfrakt 10.10.20.99 port 43234 [preauth]
+2026-12-18T14:32:10.831708+00:00 sftp01 sshd[46]: drop connection #11 from [10.10.20.99]:43364 on [10.10.20.22]:22 Maxstartups
+2026-12-18T14:32:10.831749+00:00 sftp01 sshd[46]: drop connection #11 from [10.10.20.99]:43380 on [10.10.20.22]:22 Maxstartups
+2026-12-18T14:32:10.835799+00:00 sftp01 sshd[46]: drop connection #11 from [10.10.20.99]:43388 on [10.10.20.22]:22 Maxstartups
+2026-12-18T14:32:10.860956+00:00 sftp01 sshd-session[54]: Invalid user nordfrakt from 10.10.20.99 port 43238
+2026-12-18T14:32:10.861462+00:00 sftp01 sshd-session[55]: Invalid user nordfrakt from 10.10.20.99 port 43244
+2026-12-18T14:32:10.862428+00:00 sftp01 sshd-session[55]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.862465+00:00 sftp01 sshd-session[55]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.863003+00:00 sftp01 sshd-session[54]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.863022+00:00 sftp01 sshd-session[54]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.869422+00:00 sftp01 sshd-session[53]: Invalid user nordfrakt from 10.10.20.99 port 43240
+2026-12-18T14:32:10.869663+00:00 sftp01 sshd-session[60]: Invalid user nordfrakt from 10.10.20.99 port 43292
+2026-12-18T14:32:10.870142+00:00 sftp01 sshd-session[53]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.870165+00:00 sftp01 sshd-session[53]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.870351+00:00 sftp01 sshd-session[60]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.870372+00:00 sftp01 sshd-session[60]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.872466+00:00 sftp01 sshd-session[65]: Invalid user nordfrakt from 10.10.20.99 port 43320
+2026-12-18T14:32:10.873146+00:00 sftp01 sshd-session[65]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.873175+00:00 sftp01 sshd-session[65]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.881234+00:00 sftp01 sshd-session[67]: Invalid user nordfrakt from 10.10.20.99 port 43336
+2026-12-18T14:32:10.881603+00:00 sftp01 sshd-session[56]: Invalid user nordfrakt from 10.10.20.99 port 43282
+2026-12-18T14:32:10.881654+00:00 sftp01 sshd-session[57]: Invalid user nordfrakt from 10.10.20.99 port 43242
+2026-12-18T14:32:10.882013+00:00 sftp01 sshd-session[67]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.882025+00:00 sftp01 sshd-session[67]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.882307+00:00 sftp01 sshd-session[57]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.882320+00:00 sftp01 sshd-session[57]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.883576+00:00 sftp01 sshd-session[56]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.883590+00:00 sftp01 sshd-session[56]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.885204+00:00 sftp01 sshd-session[70]: Invalid user nordfrakt from 10.10.20.99 port 43352
+2026-12-18T14:32:10.885871+00:00 sftp01 sshd-session[70]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.885881+00:00 sftp01 sshd-session[70]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.886184+00:00 sftp01 sshd-session[63]: Invalid user nordfrakt from 10.10.20.99 port 43310
+2026-12-18T14:32:10.886845+00:00 sftp01 sshd-session[63]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.886880+00:00 sftp01 sshd-session[63]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.888210+00:00 sftp01 sshd-session[74]: Invalid user nordfrakt from 10.10.20.99 port 43400
+2026-12-18T14:32:10.888879+00:00 sftp01 sshd-session[74]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.888935+00:00 sftp01 sshd-session[74]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.892371+00:00 sftp01 sshd-session[62]: Invalid user nordfrakt from 10.10.20.99 port 43304
+2026-12-18T14:32:10.892992+00:00 sftp01 sshd-session[62]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.893002+00:00 sftp01 sshd-session[62]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.899064+00:00 sftp01 sshd-session[76]: Invalid user nordfrakt from 10.10.20.99 port 43418
+2026-12-18T14:32:10.899668+00:00 sftp01 sshd-session[76]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.899680+00:00 sftp01 sshd-session[76]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.901178+00:00 sftp01 sshd-session[84]: Invalid user nordfrakt from 10.10.20.99 port 43534
+2026-12-18T14:32:10.901795+00:00 sftp01 sshd-session[84]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.901823+00:00 sftp01 sshd-session[84]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.902135+00:00 sftp01 sshd-session[77]: Invalid user nordfrakt from 10.10.20.99 port 43432
+2026-12-18T14:32:10.902191+00:00 sftp01 sshd-session[79]: Invalid user nordfrakt from 10.10.20.99 port 43448
+2026-12-18T14:32:10.902837+00:00 sftp01 sshd-session[79]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.902865+00:00 sftp01 sshd-session[79]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.902990+00:00 sftp01 sshd-session[77]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.903017+00:00 sftp01 sshd-session[77]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.903276+00:00 sftp01 sshd-session[81]: Invalid user nordfrakt from 10.10.20.99 port 43456
+2026-12-18T14:32:10.903984+00:00 sftp01 sshd-session[81]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.904001+00:00 sftp01 sshd-session[81]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.905520+00:00 sftp01 sshd-session[83]: Invalid user nordfrakt from 10.10.20.99 port 43500
+2026-12-18T14:32:10.906280+00:00 sftp01 sshd-session[83]: Failed none for invalid user nordfrakt from 10.10.20.99 port 43500 ssh2
+2026-12-18T14:32:10.907296+00:00 sftp01 sshd-session[86]: Invalid user nordfrakt from 10.10.20.99 port 43542
+2026-12-18T14:32:10.907928+00:00 sftp01 sshd-session[86]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.907948+00:00 sftp01 sshd-session[86]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:10.913270+00:00 sftp01 sshd-session[83]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:10.913291+00:00 sftp01 sshd-session[83]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:12.258619+00:00 sftp01 sshd-session[79]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43448 ssh2
+2026-12-18T14:32:12.449320+00:00 sftp01 sshd-session[77]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43432 ssh2
+2026-12-18T14:32:12.464266+00:00 sftp01 sshd-session[63]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43310 ssh2
+2026-12-18T14:32:12.503189+00:00 sftp01 sshd-session[54]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43238 ssh2
+2026-12-18T14:32:12.584836+00:00 sftp01 sshd-session[54]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:12.588411+00:00 sftp01 sshd-session[60]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43292 ssh2
+2026-12-18T14:32:12.595126+00:00 sftp01 sshd-session[60]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:12.609809+00:00 sftp01 sshd-session[63]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:12.626803+00:00 sftp01 sshd-session[79]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:12.637869+00:00 sftp01 sshd-session[77]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:12.706123+00:00 sftp01 sshd-session[57]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43242 ssh2
+2026-12-18T14:32:12.725153+00:00 sftp01 sshd-session[70]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43352 ssh2
+2026-12-18T14:32:12.858983+00:00 sftp01 sshd-session[76]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43418 ssh2
+2026-12-18T14:32:12.874779+00:00 sftp01 sshd-session[53]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43240 ssh2
+2026-12-18T14:32:12.911322+00:00 sftp01 sshd-session[62]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43304 ssh2
+2026-12-18T14:32:12.962439+00:00 sftp01 sshd-session[81]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43456 ssh2
+2026-12-18T14:32:12.978526+00:00 sftp01 sshd-session[55]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43244 ssh2
+2026-12-18T14:32:12.982448+00:00 sftp01 sshd-session[67]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43336 ssh2
+2026-12-18T14:32:13.039343+00:00 sftp01 sshd-session[74]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43400 ssh2
+2026-12-18T14:32:13.047167+00:00 sftp01 sshd-session[56]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43282 ssh2
+2026-12-18T14:32:13.088116+00:00 sftp01 sshd-session[84]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43534 ssh2
+2026-12-18T14:32:13.131964+00:00 sftp01 sshd-session[65]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43320 ssh2
+2026-12-18T14:32:13.201181+00:00 sftp01 sshd-session[83]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43500 ssh2
+2026-12-18T14:32:13.337445+00:00 sftp01 sshd-session[86]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43542 ssh2
+2026-12-18T14:32:14.312251+00:00 sftp01 sshd-session[55]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:14.321879+00:00 sftp01 sshd-session[53]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:14.322093+00:00 sftp01 sshd-session[65]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:14.331869+00:00 sftp01 sshd-session[57]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:14.332022+00:00 sftp01 sshd-session[70]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:14.332164+00:00 sftp01 sshd-session[56]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:14.332282+00:00 sftp01 sshd-session[67]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:14.342278+00:00 sftp01 sshd-session[62]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:14.342495+00:00 sftp01 sshd-session[74]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:14.352399+00:00 sftp01 sshd-session[86]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:14.352536+00:00 sftp01 sshd-session[76]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:14.352648+00:00 sftp01 sshd-session[81]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:14.352736+00:00 sftp01 sshd-session[84]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:14.362374+00:00 sftp01 sshd-session[83]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:14.517270+00:00 sftp01 sshd-session[54]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43238 ssh2
+2026-12-18T14:32:14.603998+00:00 sftp01 sshd-session[63]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43310 ssh2
+2026-12-18T14:32:14.829619+00:00 sftp01 sshd-session[79]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43448 ssh2
+2026-12-18T14:32:14.873229+00:00 sftp01 sshd-session[60]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43292 ssh2
+2026-12-18T14:32:15.017725+00:00 sftp01 sshd-session[77]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43432 ssh2
+2026-12-18T14:32:15.720257+00:00 sftp01 sshd-session[57]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43242 ssh2
+2026-12-18T14:32:16.028953+00:00 sftp01 sshd-session[54]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:16.038962+00:00 sftp01 sshd-session[60]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:16.053499+00:00 sftp01 sshd-session[57]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:16.053610+00:00 sftp01 sshd-session[63]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:16.053918+00:00 sftp01 sshd-session[53]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43240 ssh2
+2026-12-18T14:32:16.072265+00:00 sftp01 sshd-session[79]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:16.084387+00:00 sftp01 sshd-session[77]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:16.166938+00:00 sftp01 sshd-session[56]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43282 ssh2
+2026-12-18T14:32:16.264925+00:00 sftp01 sshd-session[70]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43352 ssh2
+2026-12-18T14:32:16.299840+00:00 sftp01 sshd-session[86]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43542 ssh2
+2026-12-18T14:32:16.357051+00:00 sftp01 sshd-session[65]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43320 ssh2
+2026-12-18T14:32:16.423171+00:00 sftp01 sshd-session[83]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43500 ssh2
+2026-12-18T14:32:16.444511+00:00 sftp01 sshd-session[76]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43418 ssh2
+2026-12-18T14:32:16.510754+00:00 sftp01 sshd-session[84]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43534 ssh2
+2026-12-18T14:32:16.521321+00:00 sftp01 sshd-session[67]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43336 ssh2
+2026-12-18T14:32:16.629808+00:00 sftp01 sshd-session[55]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43244 ssh2
+2026-12-18T14:32:16.669809+00:00 sftp01 sshd-session[62]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43304 ssh2
+2026-12-18T14:32:16.719363+00:00 sftp01 sshd-session[74]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43400 ssh2
+2026-12-18T14:32:16.979481+00:00 sftp01 sshd-session[81]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43456 ssh2
+2026-12-18T14:32:17.700643+00:00 sftp01 sshd-session[77]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43432 ssh2
+2026-12-18T14:32:17.755210+00:00 sftp01 sshd-session[55]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:17.765548+00:00 sftp01 sshd-session[65]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:17.775744+00:00 sftp01 sshd-session[53]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:17.775881+00:00 sftp01 sshd-session[70]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:17.785910+00:00 sftp01 sshd-session[74]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:17.786047+00:00 sftp01 sshd-session[67]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:17.786137+00:00 sftp01 sshd-session[62]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:17.786248+00:00 sftp01 sshd-session[56]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:17.796937+00:00 sftp01 sshd-session[76]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:17.797019+00:00 sftp01 sshd-session[81]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:17.797176+00:00 sftp01 sshd-session[84]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:17.797285+00:00 sftp01 sshd-session[86]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:17.806357+00:00 sftp01 sshd-session[77]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:17.806549+00:00 sftp01 sshd-session[83]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:17.835817+00:00 sftp01 sshd-session[63]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43310 ssh2
+2026-12-18T14:32:17.908676+00:00 sftp01 sshd-session[79]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43448 ssh2
+2026-12-18T14:32:17.957237+00:00 sftp01 sshd-session[57]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43242 ssh2
+2026-12-18T14:32:18.004320+00:00 sftp01 sshd-session[60]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43292 ssh2
+2026-12-18T14:32:18.338194+00:00 sftp01 sshd-session[54]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43238 ssh2
+2026-12-18T14:32:19.293082+00:00 sftp01 sshd-session[56]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43282 ssh2
+2026-12-18T14:32:19.457652+00:00 sftp01 sshd-session[55]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43244 ssh2
+2026-12-18T14:32:19.474437+00:00 sftp01 sshd-session[54]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:19.484289+00:00 sftp01 sshd-session[60]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:19.484381+00:00 sftp01 sshd-session[55]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:19.497381+00:00 sftp01 sshd-session[63]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:19.508107+00:00 sftp01 sshd-session[57]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:19.518690+00:00 sftp01 sshd-session[79]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:19.518748+00:00 sftp01 sshd-session[56]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:19.528742+00:00 sftp01 sshd-session[62]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43304 ssh2
+2026-12-18T14:32:19.599667+00:00 sftp01 sshd-session[86]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43542 ssh2
+2026-12-18T14:32:19.606487+00:00 sftp01 sshd-session[70]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43352 ssh2
+2026-12-18T14:32:19.663755+00:00 sftp01 sshd-session[76]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43418 ssh2
+2026-12-18T14:32:19.678657+00:00 sftp01 sshd-session[77]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43432 ssh2
+2026-12-18T14:32:19.760318+00:00 sftp01 sshd-session[83]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43500 ssh2
+2026-12-18T14:32:19.800417+00:00 sftp01 sshd-session[65]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43320 ssh2
+2026-12-18T14:32:19.819471+00:00 sftp01 sshd-session[53]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43240 ssh2
+2026-12-18T14:32:20.022137+00:00 sftp01 sshd-session[67]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43336 ssh2
+2026-12-18T14:32:20.091987+00:00 sftp01 sshd-session[74]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43400 ssh2
+2026-12-18T14:32:20.166211+00:00 sftp01 sshd-session[81]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43456 ssh2
+2026-12-18T14:32:20.365562+00:00 sftp01 sshd-session[84]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43534 ssh2
+2026-12-18T14:32:20.919980+00:00 sftp01 sshd-session[79]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43448 ssh2
+2026-12-18T14:32:21.024832+00:00 sftp01 sshd-session[56]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43282 ssh2
+2026-12-18T14:32:21.168071+00:00 sftp01 sshd-session[63]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43310 ssh2
+2026-12-18T14:32:21.213927+00:00 sftp01 sshd-session[65]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.223212+00:00 sftp01 sshd-session[63]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.223671+00:00 sftp01 sshd-session[70]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.223841+00:00 sftp01 sshd-session[53]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.233660+00:00 sftp01 sshd-session[62]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.233877+00:00 sftp01 sshd-session[67]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.233987+00:00 sftp01 sshd-session[74]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.244213+00:00 sftp01 sshd-session[81]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.244385+00:00 sftp01 sshd-session[86]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.244442+00:00 sftp01 sshd-session[84]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.244481+00:00 sftp01 sshd-session[56]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.244500+00:00 sftp01 sshd-session[79]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.244590+00:00 sftp01 sshd-session[76]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.254153+00:00 sftp01 sshd-session[83]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.254291+00:00 sftp01 sshd-session[77]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:21.438564+00:00 sftp01 sshd-session[57]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43242 ssh2
+2026-12-18T14:32:21.598779+00:00 sftp01 sshd-session[60]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43292 ssh2
+2026-12-18T14:32:21.808494+00:00 sftp01 sshd-session[55]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43244 ssh2
+2026-12-18T14:32:22.100709+00:00 sftp01 sshd-session[54]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43238 ssh2
+2026-12-18T14:32:22.516767+00:00 sftp01 sshd-session[53]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43240 ssh2
+2026-12-18T14:32:22.710305+00:00 sftp01 sshd-session[79]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43448 ssh2
+2026-12-18T14:32:22.833814+00:00 sftp01 sshd-session[81]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43456 ssh2
+2026-12-18T14:32:22.903507+00:00 sftp01 sshd-session[70]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43352 ssh2
+2026-12-18T14:32:22.917716+00:00 sftp01 sshd-session[54]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:22.927794+00:00 sftp01 sshd-session[60]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:22.927977+00:00 sftp01 sshd-session[55]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:22.946342+00:00 sftp01 sshd-session[70]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:22.957906+00:00 sftp01 sshd-session[53]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:22.958295+00:00 sftp01 sshd-session[57]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:22.967995+00:00 sftp01 sshd-session[81]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:22.968116+00:00 sftp01 sshd-session[79]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:23.086701+00:00 sftp01 sshd-session[74]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43400 ssh2
+2026-12-18T14:32:23.141919+00:00 sftp01 sshd-session[77]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43432 ssh2
+2026-12-18T14:32:23.170786+00:00 sftp01 sshd-session[76]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43418 ssh2
+2026-12-18T14:32:23.191967+00:00 sftp01 sshd-session[62]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43304 ssh2
+2026-12-18T14:32:23.272055+00:00 sftp01 sshd-session[83]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43500 ssh2
+2026-12-18T14:32:23.390440+00:00 sftp01 sshd-session[65]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43320 ssh2
+2026-12-18T14:32:23.460654+00:00 sftp01 sshd-session[63]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43310 ssh2
+2026-12-18T14:32:23.501654+00:00 sftp01 sshd-session[86]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43542 ssh2
+2026-12-18T14:32:23.543555+00:00 sftp01 sshd-session[56]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43282 ssh2
+2026-12-18T14:32:23.731718+00:00 sftp01 sshd-session[84]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43534 ssh2
+2026-12-18T14:32:23.785797+00:00 sftp01 sshd-session[67]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43336 ssh2
+2026-12-18T14:32:24.375261+00:00 sftp01 sshd-session[60]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43292 ssh2
+2026-12-18T14:32:24.533638+00:00 sftp01 sshd-session[57]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43242 ssh2
+2026-12-18T14:32:24.651368+00:00 sftp01 sshd-session[60]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:24.663132+00:00 sftp01 sshd-session[65]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:24.673466+00:00 sftp01 sshd-session[63]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:24.685220+00:00 sftp01 sshd-session[62]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:24.685357+00:00 sftp01 sshd-session[67]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:24.685469+00:00 sftp01 sshd-session[74]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:24.685497+00:00 sftp01 sshd-session[57]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:24.694903+00:00 sftp01 sshd-session[84]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:24.695138+00:00 sftp01 sshd-session[76]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:24.695226+00:00 sftp01 sshd-session[86]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:24.695338+00:00 sftp01 sshd-session[56]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:24.705240+00:00 sftp01 sshd-session[77]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:24.705357+00:00 sftp01 sshd-session[83]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:24.901600+00:00 sftp01 sshd-session[53]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43240 ssh2
+2026-12-18T14:32:24.988779+00:00 sftp01 sshd-session[81]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43456 ssh2
+2026-12-18T14:32:25.024472+00:00 sftp01 sshd-session[79]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43448 ssh2
+2026-12-18T14:32:25.135774+00:00 sftp01 sshd-session[55]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43244 ssh2
+2026-12-18T14:32:25.446363+00:00 sftp01 sshd-session[54]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43238 ssh2
+2026-12-18T14:32:25.492107+00:00 sftp01 sshd-session[70]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43352 ssh2
+2026-12-18T14:32:26.049996+00:00 sftp01 sshd-session[77]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43432 ssh2
+2026-12-18T14:32:26.366141+00:00 sftp01 sshd-session[54]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:26.374266+00:00 sftp01 sshd-session[74]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43400 ssh2
+2026-12-18T14:32:26.375905+00:00 sftp01 sshd-session[55]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:26.390024+00:00 sftp01 sshd-session[70]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:26.402246+00:00 sftp01 sshd-session[53]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:26.410782+00:00 sftp01 sshd-session[79]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43448 ssh2 [preauth]
+2026-12-18T14:32:26.410900+00:00 sftp01 sshd-session[79]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43448: Too many authentication failures [preauth]
+2026-12-18T14:32:26.411311+00:00 sftp01 sshd-session[79]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:26.411394+00:00 sftp01 sshd-session[79]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:26.412018+00:00 sftp01 sshd-session[81]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:26.412075+00:00 sftp01 sshd-session[74]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:26.426718+00:00 sftp01 sshd-session[77]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43432 ssh2 [preauth]
+2026-12-18T14:32:26.426928+00:00 sftp01 sshd-session[77]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43432: Too many authentication failures [preauth]
+2026-12-18T14:32:26.427191+00:00 sftp01 sshd-session[77]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:26.427254+00:00 sftp01 sshd-session[77]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:26.446355+00:00 sftp01 sshd-session[76]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43418 ssh2
+2026-12-18T14:32:26.475104+00:00 sftp01 sshd-session[84]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43534 ssh2
+2026-12-18T14:32:26.488307+00:00 sftp01 sshd-session[91]: Invalid user nordfrakt from 10.10.20.99 port 51568
+2026-12-18T14:32:26.490020+00:00 sftp01 sshd-session[91]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:26.490073+00:00 sftp01 sshd-session[91]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:26.503695+00:00 sftp01 sshd-session[65]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43320 ssh2
+2026-12-18T14:32:26.547724+00:00 sftp01 sshd-session[86]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43542 ssh2
+2026-12-18T14:32:26.600486+00:00 sftp01 sshd-session[57]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43242 ssh2
+2026-12-18T14:32:26.630558+00:00 sftp01 sshd-session[67]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43336 ssh2
+2026-12-18T14:32:26.663765+00:00 sftp01 sshd-session[60]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43292 ssh2
+2026-12-18T14:32:26.685182+00:00 sftp01 sshd-session[62]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43304 ssh2
+2026-12-18T14:32:26.726697+00:00 sftp01 sshd-session[63]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43310 ssh2
+2026-12-18T14:32:26.949032+00:00 sftp01 sshd-session[93]: Invalid user nordfrakt from 10.10.20.99 port 51588
+2026-12-18T14:32:26.950871+00:00 sftp01 sshd-session[93]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:26.950933+00:00 sftp01 sshd-session[93]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:26.959242+00:00 sftp01 sshd-session[56]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43282 ssh2
+2026-12-18T14:32:27.143808+00:00 sftp01 sshd-session[83]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43500 ssh2
+2026-12-18T14:32:28.044623+00:00 sftp01 sshd-session[81]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43456 ssh2
+2026-12-18T14:32:28.098451+00:00 sftp01 sshd-session[60]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43292 ssh2 [preauth]
+2026-12-18T14:32:28.098736+00:00 sftp01 sshd-session[60]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43292: Too many authentication failures [preauth]
+2026-12-18T14:32:28.099343+00:00 sftp01 sshd-session[60]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:28.099442+00:00 sftp01 sshd-session[60]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:28.106236+00:00 sftp01 sshd-session[65]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:28.116584+00:00 sftp01 sshd-session[63]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43310 ssh2 [preauth]
+2026-12-18T14:32:28.117565+00:00 sftp01 sshd-session[63]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43310: Too many authentication failures [preauth]
+2026-12-18T14:32:28.117721+00:00 sftp01 sshd-session[63]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:28.117796+00:00 sftp01 sshd-session[63]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:28.128033+00:00 sftp01 sshd-session[67]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:28.128290+00:00 sftp01 sshd-session[57]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43242 ssh2 [preauth]
+2026-12-18T14:32:28.128331+00:00 sftp01 sshd-session[57]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43242: Too many authentication failures [preauth]
+2026-12-18T14:32:28.128445+00:00 sftp01 sshd-session[62]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:28.128464+00:00 sftp01 sshd-session[57]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:28.128479+00:00 sftp01 sshd-session[57]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:28.128612+00:00 sftp01 sshd[46]: drop connection #19 from [10.10.20.99]:51608 on [10.10.20.22]:22 penalty: failed authentication
+2026-12-18T14:32:28.133110+00:00 sftp01 sshd-session[81]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43456 ssh2 [preauth]
+2026-12-18T14:32:28.133205+00:00 sftp01 sshd-session[81]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43456: Too many authentication failures [preauth]
+2026-12-18T14:32:28.133798+00:00 sftp01 sshd[46]: drop connection #18 from [10.10.20.99]:51624 on [10.10.20.22]:22 penalty: failed authentication
+2026-12-18T14:32:28.135251+00:00 sftp01 sshd-session[81]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:28.135347+00:00 sftp01 sshd-session[81]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:28.137397+00:00 sftp01 sshd-session[56]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43282 ssh2 [preauth]
+2026-12-18T14:32:28.137447+00:00 sftp01 sshd-session[56]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43282: Too many authentication failures [preauth]
+2026-12-18T14:32:28.137538+00:00 sftp01 sshd-session[56]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:28.137568+00:00 sftp01 sshd-session[56]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:28.137616+00:00 sftp01 sshd[46]: drop connection #17 from [10.10.20.99]:51628 on [10.10.20.22]:22 penalty: failed authentication
+2026-12-18T14:32:28.140359+00:00 sftp01 sshd-session[84]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:28.140427+00:00 sftp01 sshd-session[76]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:28.140487+00:00 sftp01 sshd-session[86]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:28.141945+00:00 sftp01 sshd[46]: drop connection #16 from [10.10.20.99]:51634 on [10.10.20.22]:22 penalty: failed authentication
+2026-12-18T14:32:28.142251+00:00 sftp01 sshd[46]: drop connection #16 from [10.10.20.99]:51644 on [10.10.20.22]:22 penalty: failed authentication
+2026-12-18T14:32:28.148074+00:00 sftp01 sshd-session[83]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43500 ssh2 [preauth]
+2026-12-18T14:32:28.148157+00:00 sftp01 sshd-session[83]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43500: Too many authentication failures [preauth]
+2026-12-18T14:32:28.148227+00:00 sftp01 sshd-session[83]: PAM 4 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:28.148275+00:00 sftp01 sshd-session[83]: PAM service(sshd) ignoring max retries; 5 > 3
+2026-12-18T14:32:28.148317+00:00 sftp01 sshd[46]: drop connection #16 from [10.10.20.99]:51646 on [10.10.20.22]:22 penalty: failed authentication
+2026-12-18T14:32:28.153744+00:00 sftp01 sshd[46]: drop connection #15 from [10.10.20.99]:51660 on [10.10.20.22]:22 penalty: failed authentication
+2026-12-18T14:32:28.161801+00:00 sftp01 sshd-session[95]: Invalid user nordfrakt from 10.10.20.99 port 51592
+2026-12-18T14:32:28.163108+00:00 sftp01 sshd-session[95]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:28.163147+00:00 sftp01 sshd-session[95]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:28.176727+00:00 sftp01 sshd-session[97]: Invalid user nordfrakt from 10.10.20.99 port 51604
+2026-12-18T14:32:28.178021+00:00 sftp01 sshd-session[97]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:28.178062+00:00 sftp01 sshd-session[97]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:28.258845+00:00 sftp01 sshd-session[53]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43240 ssh2
+2026-12-18T14:32:28.375264+00:00 sftp01 sshd-session[55]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43244 ssh2
+2026-12-18T14:32:28.421000+00:00 sftp01 sshd-session[70]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43352 ssh2
+2026-12-18T14:32:28.694266+00:00 sftp01 sshd-session[74]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43400 ssh2
+2026-12-18T14:32:28.751036+00:00 sftp01 sshd-session[91]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51568 ssh2
+2026-12-18T14:32:29.037341+00:00 sftp01 sshd-session[54]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43238 ssh2
+2026-12-18T14:32:29.254224+00:00 sftp01 sshd-session[93]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51588 ssh2
+2026-12-18T14:32:29.536655+00:00 sftp01 sshd-session[95]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51592 ssh2
+2026-12-18T14:32:29.571126+00:00 sftp01 sshd-session[84]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43534 ssh2
+2026-12-18T14:32:29.808702+00:00 sftp01 sshd-session[54]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43238 ssh2 [preauth]
+2026-12-18T14:32:29.808792+00:00 sftp01 sshd-session[54]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43238: Too many authentication failures [preauth]
+2026-12-18T14:32:29.809274+00:00 sftp01 sshd-session[54]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:29.809409+00:00 sftp01 sshd-session[54]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:29.818708+00:00 sftp01 sshd-session[55]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43244 ssh2 [preauth]
+2026-12-18T14:32:29.818808+00:00 sftp01 sshd-session[55]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43244: Too many authentication failures [preauth]
+2026-12-18T14:32:29.818992+00:00 sftp01 sshd-session[55]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:29.819023+00:00 sftp01 sshd-session[55]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:29.832709+00:00 sftp01 sshd-session[70]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43352 ssh2 [preauth]
+2026-12-18T14:32:29.832784+00:00 sftp01 sshd-session[70]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43352: Too many authentication failures [preauth]
+2026-12-18T14:32:29.832886+00:00 sftp01 sshd-session[70]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:29.832925+00:00 sftp01 sshd-session[70]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:29.844352+00:00 sftp01 sshd-session[53]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43240 ssh2 [preauth]
+2026-12-18T14:32:29.844429+00:00 sftp01 sshd-session[53]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43240: Too many authentication failures [preauth]
+2026-12-18T14:32:29.844459+00:00 sftp01 sshd-session[53]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:29.844510+00:00 sftp01 sshd-session[53]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:29.854786+00:00 sftp01 sshd-session[74]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43400 ssh2 [preauth]
+2026-12-18T14:32:29.854877+00:00 sftp01 sshd-session[74]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43400: Too many authentication failures [preauth]
+2026-12-18T14:32:29.855091+00:00 sftp01 sshd-session[74]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:29.855123+00:00 sftp01 sshd-session[74]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:29.861671+00:00 sftp01 sshd-session[84]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43534 ssh2 [preauth]
+2026-12-18T14:32:29.861728+00:00 sftp01 sshd-session[84]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43534: Too many authentication failures [preauth]
+2026-12-18T14:32:29.862437+00:00 sftp01 sshd-session[84]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:29.862535+00:00 sftp01 sshd-session[84]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:29.884885+00:00 sftp01 sshd-session[95]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:29.933584+00:00 sftp01 sshd-session[91]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:29.991129+00:00 sftp01 sshd-session[62]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43304 ssh2
+2026-12-18T14:32:30.258565+00:00 sftp01 sshd-session[67]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43336 ssh2
+2026-12-18T14:32:30.396433+00:00 sftp01 sshd-session[93]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:30.540293+00:00 sftp01 sshd-session[97]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51604 ssh2
+2026-12-18T14:32:30.638975+00:00 sftp01 sshd-session[65]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43320 ssh2
+2026-12-18T14:32:30.656234+00:00 sftp01 sshd-session[86]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43542 ssh2
+2026-12-18T14:32:30.766637+00:00 sftp01 sshd-session[76]: Failed password for invalid user nordfrakt from 10.10.20.99 port 43418 ssh2
+2026-12-18T14:32:31.549186+00:00 sftp01 sshd-session[65]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43320 ssh2 [preauth]
+2026-12-18T14:32:31.549336+00:00 sftp01 sshd-session[65]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43320: Too many authentication failures [preauth]
+2026-12-18T14:32:31.549531+00:00 sftp01 sshd-session[65]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:31.549606+00:00 sftp01 sshd-session[65]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:31.571480+00:00 sftp01 sshd-session[67]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43336 ssh2 [preauth]
+2026-12-18T14:32:31.571602+00:00 sftp01 sshd-session[62]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43304 ssh2 [preauth]
+2026-12-18T14:32:31.571626+00:00 sftp01 sshd-session[67]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43336: Too many authentication failures [preauth]
+2026-12-18T14:32:31.571645+00:00 sftp01 sshd-session[62]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43304: Too many authentication failures [preauth]
+2026-12-18T14:32:31.571771+00:00 sftp01 sshd-session[62]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:31.571807+00:00 sftp01 sshd-session[62]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:31.572291+00:00 sftp01 sshd-session[67]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:31.572311+00:00 sftp01 sshd-session[67]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:31.583207+00:00 sftp01 sshd-session[76]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43418 ssh2 [preauth]
+2026-12-18T14:32:31.583365+00:00 sftp01 sshd-session[76]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43418: Too many authentication failures [preauth]
+2026-12-18T14:32:31.583412+00:00 sftp01 sshd-session[86]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 43542 ssh2 [preauth]
+2026-12-18T14:32:31.583444+00:00 sftp01 sshd-session[86]: Disconnecting invalid user nordfrakt 10.10.20.99 port 43542: Too many authentication failures [preauth]
+2026-12-18T14:32:31.583693+00:00 sftp01 sshd-session[76]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:31.583777+00:00 sftp01 sshd-session[76]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:31.584265+00:00 sftp01 sshd-session[86]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:31.584320+00:00 sftp01 sshd-session[86]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:31.620276+00:00 sftp01 sshd-session[97]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:32.010220+00:00 sftp01 sshd-session[91]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51568 ssh2
+2026-12-18T14:32:32.180064+00:00 sftp01 sshd-session[95]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51592 ssh2
+2026-12-18T14:32:32.304071+00:00 sftp01 sshd-session[93]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51588 ssh2
+2026-12-18T14:32:33.328391+00:00 sftp01 sshd-session[95]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:33.377766+00:00 sftp01 sshd-session[91]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:33.460946+00:00 sftp01 sshd-session[97]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51604 ssh2
+2026-12-18T14:32:33.841249+00:00 sftp01 sshd-session[93]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:35.065939+00:00 sftp01 sshd-session[97]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:35.136031+00:00 sftp01 sshd-session[91]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51568 ssh2
+2026-12-18T14:32:35.380785+00:00 sftp01 sshd-session[95]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51592 ssh2
+2026-12-18T14:32:35.549343+00:00 sftp01 sshd-session[93]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51588 ssh2
+2026-12-18T14:32:35.563197+00:00 sftp01 sshd-session[93]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:36.759937+00:00 sftp01 sshd-session[97]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51604 ssh2
+2026-12-18T14:32:36.772647+00:00 sftp01 sshd-session[95]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:36.788072+00:00 sftp01 sshd-session[97]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:36.821758+00:00 sftp01 sshd-session[91]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:37.475471+00:00 sftp01 sshd-session[93]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51588 ssh2
+2026-12-18T14:32:39.012082+00:00 sftp01 sshd-session[93]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:39.144308+00:00 sftp01 sshd-session[91]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51568 ssh2
+2026-12-18T14:32:39.277906+00:00 sftp01 sshd-session[95]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51592 ssh2
+2026-12-18T14:32:39.455337+00:00 sftp01 sshd-session[97]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51604 ssh2
+2026-12-18T14:32:40.220288+00:00 sftp01 sshd-session[95]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:40.231118+00:00 sftp01 sshd-session[97]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:40.267062+00:00 sftp01 sshd-session[91]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:40.574923+00:00 sftp01 sshd-session[93]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51588 ssh2
+2026-12-18T14:32:40.738155+00:00 sftp01 sshd-session[93]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:42.298647+00:00 sftp01 sshd-session[97]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51604 ssh2
+2026-12-18T14:32:42.468994+00:00 sftp01 sshd-session[93]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51588 ssh2
+2026-12-18T14:32:42.662634+00:00 sftp01 sshd-session[91]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51568 ssh2
+2026-12-18T14:32:42.734605+00:00 sftp01 sshd-session[95]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51592 ssh2
+2026-12-18T14:32:43.667477+00:00 sftp01 sshd-session[95]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:43.678408+00:00 sftp01 sshd-session[97]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:43.709690+00:00 sftp01 sshd-session[91]: pam_unix(sshd:auth): check pass; user unknown
+2026-12-18T14:32:44.186154+00:00 sftp01 sshd-session[93]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 51588 ssh2 [preauth]
+2026-12-18T14:32:44.186253+00:00 sftp01 sshd-session[93]: Disconnecting invalid user nordfrakt 10.10.20.99 port 51588: Too many authentication failures [preauth]
+2026-12-18T14:32:44.186824+00:00 sftp01 sshd-session[93]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:44.186864+00:00 sftp01 sshd-session[93]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:45.634377+00:00 sftp01 sshd-session[91]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51568 ssh2
+2026-12-18T14:32:45.794117+00:00 sftp01 sshd-session[95]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51592 ssh2
+2026-12-18T14:32:46.364639+00:00 sftp01 sshd-session[97]: Failed password for invalid user nordfrakt from 10.10.20.99 port 51604 ssh2
+2026-12-18T14:32:47.111510+00:00 sftp01 sshd-session[95]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 51592 ssh2 [preauth]
+2026-12-18T14:32:47.111765+00:00 sftp01 sshd-session[95]: Disconnecting invalid user nordfrakt 10.10.20.99 port 51592: Too many authentication failures [preauth]
+2026-12-18T14:32:47.113352+00:00 sftp01 sshd-session[95]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:47.113443+00:00 sftp01 sshd-session[95]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:47.121082+00:00 sftp01 sshd-session[97]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 51604 ssh2 [preauth]
+2026-12-18T14:32:47.121279+00:00 sftp01 sshd-session[97]: Disconnecting invalid user nordfrakt 10.10.20.99 port 51604: Too many authentication failures [preauth]
+2026-12-18T14:32:47.121889+00:00 sftp01 sshd-session[97]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:47.121974+00:00 sftp01 sshd-session[97]: PAM service(sshd) ignoring max retries; 6 > 3
+2026-12-18T14:32:47.154378+00:00 sftp01 sshd-session[91]: error: maximum authentication attempts exceeded for invalid user nordfrakt from 10.10.20.99 port 51568 ssh2 [preauth]
+2026-12-18T14:32:47.154468+00:00 sftp01 sshd-session[91]: Disconnecting invalid user nordfrakt 10.10.20.99 port 51568: Too many authentication failures [preauth]
+2026-12-18T14:32:47.154674+00:00 sftp01 sshd-session[91]: PAM 5 more authentication failures; logname= uid=0 euid=0 tty=ssh ruser= rhost=10.10.20.99 
+2026-12-18T14:32:47.154732+00:00 sftp01 sshd-session[91]: PAM service(sshd) ignoring max retries; 6 > 3

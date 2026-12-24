@@ -1,0 +1,29 @@
+id: F211
+title: "Returns: any signed-in customer can read any other customer's returns"
+severity: High
+cvss: AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
+score: 6.5
+severity-reason: >-
+  The score says medium. We rate it high: return numbers run in
+  sequence, 2,300 users can sign in, and each return holds a
+  consumer's name and home address.
+where: portal 2.16.2 (test copy), GET /api/returns/NUMBER
+found: 2028-02-09
+parent: F21
+summary: >-
+  The address for one return takes the return's number and doesn't
+  compare its owner with the account that asks. Test account A read
+  the return that test account B had opened a minute before.
+evidence: evidence/web/F211-a-reads-b.json
+impact: >-
+  Any customer of Corvane can copy the returns of all others by
+  counting the number up: who sent what back, from which home
+  address. The same mistake was found in the export of shipments in
+  March 2027 (F21) and fixed there.
+fix: >-
+  Check the owner in one shared place that every address for
+  customers' data passes through, and add a test with two accounts
+  to the pipeline for each such address.
+retest: >-
+  20 March 2028, portal 2.16.3: account A gets "not found" for B's
+  return. Closed.

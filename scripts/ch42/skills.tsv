@@ -1,0 +1,17 @@
+# Fourteen areas of skill, and the chapters of this book that teach
+# each one.
+# id	area	chapters
+A01	Networks, Linux, Windows, scripting, cryptography	2-7
+A02	Method, threat modeling, OSINT, discovery	8-11
+A03	Vulnerability assessment and management	12-13
+A04	Web applications	14-19
+A05	APIs, business logic, secure development	20-22
+A06	Network and operating system attacks	23-24
+A07	Active Directory	25
+A08	Wireless, e-mail, people, premises	26-27
+A09	Cloud, containers, Kubernetes	28-29
+A10	Mobile applications	30
+A11	Exploit development and reverse engineering	31-33
+A12	IoT, industrial systems, AI systems	34-35
+A13	Red teaming, detection, response, forensics	36-38
+A14	Engagements, reporting, compliance	39-41
