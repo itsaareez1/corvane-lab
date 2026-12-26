@@ -35,3 +35,8 @@ if (-not (Get-NetFirewallRule -Name OpenSSH-Server-In-TCP `
         Out-Null
 }
 Restart-Service sshd
+# On a server installed from Microsoft's disc, Windows brings this
+# firewall rule itself, for networks it calls Private only, and a new
+# virtual machine's network counts as Public. If SSH doesn't answer
+# from another computer, widen the rule (on a lab machine only):
+#   Set-NetFirewallRule -Name OpenSSH-Server-In-TCP -Profile Any
