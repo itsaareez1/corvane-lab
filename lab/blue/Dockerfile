@@ -9,7 +9,9 @@ RUN apt-get update -qq \
 # Sigma's translators for OpenSearch, which Wazuh's indexer is.
 RUN pip3 install --no-deps --break-system-packages \
     pysigma-backend-elasticsearch==2.3.0 pysigma-backend-opensearch==2.2.0
-COPY emu/host/keys/marta /root/.ssh/marta
+# 600: ssh refuses a key that others can read, and a copy from GitHub
+# arrives readable
+COPY --chmod=600 emu/host/keys/marta /root/.ssh/marta
 COPY emu/files/enterprise-attack-20.1.json /opt/intel/
 COPY blue/wazuh/certs/root-ca.pem /opt/intel/lab-ca.pem
 WORKDIR /root/ch37

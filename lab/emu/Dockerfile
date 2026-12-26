@@ -34,7 +34,7 @@ aiohttp_security_api.IDENTITY_KEY)/" \
  && grep -q "api.IDENTITY_KEY" /usr/share/caldera/app/service/auth_svc.py
 COPY red/local.yml red/agents.yml /usr/share/caldera/conf/
 COPY red/start.sh red/collect.py /opt/red/
-COPY host/keys/marta /root/.ssh/marta
+COPY --chmod=600 host/keys/marta /root/.ssh/marta
 COPY files/atomics /opt/atomics
 COPY files/ps /tmp/ps
 RUN M=/usr/local/share/powershell/Modules && mkdir -p $M/powershell-yaml \

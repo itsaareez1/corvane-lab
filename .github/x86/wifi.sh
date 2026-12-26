@@ -5,7 +5,10 @@
 
 ch26() {
   sudo apt-get update -q
-  sudo apt-get install -y -q wireless-regdb
+  sudo apt-get install -y -q wireless-regdb iw
+  # GitHub's kernel read the radio rules at boot, before they were
+  # there. Without them no access point may send on 5 GHz.
+  sudo iw reg reload
   # GitHub's kernel has no separate "extra" package; the module is there
   sudo modinfo mac80211_hwsim > /dev/null ||
     sudo apt-get install -y -q "linux-modules-extra-$(uname -r)"

@@ -7,7 +7,8 @@
 # reach them by mistake. Run it from corvane-lab/lab on your computer:
 #   ../scripts/ch22/kali-tools.sh
 set -eu
-ARCH=${ARCH:-arm64}
+# arm64 or amd64: the kind of processor Docker runs on
+ARCH=${ARCH:-$(docker version --format '{{.Server.Arch}}')}
 D=ci/downloads
 docker cp $D/semgrep kali:/tmp/semgrep
 docker cp $D/cosign-linux-$ARCH kali:/usr/local/bin/cosign

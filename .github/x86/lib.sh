@@ -51,6 +51,16 @@ earlier() {
     docker compose -f compose.yaml -f compose.ch23.yaml build
 }
 
+# runner22: Chapter 22's runner image, built as that chapter says for
+# x86. Later chapters take Trivy's database out of it.
+runner22() {
+  ( cd ci && ARCH=amd64 ./fetch.sh )
+  docker compose -f compose.yaml -f compose.portal.yaml \
+    -f compose.ch17.yaml -f compose.ch18.yaml -f compose.ch19.yaml \
+    -f compose.ch20.yaml -f compose.ch21.yaml -f compose.ch22.yaml \
+    build --build-arg ARCH=amd64 ci-runner01
+}
+
 # stage CHAPTER FUNCTION [setup]: run a chapter's commands and stop at
 # the first one that fails. With "setup", success writes no RESULT line,
 # because a check script follows.
