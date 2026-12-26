@@ -20,11 +20,11 @@ permissions:
 jobs:
   lab:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: ${{ matrix.group == 'win' && 300 || 120 }}
     strategy:
       fail-fast: false
       matrix:
-        group: [dmz, portal, corp, wifi, mail, cloud, kube, bench, ai, blue, reports, dfir, mobile, burp]
+        group: [dmz, portal, corp, wifi, mail, cloud, kube, bench, ai, blue, reports, dfir, mobile, burp, win]
     steps:
       - uses: actions/checkout@v4
         if: contains(format(' {0} ', inputs.groups), format(' {0} ', matrix.group))
@@ -41,8 +41,8 @@ jobs:
           BURP_STEPS: ${{ inputs.steps }}
         run: .github/x86/${{ matrix.group }}.sh
       - uses: actions/upload-artifact@v4
-        if: always() && matrix.group == 'burp' && contains(format(' {0} ', inputs.groups), ' burp ')
+        if: always() && (matrix.group == 'burp' || matrix.group == 'win') && contains(format(' {0} ', inputs.groups), format(' {0} ', matrix.group))
         with:
-          name: burp-desktop
+          name: ${{ matrix.group }}-desktop
           path: shots
           if-no-files-found: ignore
