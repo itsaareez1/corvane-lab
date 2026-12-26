@@ -6,6 +6,8 @@ on:
   schedule:
     # 05:00 UTC on the first day of each month
     - cron: "0 5 1 * *"
+  # Also from the Actions page, by hand ("Run workflow").
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -24,7 +26,7 @@ jobs:
   first-lab:
     # Builds the Chapter 2 lab and runs its own checks. Scheduled runs
     # warn when a pinned image or package has gone away upstream.
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
