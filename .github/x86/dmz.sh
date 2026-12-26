@@ -44,9 +44,12 @@ ch09() {
 ch10() {
   docker compose up -d --build inet kali gateway
   verify
-  note "inet asks for example.com: $(docker exec inet python3 -c \
-    'import urllib.request as u; u.urlopen("http://example.com", timeout=5)' \
-    2>&1 | tail -1 | cut -c1-80)"
+  if docker exec inet python3 -c 'import urllib.request as u
+u.urlopen("http://example.com", timeout=5)' > /dev/null 2>&1; then
+    note "inet reached the real example.com"
+  else
+    note "inet has no way out to the real internet"
+  fi
   into kali ch10
 }
 ch11() {

@@ -18,6 +18,7 @@ ch39() {
     --cap-add NET_ADMIN --cap-add NET_RAW corvane-kali sleep infinity
   into kali39 ch39
   running kali39
+  note "kali39 runs without a network"
 }
 ch40() {
   box kali40; into kali40 ch40
@@ -26,9 +27,20 @@ ch40() {
 }
 ch41() {
   box kali41; into kali41 ch40 ch41
-  last kali41 ch41 "./check41.py"
+  # A fresh copy: the three results are written, and the check then
+  # lists the 62 open findings that the chapter has the reader map by hand.
+  last kali41 ch41 "./map.py --write"
+  last kali41 ch41 "./ssr.py --write"
+  last kali41 ch41 "./deliver.py"
+  local out
+  out=$(docker exec -w /root/ch41 kali41 ./check41.py 2>&1 | tail -n 1)
+  note "./check41.py on a fresh copy: $out"
+  [ "$out" = "62 things to fix." ]
 }
-ch42() { box kali42; into kali42 ch42; running kali42; }
+ch42() {
+  box kali42; into kali42 ch42; running kali42
+  note "kali42 runs without a network"
+}
 ch43() {
   docker compose -f compose.ch43.yaml up -d
   into kali43 ch39 ch40 ch43

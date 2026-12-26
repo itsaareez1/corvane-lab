@@ -23,7 +23,11 @@ sql() {
     < ../scripts/ch16/mfa-adam.sql
 }
 
-base() { docker compose up -d --build; sudo ./host_firewall.sh on; verify; }
+base() {
+  docker compose up -d --build
+  docker compose --profile ch10 --profile ch11 --profile ch12 build
+  sudo ./host_firewall.sh on; verify
+}
 ch14() {
   docker compose $P up -d kali gateway portal-db portal-app-1 \
     portal-app-2 portal-lb portal-s3 portal-mail
@@ -115,6 +119,6 @@ ch22() {
   running ci-git ci-runner01
 }
 
-stage base base setup || { finish; exit 1; }
+first base
 for c in 14 15 16 17 18 19 20 21 22; do stage ch$c ch$c; done
 finish

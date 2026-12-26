@@ -8,6 +8,9 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../../lab" || exit 1
 LOG=$(mktemp); RESULTS=$(mktemp)
 
 mask() { sed -E 's/[A-Za-z0-9+\/_=-]{32,}/<long>/g'; }
+# mask2: for logs of lab services, which may name a secret
+mask2() { mask | sed -E \
+  's/((pass|psk|secret|token|key|pin)[a-z_]*[ ]*[=:][ ]*)[^ ]+/\1<masked>/Ig'; }
 res() { echo "RESULT $1 $2 $3" | tee -a "$RESULTS"; }
 note() { echo "NOTE $*"; }
 
@@ -36,6 +39,16 @@ into() {
     docker exec "$c" mkdir -p "/root/$d"
     docker cp "../scripts/$d/." "$c:/root/$d/"
   done
+}
+
+# earlier [net]: build the images that the chapters before this one
+# leave behind, in the order the chapters build them. A later image
+# starts from an earlier one, so one build of everything at once fails.
+earlier() {
+  docker compose build
+  docker compose --profile ch10 --profile ch11 --profile ch12 build
+  [ "${1:-}" != net ] ||
+    docker compose -f compose.yaml -f compose.ch23.yaml build
 }
 
 # stage CHAPTER FUNCTION [setup]: run a chapter's commands and stop at
@@ -73,7 +86,28 @@ chk() {
     res "$ch" PASS "check script: $p of $p"
   else
     res "$ch" FAIL "check script: $p passed, $f failed"
+    if declare -F "diag_$ch" > /dev/null; then
+      echo "::group::$ch: more detail"
+      "diag_$ch" 2>&1 | mask2 | tail -n 60
+      echo "::endgroup::"
+    fi
   fi
+}
+
+# lab CHAPTER SECONDS COMMAND...: the chapter's commands, then its check.
+# (Not "stage && chk": inside such a list the shell would not stop at a
+# failing command.)
+lab() {
+  local ch=$1 t=$2 rc; shift 2
+  stage "$ch" "$ch" setup; rc=$?
+  [ $rc -eq 0 ] || return 0
+  chk "$ch" "$t" "$@"
+}
+
+# first: what has to be there before the group's first chapter
+first() {
+  stage base "$1" setup; local rc=$?
+  [ $rc -eq 0 ] || { finish; exit 1; }
 }
 
 finish() {

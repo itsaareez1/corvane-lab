@@ -12,5 +12,10 @@ ch26() {
   docker cp ../scripts/ch26/. kali-wifi:/root/ch26/
 }
 
-stage ch26 ch26 setup && chk ch26 300 ../scripts/ch26/check.sh
+diag_ch26() {
+  sudo dmesg | grep -iE 'cfg80211|regulat' | tail -n 8
+  docker exec kali-wifi iw reg get | head -n 12
+  docker logs --tail 25 wap02
+}
+lab ch26 300 ../scripts/ch26/check.sh
 finish

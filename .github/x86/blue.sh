@@ -5,13 +5,12 @@
 
 ch37() {
   # Images that earlier chapters leave behind.
-  docker compose -f compose.yaml -f compose.ch23.yaml build
+  earlier net
   docker compose -p corvane-bench -f compose.ch31.yaml build
   docker compose -p corvane-bench -f compose.ch31.yaml \
     -f compose.ch34-bench.yaml build
   ( cd ../scripts/ch37 && timeout 2400 ./blue.sh start )
 }
 
-stage ch37 ch37 setup &&
-  chk ch37 600 docker exec -w /root/ch37 kali-blue ./check.sh
+lab ch37 600 docker exec -w /root/ch37 kali-blue ./check.sh
 finish

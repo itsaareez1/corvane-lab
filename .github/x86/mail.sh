@@ -8,5 +8,5 @@ ch27() {
   ../scripts/ch27/reset.sh > /dev/null 2>&1
 }
 
-stage ch27 ch27 setup && chk ch27 300 ../scripts/ch27/check.sh
+lab ch27 300 ../scripts/ch27/check.sh
 finish

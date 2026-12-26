@@ -20,7 +20,9 @@ ch25() {
   docker cp ../scripts/ch25/. kali-corp:/root/ch25/
 }
 
-stage ch23 ch23 setup && chk ch23 300 ../scripts/ch23/check.sh
-stage ch24 ch24 setup && chk ch24 300 ../scripts/ch24/check.sh
-stage ch25 ch25 setup && chk ch25 600 ../scripts/ch25/check.sh
+base() { earlier; }
+first base
+lab ch23 300 ../scripts/ch23/check.sh
+lab ch24 300 ../scripts/ch24/check.sh
+lab ch25 600 ../scripts/ch25/check.sh
 finish

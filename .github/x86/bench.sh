@@ -19,13 +19,14 @@ ch33() {
   ( cd ../scripts/ch33 && ./reset.sh )
 }
 ch34() {
-  docker compose build kali                       # from earlier chapters
   $B -f compose.ch34-bench.yaml up -d --build
   docker compose -p corvane-rig -f compose.ch34.yaml up -d --build
   ( cd ../scripts/ch34 && ./reset.sh )
 }
 
+base() { earlier net; }
+first base
 for c in 31 32 33 34; do
-  stage ch$c ch$c setup && chk ch$c 120 ../scripts/ch$c/check.sh
+  lab ch$c 120 ../scripts/ch$c/check.sh
 done
 finish
