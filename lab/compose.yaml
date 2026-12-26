@@ -151,7 +151,12 @@ services:
       servers:
         ipv4_address: 10.10.40.30
 
+  # The machines below belong to later chapters. Each has a profile, so a
+  # plain "docker compose up -d" leaves them alone; they start when a
+  # chapter names them, as in "docker compose up -d --build ftp01".
+  # To stop or remove everything at once: docker compose --profile "*" down
   inet:                # Chapter 10: the training internet
+    profiles: ["ch10"]
     build:
       context: ./inet
       args:
@@ -165,6 +170,7 @@ services:
 
   # Chapter 11: the rest of Corvane's DMZ. One image, six roles.
   vpn01:
+    profiles: ["ch11"]
     build:
       context: ./dmz
       args:
@@ -180,6 +186,7 @@ services:
         ipv4_address: 10.10.40.5
 
   ns01:
+    profiles: ["ch11"]
     image: corvane-dmz
     container_name: ns01
     hostname: ns01
@@ -190,6 +197,7 @@ services:
         ipv4_address: 10.10.20.53
 
   sftp02:
+    profiles: ["ch11"]
     image: corvane-dmz
     container_name: sftp02
     hostname: sftp02
@@ -200,6 +208,7 @@ services:
         ipv4_address: 10.10.20.23
 
   wms-ts01:            # the warehouse system vendor's remote desktop
+    profiles: ["ch11"]
     image: corvane-dmz
     container_name: wms-ts01
     hostname: wms-ts01
@@ -212,6 +221,7 @@ services:
         ipv4_address: 10.10.20.25
 
   stg-portal01:
+    profiles: ["ch11"]
     image: corvane-dmz
     container_name: stg-portal01
     hostname: stg-portal01
@@ -222,6 +232,7 @@ services:
         ipv4_address: 10.10.20.40
 
   lbl-prn01:
+    profiles: ["ch11"]
     image: corvane-dmz
     container_name: lbl-prn01
     hostname: lbl-prn01
@@ -232,6 +243,7 @@ services:
         ipv4_address: 10.10.20.60
 
   ftp01:               # Chapter 12: the old carrier download server
+    profiles: ["ch12"]
     build:
       context: ./ftp01
       args:

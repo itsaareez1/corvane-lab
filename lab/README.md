@@ -169,6 +169,18 @@ docker compose down        # stop; keeps the database
 docker compose down -v     # stop and wipe the database
 ```
 
+The machines that later chapters add (`inet` in Chapter 10; `vpn01`,
+`ns01`, `sftp02`, `wms-ts01`, `stg-portal01` and `lbl-prn01` in
+Chapter 11; `ftp01` in Chapter 12) each have a Compose profile. A plain
+`docker compose up -d` doesn't start them and a plain
+`docker compose down` doesn't remove them: they start when a chapter
+names them, as in `docker compose up -d --build ftp01`. Once you have
+them, stop and remove everything with:
+
+```bash
+docker compose --profile "*" down
+```
+
 ## Pinned versions
 
 The exact image versions are in `.env`. Don't change them unless you
