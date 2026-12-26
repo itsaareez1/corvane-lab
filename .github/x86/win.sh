@@ -108,8 +108,9 @@ base() {
   pw="$(openssl rand -hex 12)Aa1-"
   sed "s/@PW@/$pw/g" "$X/win/autounattend.xml" > "$W/cd/autounattend.xml"
   # Chapter 5's script, with this run's key in the place of "your key".
-  sed "s|^\$k = .*|\$k = \"$(cat "$KEY.pub")\"|" \
-    ../scripts/ch05/enable-ssh.ps1 > "$W/cd/first.ps1"
+  { sed "s|^\$k = .*|\$k = \"$(cat "$KEY.pub")\"|" \
+      ../scripts/ch05/enable-ssh.ps1
+    cat "$X/win/first-state.ps1"; } > "$W/cd/first.ps1"
   grep -qF "$(cut -d' ' -f2 "$KEY.pub")" "$W/cd/first.ps1"
   genisoimage -quiet -J -r -V UNATTEND -o "$W/cd.iso" "$W/cd"
   rm -r "$W/cd"
@@ -117,11 +118,15 @@ base() {
   vm "$W/base.qcow2" -drive "file=$W/win.iso,media=cdrom,readonly=on" \
     -drive "file=$W/cd.iso,media=cdrom,readonly=on"
   t=$SECONDS
-  up 5400
+  up 3000 || {
+    ssh $O -v -n -p 2222 Administrator@127.0.0.1 hostname 2>&1 |
+      grep -v -i -e identity -e 'key:' | tail -n 6
+    return 1; }
   echo "installed, and SSH answers with the key, after" \
     "$(( (SECONDS - t) / 60 )) minutes" >> "$W/ev-base.txt"
   shot installed
-  admi < "$X/win/facts.ps1" >> "$W/ev-base.txt"
+  { echo "--- after enable-ssh.ps1"; adm 'Get-Content C:\first-state.txt'
+    admi < "$X/win/facts.ps1"; } >> "$W/ev-base.txt"
   off
   rm "$W/win.iso" "$W/cd.iso"
   echo "hypervisor: QEMU $(qemu-system-x86_64 --version |

@@ -93,6 +93,10 @@
           <Order>1</Order>
           <CommandLine>cmd /c "for %d in (D E F G H) do if exist %d:\first.ps1 powershell -NoProfile -ExecutionPolicy Bypass -File %d:\first.ps1"</CommandLine>
         </SynchronousCommand>
+        <SynchronousCommand wcm:action="add">
+          <Order>2</Order>
+          <CommandLine>cmd /c start powershell -NoExit -Command "Get-Content C:\first-state.txt"</CommandLine>
+        </SynchronousCommand>
       </FirstLogonCommands>
     </component>
   </settings>
