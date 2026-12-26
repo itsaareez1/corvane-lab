@@ -22,3 +22,7 @@ if ($r -and ("$($r.Profile)" -ne 'Any' -or "$($r.Enabled)" -ne 'True')) {
     'the check widened the firewall rule to every kind of network' |
         Add-Content C:\first-state.txt
 }
+# Keep the window for a few minutes, so that a picture of the screen
+# shows these lines if SSH doesn't answer.
+Get-Content C:\first-state.txt
+Start-Sleep 300

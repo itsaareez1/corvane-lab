@@ -102,8 +102,8 @@ base() {
   local name pw t
   name=$(curl -fL -sS --retry 3 -o "$W/win.iso" -w '%{url_effective}' "$ISO")
   [ "$(stat -c %s "$W/win.iso")" -gt 3000000000 ]
-  echo "disc image: ${name##*/}, $(( $(stat -c %s "$W/win.iso") / 1048576 )) MB" \
-    > "$W/ev-base.txt"
+  echo "disc image: ${name##*/}, $(stat -c %s "$W/win.iso") bytes," \
+    "SHA-256 $(sha256sum "$W/win.iso" | cut -c1-16)..." | tee "$W/ev-base.txt"
   mkdir "$W/cd"
   pw="$(openssl rand -hex 12)Aa1-"
   sed "s/@PW@/$pw/g" "$X/win/autounattend.xml" > "$W/cd/autounattend.xml"
