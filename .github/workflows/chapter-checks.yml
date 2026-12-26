@@ -10,6 +10,9 @@ on:
       groups:
         description: "Groups to run, separated by spaces"
         default: "dmz portal corp wifi mail cloud kube bench ai blue reports dfir mobile"
+      steps:
+        description: "Only for the group burp: keys and clicks, see burp.sh"
+        default: ""
 
 permissions:
   contents: read
@@ -21,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [dmz, portal, corp, wifi, mail, cloud, kube, bench, ai, blue, reports, dfir, mobile]
+        group: [dmz, portal, corp, wifi, mail, cloud, kube, bench, ai, blue, reports, dfir, mobile, burp]
     steps:
       - uses: actions/checkout@v4
         if: contains(format(' {0} ', inputs.groups), format(' {0} ', matrix.group))
@@ -34,4 +37,12 @@ jobs:
           df -h / | tail -1
       - name: Run the group
         if: contains(format(' {0} ', inputs.groups), format(' {0} ', matrix.group))
+        env:
+          BURP_STEPS: ${{ inputs.steps }}
         run: .github/x86/${{ matrix.group }}.sh
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.group == 'burp' && contains(format(' {0} ', inputs.groups), ' burp ')
+        with:
+          name: burp-desktop
+          path: shots
+          if-no-files-found: ignore
