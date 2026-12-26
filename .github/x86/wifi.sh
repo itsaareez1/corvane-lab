@@ -5,7 +5,10 @@
 
 ch26() {
   sudo apt-get update -q
-  sudo apt-get install -y -q "linux-modules-extra-$(uname -r)" wireless-regdb
+  sudo apt-get install -y -q wireless-regdb
+  # GitHub's kernel has no separate "extra" package; the module is there
+  sudo modinfo mac80211_hwsim > /dev/null ||
+    sudo apt-get install -y -q "linux-modules-extra-$(uname -r)"
   docker compose build kali
   docker compose -p corvane-wifi -f compose.ch26.yaml up -d
   ../scripts/ch26/radios.sh up

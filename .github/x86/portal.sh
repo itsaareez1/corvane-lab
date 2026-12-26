@@ -103,8 +103,8 @@ ch21() {
   web
 }
 ch22() {
-  ( cd ci && ./fetch.sh )
-  docker compose $O22 build ci-git ci-runner01
+  ( cd ci && ARCH=amd64 ./fetch.sh )           # as the chapter says for x86
+  docker compose $O22 build --build-arg ARCH=amd64 ci-git ci-runner01
   docker compose $O22 up -d ci-git ci-seed ci-runner01
   for i in $(seq 60); do
     [ "$(docker inspect -f '{{.State.Status}}' ci-seed)" = exited ] && break

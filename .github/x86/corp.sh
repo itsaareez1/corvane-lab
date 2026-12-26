@@ -20,7 +20,16 @@ ch25() {
   docker cp ../scripts/ch25/. kali-corp:/root/ch25/
 }
 
-base() { earlier; }
+base() {
+  earlier
+  # Chapter 22's runner image: Chapter 24's set-up takes Trivy's
+  # database out of it.
+  ( cd ci && ARCH=amd64 ./fetch.sh )
+  docker compose -f compose.yaml -f compose.portal.yaml \
+    -f compose.ch17.yaml -f compose.ch18.yaml -f compose.ch19.yaml \
+    -f compose.ch20.yaml -f compose.ch21.yaml -f compose.ch22.yaml \
+    build --build-arg ARCH=amd64 ci-runner01
+}
 first base
 lab ch23 300 ../scripts/ch23/check.sh
 lab ch24 300 ../scripts/ch24/check.sh

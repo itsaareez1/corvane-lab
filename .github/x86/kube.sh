@@ -7,7 +7,7 @@ ch29() {
   ./kube/fetch.sh
   ./kube/build.sh
   docker compose -f compose.ch29.yaml up -d
-  ../scripts/ch29/reset.sh > /dev/null 2>&1
+  timeout 900 ../scripts/ch29/reset.sh > /dev/null 2>&1
 }
 
 lab ch29 600 ../scripts/ch29/check.sh
