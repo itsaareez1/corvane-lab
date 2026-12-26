@@ -1,0 +1,87 @@
+#!/bin/bash
+# Helpers for the chapter checks on GitHub's x86 runner. Each group
+# script follows the chapters' "Update the Lab" sections, in order, and
+# writes one RESULT line per chapter. Long output stays folded away; only
+# its last lines are shown, with long strings masked.
+set -u
+cd "$(dirname "${BASH_SOURCE[0]}")/../../lab" || exit 1
+LOG=$(mktemp); RESULTS=$(mktemp)
+
+mask() { sed -E 's/[A-Za-z0-9+\/_=-]{32,}/<long>/g'; }
+res() { echo "RESULT $1 $2 $3" | tee -a "$RESULTS"; }
+note() { echo "NOTE $*"; }
+
+# running NAME...: every named container is running
+running() {
+  local c
+  for c in "$@"; do
+    [ "$(docker inspect -f '{{.State.Running}}' "$c" 2>/dev/null)" = true ] ||
+      { echo "not running: $c"; return 1; }
+  done
+}
+
+# verify: the lab's own check has to end with no failure
+verify() {
+  local out
+  out=$(./verify_lab.sh | tail -1)
+  note "verify_lab.sh: $out"
+  echo "$out" | grep -q 'Failed: 0'
+}
+
+# into NAME FOLDER...: copy chapter folders into a container, as the
+# chapters do with "docker cp"
+into() {
+  local c=$1 d; shift
+  for d in "$@"; do
+    docker exec "$c" mkdir -p "/root/$d"
+    docker cp "../scripts/$d/." "$c:/root/$d/"
+  done
+}
+
+# stage CHAPTER FUNCTION [setup]: run a chapter's commands and stop at
+# the first one that fails. With "setup", success writes no RESULT line,
+# because a check script follows.
+stage() {
+  local ch=$1 fn=$2 mode=${3:-} rc
+  echo "::group::$ch: lab commands"
+  ( set -e; $fn ) > "$LOG" 2>&1; rc=$?
+  if [ $rc -eq 0 ]; then
+    tail -n 6 "$LOG" | mask; echo "::endgroup::"
+    [ "$mode" = setup ] || res "$ch" PASS \
+      "lab commands ran; $(grep '^NOTE ' "$LOG" | cut -c6- | mask | paste -sd';' -)"
+  else
+    tail -n 80 "$LOG" | mask; echo "::endgroup::"
+    res "$ch" FAIL "a lab command stopped with an error (see the log)"
+  fi
+  return $rc
+}
+
+# chk CHAPTER SECONDS COMMAND...: run a check script until every line
+# says PASS, or until the time is up
+chk() {
+  local ch=$1 t=$2 out p f; shift 2
+  local end=$((SECONDS + t))
+  while :; do
+    out=$("$@" 2>&1)
+    echo "$out" | grep -q '^FAIL' || break
+    [ $SECONDS -ge $end ] && break
+    sleep 15
+  done
+  echo "$out" | mask
+  p=$(echo "$out" | grep -c '^PASS'); f=$(echo "$out" | grep -c '^FAIL')
+  if [ "$f" -eq 0 ] && [ "$p" -gt 0 ]; then
+    res "$ch" PASS "check script: $p of $p"
+  else
+    res "$ch" FAIL "check script: $p passed, $f failed"
+  fi
+}
+
+finish() {
+  echo
+  echo "==== $(uname -m), $(. /etc/os-release; echo "$PRETTY_NAME")," \
+    "kernel $(uname -r), Docker $(docker version -f '{{.Server.Version}}')," \
+    "Compose $(docker compose version --short)"
+  cat "$RESULTS"
+  { echo '```'; cat "$RESULTS"; echo '```'; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+  ! grep -q ' FAIL ' "$RESULTS"
+}
