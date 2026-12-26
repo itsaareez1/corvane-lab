@@ -9,7 +9,7 @@ on:
     inputs:
       groups:
         description: "Groups to run, separated by spaces"
-        default: "dmz portal corp wifi mail cloud kube bench ai blue reports"
+        default: "dmz portal corp wifi mail cloud kube bench ai blue reports dfir mobile"
 
 permissions:
   contents: read
@@ -21,15 +21,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [dmz, portal, corp, wifi, mail, cloud, kube, bench, ai, blue, reports]
+        group: [dmz, portal, corp, wifi, mail, cloud, kube, bench, ai, blue, reports, dfir, mobile]
     steps:
       - uses: actions/checkout@v4
         if: contains(format(' {0} ', inputs.groups), format(' {0} ', matrix.group))
       - name: Make room on the runner's disk
         if: contains(format(' {0} ', inputs.groups), format(' {0} ', matrix.group))
         run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android \
-            /opt/hostedtoolcache/CodeQL
+          sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          # Chapter 30's group uses the runner's Android tools.
+          [ "${{ matrix.group }}" = mobile ] || sudo rm -rf /usr/local/lib/android
           df -h / | tail -1
       - name: Run the group
         if: contains(format(' {0} ', inputs.groups), format(' {0} ', matrix.group))
