@@ -58,6 +58,9 @@ case "${ROLE:?set ROLE}" in
     done &
     ;;
   siem01)
+    # A pid file left by the last run would make rsyslogd take itself
+    # for a second copy and refuse to start.
+    rm -f /run/rsyslogd.pid
     rsyslogd -n -f $N/siem01/rsyslog.conf &
     # Polls the core switch every 30 seconds, with SNMP v2c, and once
     # a minute the 2019 switch check logs in to it with telnet.
