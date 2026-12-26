@@ -23,8 +23,10 @@ ch30() {
   source env.sh
   timeout 1500 ./phone.sh start
   timeout 600 ./reset.sh
-  echo "emulator $(emulator -version | sed -n 's/.*emulator version //p' |
-    head -1), build tools $(basename "$BT"), jadx $(jadx --version)," \
+  echo "emulator $(sed -n 's/^Pkg.Revision=//p' \
+    "$ANDROID_HOME/emulator/source.properties"), system image revision" \
+    "$(sed -n 's/^Pkg.Revision=//p' "$ANDROID_HOME"/system-images/android-35/google_apis/x86_64/source.properties)," \
+    "build tools $(basename "$BT"), jadx $(jadx --version)," \
     "Frida $(frida --version), $(java -version 2>&1 | head -1)"
 }
 diag_ch30() {
