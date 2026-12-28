@@ -1,8 +1,38 @@
 # Corvane Lab
 
-The companion repository of *The Complete Ethical Hacking & Penetration
-Testing Handbook* by Arslan ud Din Shafiq. It holds the lab that the four
-volumes use, the files of every chapter, and the Corvane Range.
+A free penetration testing lab that runs on your own computer with Docker.
+You start it with a few commands, it is sealed off from your home network,
+and every target in it runs on your own machine.
+
+This is the companion repository of [*The Complete Ethical Hacking &
+Penetration Testing Handbook*](https://ethicalhackinglab.com/) by Arslan ud
+Din Shafiq. It holds the lab that the four volumes use, the files of every
+chapter, and the Corvane Range.
+
+## What you can practise here
+
+- Web and API testing: authentication, injection, cross-site scripting,
+  server-side request forgery and business logic, most with a vulnerable
+  build and a fixed build to compare (Chapters 15 to 21)
+- Network, Windows, Linux and Active Directory assessment (Chapters 23 to 25)
+- Wi-Fi testing on simulated radios, so you need no wireless adapter
+  (Chapter 26)
+- A closed mail lab, a made-up cloud account, a small Kubernetes cluster
+  and a virtual phone (Chapters 27 to 30)
+- Exploit development, reverse engineering, firmware and an industrial
+  protocol rig (Chapters 31 to 34)
+- A local language model to test (Chapter 35)
+- The defender's side: detection rules, incident response and forensics on
+  what the attacks leave behind (Chapters 37 and 38)
+
+The book explains each lab step by step. The lab is free whether you buy
+the book or not.
+
+| | |
+|---|---|
+| The books | [Volume 1: foundations, labs and reconnaissance](https://ethicalhackinglab.com/volume-1-foundations-labs-reconnaissance/) · [Volume 2: web, API and application security](https://ethicalhackinglab.com/volume-2-web-api-application-security-testing/) · [Volume 3: infrastructure, identity, cloud and mobile](https://ethicalhackinglab.com/volume-3-infrastructure-identity-cloud-mobile/) · [Volume 4: advanced research, red teaming and defense](https://ethicalhackinglab.com/volume-4-advanced-research-red-teaming-defense/) |
+| Video lessons | [One for each chapter, free on YouTube](https://www.youtube.com/playlist?list=PLLwlL-gKg7Dk) |
+| Corrections | [`ERRATA.md`](ERRATA.md) |
 
 Corvane Logistics is a made-up company. Every machine here runs on your
 own computer, and nothing in this repository is meant to be pointed at
